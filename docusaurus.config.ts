@@ -23,7 +23,7 @@ const config: Config = {
 
   url: SITE_URL,
   baseUrl: '/',
-  trailingSlash: false,
+  trailingSlash: true,
 
   organizationName: 'aoneahsan',
   projectName: 'smsapp-docs',

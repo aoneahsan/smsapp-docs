@@ -89,13 +89,13 @@ const SIDEBAR_LABELS: Readonly<Record<string, string>> = {
 const datedPages = new Map<string, string>();
 
 /**
- * The address a doc is really served at: `trailingSlash: false` serves `/tutorials`, not `/tutorials/`.
+ * The address a doc is really served at: GitHub Pages serves `/tutorials/` from `/tutorials/index.html`.
  *
  * @param permalink - the docs plugin's permalink
  * @returns the served path
  */
 function served(permalink: string): string {
-  return permalink.length > 1 ? permalink.replace(/\/+$/, '') : permalink;
+  return permalink === '/' ? permalink : `${permalink.replace(/\/+$/, '')}/`;
 }
 
 /**
@@ -228,13 +228,13 @@ export function withLastmod<Item extends { readonly url: string }>(items: readon
     [...datedPages]
       .filter(([pathname]) => inside(pathname))
       .reduce<string | undefined>((max, [, date]) => (max === undefined || date > max ? date : max), undefined);
-  const listsEverything = new Set(['/', '/sitemap', '/feed']);
+  const listsEverything = new Set(['/', '/sitemap/', '/feed/']);
   return items.map((item) => {
-    const pathname = new URL(item.url).pathname;
+    const pathname = served(new URL(item.url).pathname);
     const lastmod =
-      (pathname === '/apps' ? APPS_LASTMOD : undefined) ??
+      (pathname === '/apps/' ? APPS_LASTMOD : undefined) ??
       datedPages.get(pathname) ??
-      (listsEverything.has(pathname) ? newest(() => true) : newest((doc) => doc.startsWith(`${pathname}/`)));
+      (listsEverything.has(pathname) ? newest(() => true) : newest((doc) => doc.startsWith(pathname)));
     if (lastmod === undefined) throw new Error(`site-pages: ${item.url} has no date and lists no dated doc.`);
     return { ...item, lastmod, changefreq: null, priority: null };
   });

@@ -1,10 +1,10 @@
 # SMSApp documentation — project guidance
 
-**Last Updated:** 2026-10-30
+**Last Updated:** 2026-12-03
 
-<!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
+<!-- fleet:node-26-14-0 v1 --> Node 26.14.0 (.nvmrc), packages latest — 2026-12-03
 
-**Last updated:** 2026-10-30
+**Last updated:** 2026-12-03
 **Scope:** this public documentation repository only. Fleet-wide rules are inherited; do not copy them here.
 
 ## Start here
@@ -23,12 +23,12 @@ This is the public Docusaurus documentation site for SMSApp. It explains install
 
 | Item | Value |
 |---|---|
-| Framework | Docusaurus 3.10.2, React 19, TypeScript ~6.0.3 |
+| Framework | Docusaurus 3.10.2, React 19, TypeScript ~7.0.2 |
 | Build accelerator | `@docusaurus/faster` |
 | Search | `@easyops-cn/docusaurus-search-local` |
-| Package manager | Yarn 4.18.1 via Corepack |
-| Node requirement | `>=20.0` |
-| Deployment | GitHub Pages via `.github/workflows/deploy-pages.yml` |
+| Package manager | Yarn 4.19.0 via Corepack |
+| Node requirement | `>=26.14.0` |
+| Deployment | GitHub Pages, manually publishing the verified build to `gh-pages` |
 | Canonical site | `https://smsapp-docs.aoneahsan.com` |
 | Public repository | `https://github.com/aoneahsan/smsapp-docs` |
 | Product source | private sibling repository `../sms-app` |
@@ -37,16 +37,16 @@ This is the public Docusaurus documentation site for SMSApp. It explains install
 ## Product truth this site must preserve
 
 - SMSApp is an owner-operated Android SMS dispatch system with a web administration panel.
-- A registered Android phone supplies contacts and sends outbound SMS through its SIM. Firebase coordinates authenticated devices, jobs, recipients, and results.
+- A registered Android phone supplies contacts and sends outbound SMS through its SIM. Supabase coordinates authenticated devices, jobs, recipients, and results.
 - The first production release accepts ordinary Pakistani mobile destinations only. The product rejects foreign numbers, landlines, short codes, premium/special-rate services, malformed values, and ambiguous inputs.
 - Importing contacts or CSV data and creating a draft do not send. The owner reviews the eligible list and starts dispatch explicitly.
 - Received SMS content is never read or uploaded. The product is not a default SMS handler.
 - Carrier charges and limits still apply. Do not describe sending as free SMS; only the software may be free.
 - Address-book presence does not prove consent. Documentation must tell operators to send only where they have a lawful, appropriate basis and recipient permission.
 - The initial release may require the owner to enable the Android sender deliberately. Do not claim unattended/background reliability until real-device testing proves it.
-- One default SIM is the initial release target. Do not promise dual-SIM selection before it ships.
+- The Android sender rotates across available SIMs in configured blocks; do not promise unattended delivery before device verification.
 - Each job uses one selected phone and supports at most 5,000 unique eligible recipients from that phone's completed contact sync or a CSV up to 5 MiB.
-- The Android app `com.aoneahsan.smsapp` version 1.7.0 is live on Google Play as "SMS Mobile App" (confirmed 2026-10-30). iOS: removed 2026-10-30 — re-add when an Apple Developer account exists. No browser extension exists.
+- The old Android app `com.aoneahsan.smsapp` version 1.7.0 remains on Google Play, but this product is Play-excluded for new releases. Current Android builds ship as signed sideloaded APKs with OTA. iOS was removed; no browser extension exists.
 - Products speak as a team: "the SMS App team", never a personal maker line.
 - Do not describe or market a volunteer/public device pool. Historical planning content about that model is not current product truth.
 
@@ -95,14 +95,14 @@ Before publishing:
 
 ## Git and deployment
 
-This is a standalone repository on `main` with `origin` configured. GitHub Actions deploys the built `build/` artifact to GitHub Pages. Do not add Firebase Hosting configuration to this docs repository. DNS/custom-domain and GitHub Pages settings are owner-controlled external configuration and must be verified, not inferred.
+This is a standalone repository on `main` with remote `o`. Publish the verified `build/` artifact manually to the `gh-pages` branch with an ordinary push. Do not add GitHub Actions or Firebase Hosting configuration to this docs repository. Verify the custom domain and GitHub Pages settings against the live site.
 
 ## Links
 
 - Canonical documentation: <https://smsapp-docs.aoneahsan.com>
 - Documentation repository: <https://github.com/aoneahsan/smsapp-docs>
-- Web app: <https://smsappai.web.app>
-- Google Play: <https://play.google.com/store/apps/details?id=com.aoneahsan.smsapp>
+- Web app: <https://smsapp.aoneahsan.com>
+- Google Play: <https://play.google.com/store/apps/details?id=com.aoneahsan.smsapp> (old listing; no new Play releases)
 
 ## Stop-work Git gate
 
