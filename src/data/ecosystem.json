@@ -48,7 +48,7 @@
       "category": "package",
       "url": "https://www.npmjs.com/package/capacitor-auth-manager",
       "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com",
-      "line": "Start with one Google sign-in call in a Capacitor app, the same on web, Android and iOS, with no Firebase dependency.",
+      "line": "Start a Capacitor app's Google sign-in without adding Firebase; version 4.x keeps Google as its one provider.",
       "facts": [
         "Capacitor Auth Manager offers one Google sign-in call for web, Android and iOS.",
         "It does not require Firebase as a dependency.",
@@ -74,7 +74,7 @@
       "category": "mobile-app",
       "url": "https://eatthis.aoneahsan.com/",
       "docsUrl": "https://eatthis-docs.aoneahsan.com/",
-      "line": "Start from a nutrient, a feeling or a time of day and get foods, with how much one serving gives.",
+      "line": "Start by asking for a cheap food that covers what you need; it also says when the question belongs with a doctor.",
       "facts": [
         "Eat This lets a person look for food by nutrient, feeling or time of day.",
         "It shows how much of a nutrient one serving gives.",
@@ -204,7 +204,7 @@
       "category": "web-app",
       "url": "https://rentparty.aoneahsan.com",
       "docsUrl": "https://rentparty-docs.aoneahsan.com",
-      "line": "Start a property-trading game on one passed-around phone, against CPU players or in an online room; pause any time.",
+      "line": "Start a game, stop halfway and come back later: the bank is handled for you and every deed stays where it was.",
       "facts": [
         "Rent Party is a property-trading game that can be paused.",
         "Players can pass one phone around, play against CPU characters or open an online room.",
@@ -217,7 +217,7 @@
       "category": "package",
       "url": "https://www.npmjs.com/package/strata-storage",
       "docsUrl": "https://stratastorage-docs.aoneahsan.com",
-      "line": "Start with one storage call that works over localStorage, IndexedDB, cookies and native storage, with zero dependencies.",
+      "line": "Start by keeping a secret in the iOS Keychain or Android's encrypted preferences through the same call your web storage uses.",
       "facts": [
         "One storage API over localStorage, IndexedDB, cookies and native.",
         "Zero dependencies, web plus iOS and Android",
@@ -230,7 +230,7 @@
       "category": "web-app",
       "url": "https://tilawah.aoneahsan.com",
       "docsUrl": null,
-      "line": "Start a recorded Tajweed or Tafseer lesson at your own pace, or book live one-on-one recitation in your timezone.",
+      "line": "Start by picking up a Tajweed or Tafseer course exactly where your saved progress stopped.",
       "facts": [
         "Tilawah offers recorded Tajweed and Tafseer lessons.",
         "Learners can track progress through self-paced lessons.",
