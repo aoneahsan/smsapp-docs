@@ -21,7 +21,11 @@ import { fileURLToPath } from 'node:url';
 import { ownPropertyTest, type RosterLinks } from '../src/data/linkPolicy.ts';
 import { APP_URL, PERSON_ID, PERSON_SAME_AS, PLANS, SITE_URL } from '../src/data/publisher.ts';
 
-const PAGE_EXCEPTIONS = new Set(['404.html']);
+/**
+ * Not content pages: the 404, and the local search plugin's results page, an empty shell that fills in on the client,
+ * which the plugin marks noindex and the sitemap leaves out (Google asks sites not to index internal search results).
+ */
+const PAGE_EXCEPTIONS = new Set(['404.html', 'search/index.html']);
 
 function htmlFiles(dir: string, base = dir): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

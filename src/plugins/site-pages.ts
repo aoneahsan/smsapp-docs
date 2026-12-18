@@ -14,6 +14,14 @@ import type { AllContent, LoadContext, Plugin } from '@docusaurus/types';
 import { APPS_LASTMOD } from '../data/platforms';
 
 /**
+ * The day the roster copy behind /ecosystem/ was vendored. Read from the file: under Docusaurus's config loader a
+ * default JSON import reaches this plugin without its fields.
+ */
+const ECOSYSTEM_VENDORED_ON = (
+  JSON.parse(readFileSync(join(__dirname, '..', 'data', 'ecosystem.json'), 'utf8')) as { vendoredOn: string }
+).vendoredOn;
+
+/**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
  * would publish this machine's folders and give each machine different chunk names. addRoute gets the alias.
  */
@@ -233,6 +241,8 @@ export function withLastmod<Item extends { readonly url: string }>(items: readon
     const pathname = served(new URL(item.url).pathname);
     const lastmod =
       (pathname === '/apps/' ? APPS_LASTMOD : undefined) ??
+      // /ecosystem/ changes only when the roster copy does: its date is the day it was vendored.
+      (pathname === '/ecosystem/' ? ECOSYSTEM_VENDORED_ON : undefined) ??
       datedPages.get(pathname) ??
       (listsEverything.has(pathname) ? newest(() => true) : newest((doc) => doc.startsWith(pathname)));
     if (lastmod === undefined) throw new Error(`site-pages: ${item.url} has no date and lists no dated doc.`);
