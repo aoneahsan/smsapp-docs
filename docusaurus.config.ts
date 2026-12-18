@@ -222,6 +222,7 @@ const config: Config = {
             { label: 'Contact', href: `${APP_URL}/contact` },
             { label: 'More from Zaions', to: '/ecosystem/' },
             { label: 'Built by Ahsan Mahmood', href: 'https://aoneahsan.com/' },
+            { label: 'The SMS App project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.smsapp' },
             { label: 'Sitemap', to: '/sitemap' },
             { label: 'Feed', to: '/feed' },
             // Emitted after MDX compilation, so the link checker cannot see them: absolute on purpose.

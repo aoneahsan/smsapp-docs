@@ -108,6 +108,8 @@ export function pageProblems(html: string, file: string, isOwn: (href: string) =
     if (prices !== PLANS.map((plan) => plan.priceUsd).join(',')) problems.push(`offers ${prices} differ from the plans`);
   }
   if (!/id=["']?more-from-zaions["'\s>]/.test(html) && !file.startsWith('ecosystem/')) problems.push('no "More from Zaions"');
+  // The portfolio project page and this site link each other both ways (search audit: raise indexing odds, part 3).
+  if (!html.includes('href="https://aoneahsan.com/projects/com.aoneahsan.smsapp"') && !html.includes('href=https://aoneahsan.com/projects/com.aoneahsan.smsapp')) problems.push('no link to the SMS App project page');
   // Anchors inside inline scripts (Docusaurus's own "site did not load" banner) are not links on the page.
   const markup = html.replace(/<script\b[\s\S]*?<\/script>/g, ' ');
   for (const [anchor] of markup.matchAll(/<a\b[^>]*>/g)) {

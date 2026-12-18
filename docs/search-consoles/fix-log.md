@@ -3,6 +3,16 @@
 Newest entry first. Format: `aoneahsan-cccs-search-issue-remediation` (references/templates.md). This folder is
 excluded from the published site (`docusaurus.config.ts` docs `exclude`).
 
+## 2026-12-19 — aoneahsan/smsapp-docs#1 (raise indexing odds): link to the aoneahsan.com project page
+
+**Why.** The search audit's "raise indexing odds" box asks that product, docs and the aoneahsan.com project page link each other both ways with descriptive anchors. The project page (`https://aoneahsan.com/projects/com.aoneahsan.smsapp`, 200) linked here already, but nothing here linked back.
+
+**Fix.** Footer, Project column: "The SMS App project page" (`docusaurus.config.ts`), so every docs page carries it. The link is do-follow (our own site).
+
+**Contract.** `plugins/seo-contract.mts` `pageProblems` requires the link on every page. Removing the link from the built home makes it fail; with the link it passes.
+
+**Live proof.** pending deploy
+
 ## More from Zaions: lines from this site's own angle · 2026-12-18
 
 Status: live-verified 2026-12-18 (gh-pages, below).
