@@ -269,7 +269,7 @@
       "category": "mobile-app",
       "url": "https://waylock.aoneahsan.com",
       "docsUrl": "https://waylock-docs.aoneahsan.com",
-      "line": "Start with a list of stops on Android; it puts them in order and opens the route in Google Maps. Internal testing only so far.",
+      "line": "Start by entering a day's stops on Android, then send the ordered route to Google Maps (internal testing).",
       "facts": [
         "Waylock is an Android route planner that puts your stops in order and opens them in Google Maps. It is in internal testing, with no public install yet.",
         "A planned control holds a chosen stop in place while the others are reordered around it.",

@@ -3,6 +3,16 @@
 Newest entry first. Format: `aoneahsan-cccs-search-issue-remediation` (references/templates.md). This folder is
 excluded from the published site (`docusaurus.config.ts` docs `exclude`).
 
+## More from Zaions: lines from this site's own angle · 2026-12-18
+
+Status: live-verified 2026-12-18 (gh-pages, below).
+
+| Box | What was wrong (evidence) | Root fix | Check | Live proof |
+|---|---|---|---|---|
+| projects-finalization-record#2 (B), ecosystem law: each host describes each product from its own angle | A cross-host audit of the "More from Zaions" lines (11 hosts, 263 lines) found 171 near-paraphrase pairs: five marketing sites summarised the same roster facts in nearly the same words | `src/data/ecosystem.json`: the Waylock line rewritten (earlier the same day: five lines that only prefixed 'Start' to a shared summary) | every line compared with every other host's line for the same product (sequence ratio under 0.7, different first four words); 0 pairs left across the 11 hosts | live page matches the build; IndexNow sent |
+
+Owner wording behind it: *"instead of repeating one same text … we write it from scratch in a different angle"* (rules-detail/ecosystem-showcase.md).
+
 ## smsapp-docs#1 + #2, projects-finalization-record#2 (A/B): docs home, cross-links, footer contrast · 2026-12-18 · commits `1789544`, `0bf0a5b` · gh-pages `9248d4f`
 Status: live-verified 2026-12-18. `/`, `/ecosystem/`, `/compare/bird/`, `/reference/permissions/`, `sitemap.xml` and `feed.xml` served byte-identical to `build/`; `main.014128dd.js` live; rendered at 1440 and 390, light and dark (no overflow, no errors). IndexNow 200 (57 URLs).
 
