@@ -11,7 +11,7 @@ excluded from the published site (`docusaurus.config.ts` docs `exclude`).
 
 **Contract.** `plugins/seo-contract.mts` `pageProblems` requires the link on every page. Removing the link from the built home makes it fail; with the link it passes.
 
-**Live proof.** pending deploy
+**Live proof.** live-verified 2026-12-19: the link is in the live HTML (app home; docs home and a guide page), live pages byte-identical to the build, rendered at 1440 and 390 with no errors.
 
 ## More from Zaions: lines from this site's own angle · 2026-12-18
 
