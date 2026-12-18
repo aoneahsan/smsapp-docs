@@ -1,0 +1,11 @@
+/* A violet band between the page and the footer, in SMS App's Radix violet: deep violet on light, a soft violet tint on dark. */
+.band { background: var(--radix-violet-12); color: #f4f0fe; padding: 3rem 0 2.5rem; }
+[data-theme='dark'] .band { background: var(--radix-violet-3); color: var(--radix-violet-12); }
+.title { color: inherit; margin-bottom: .5rem; }
+.lead { max-width: 44rem; margin-bottom: 1.5rem; }
+.grid { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .875rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.card { border-left: 3px solid var(--radix-violet-8); background: color-mix(in srgb, currentColor 6%, transparent); border-radius: 0 6px 6px 0; padding: .875rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+.card p { margin: 0; flex: 1; font-size: .95rem; }
+.name { color: inherit; font-size: 1.05rem; margin: 0; }
+.card a, .all { color: var(--radix-violet-5); font-weight: 600; min-height: 2.75rem; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+[data-theme='dark'] .card a, [data-theme='dark'] .all { color: var(--radix-violet-11); }

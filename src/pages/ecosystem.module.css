@@ -1,0 +1,10 @@
+.lead { max-width: 46rem; font-size: 1.05rem; }
+.grid { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.card { border: 1px solid var(--doc-card-border); background: var(--doc-card-bg); border-radius: 8px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .45rem; }
+.card > p { margin: 0; }
+.category { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--radix-violet-11); }
+.name { font-size: 1.2rem; margin: 0; }
+.facts { margin: 0; padding-left: 1.1rem; font-size: .92rem; flex: 1; }
+.links { display: flex; flex-direction: column; gap: .1rem; }
+.links a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; }
+.updated { font-size: .9rem; color: var(--ifm-color-emphasis-700); }

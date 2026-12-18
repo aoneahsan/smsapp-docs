@@ -21,6 +21,6 @@ Grant `READ_CONTACTS` only if you will create jobs from this phone's address boo
 The sync sends only the name and phone fields required for recipient selection. Address-book presence does not establish consent to message a person.
 
 <a id="default-sim"></a>
-## Default SIM&nbsp;[#](#default-sim)
+## SIMs&nbsp;[#](#default-sim)
 
-Choose one default SMS subscription in Android settings. The first release blocks dispatch when no unambiguous default is configured. Per-job dual-SIM selection is not supported in this milestone.
+A single-SIM phone sends through that SIM. On a dual-SIM phone the app asks for phone-state access, only to list the SIMs, and then rotates between them: 50 sends on one, the next 50 on the other. Each SIM keeps its own daily cap, which starts at 150 and can rise to 400 as delivery reports come back. The figures are in [Quotas and limits](../../reference/quotas-and-limits.md).

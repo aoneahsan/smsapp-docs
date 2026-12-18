@@ -3,9 +3,8 @@ import OriginalLayout from '@theme-original/DocItem/Layout'
 import Head from '@docusaurus/Head'
 import { useDoc } from '@docusaurus/plugin-content-docs/client'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
+import { ORGANIZATION_ID, PERSON_ID, SITE_URL, WEBSITE_ID } from '@site/src/data/publisher'
 
-const SITE_URL = 'https://smsapp-docs.aoneahsan.com'
-const APP_URL = 'https://smsapp.aoneahsan.com'
 const TEAM_NAME = 'The SMS App team'
 
 type Faq = { question: string; answer: string }
@@ -41,7 +40,8 @@ export default function DocItemLayoutWrapper(props: Record<string, unknown>) {
   const { siteConfig } = useDocusaurusContext()
 
   const fm = frontMatter as LooseRecord
-  const url = `${SITE_URL}${metadata.permalink}`
+  // The slashed address, the one form this host serves (trailingSlash: true).
+  const url = `${SITE_URL}${metadata.permalink.endsWith('/') ? metadata.permalink : `${metadata.permalink}/`}`
   const title = (fm.title as string | undefined) ?? metadata.title
   const description =
     (fm.description as string | undefined) ?? (metadata as LooseRecord).description as string | undefined
@@ -79,9 +79,9 @@ export default function DocItemLayoutWrapper(props: Record<string, unknown>) {
     url,
     mainEntityOfPage: url,
     inLanguage: 'en-US',
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-    publisher: { '@id': `${SITE_URL}/#org` },
-    author: { '@id': `${SITE_URL}/#org` },
+    isPartOf: { '@id': WEBSITE_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    author: { '@id': PERSON_ID },
     ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
     ...(keywords ? { keywords } : {}),
   }
@@ -93,7 +93,7 @@ export default function DocItemLayoutWrapper(props: Record<string, unknown>) {
         name: title,
         description,
         url,
-        author: { '@id': `${SITE_URL}/#org` },
+        author: { '@id': PERSON_ID },
         inLanguage: 'en-US',
       }
     : undefined
@@ -110,32 +110,6 @@ export default function DocItemLayoutWrapper(props: Record<string, unknown>) {
       }
     : undefined
 
-  // SoftwareApplication schema is emitted on the docs homepage so AI
-  // engines can answer "what is SMSApp?" with a structured
-  // entity. Subsequent pages reference the same entity via @id linking
-  // back through the WebSite graph in docusaurus.config.ts.
-  const isHome = metadata.permalink === '/' || metadata.permalink === ''
-  const softwareApp = isHome
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'SMSApp',
-        url: APP_URL,
-        applicationCategory: 'CommunicationApplication',
-        operatingSystem: 'Android',
-        softwareRequirements: 'Android phone with an SMS-capable SIM',
-        featureList: [
-          'SMS dispatch from your own Android phone',
-          'Web administration panel',
-          'Device-scoped contact synchronization',
-          'CSV recipient import',
-          'Pakistani ordinary-mobile destination policy',
-        ],
-        publisher: { '@id': `${SITE_URL}/#org` },
-        author: { '@id': `${SITE_URL}/#org` },
-      }
-    : undefined
-
   const ogImage =
     (fm.image as string | undefined) ??
     (siteConfig.themeConfig as LooseRecord | undefined)?.image as string | undefined
@@ -143,9 +117,8 @@ export default function DocItemLayoutWrapper(props: Record<string, unknown>) {
   return (
     <>
       <Head>
-        {/* Canonical + per-page OG/Twitter overrides */}
-        <link rel="canonical" href={url} />
-        <meta property="og:url" content={url} />
+        {/* Per-page OG/Twitter overrides. The canonical and og:url stay Docusaurus's own, which follow
+            `trailingSlash: true`; `metadata.permalink` does not always carry the slash (SA-P26). */}
         <meta property="og:title" content={title} />
         {description && <meta property="og:description" content={description} />}
         <meta property="og:type" content="article" />
@@ -162,12 +135,11 @@ export default function DocItemLayoutWrapper(props: Record<string, unknown>) {
         {datePublished && <meta property="article:modified_time" content={datePublished} />}
         <meta property="article:author" content={TEAM_NAME} />
 
-        {/* Per-page JSON-LD: TechArticle (always) + HowTo (when applicable)
-            + FAQPage (when frontmatter `faq` present) + SoftwareApplication (home only). */}
+        {/* Per-page JSON-LD: TechArticle (always) + HowTo (when applicable) + FAQPage (when frontmatter `faq` is
+            present). Person, Zaions and SMS App itself are in the site-wide graph (src/data/publisher.ts). */}
         <script type="application/ld+json">{JSON.stringify(article)}</script>
         {howTo && <script type="application/ld+json">{JSON.stringify(howTo)}</script>}
         {faqPage && <script type="application/ld+json">{JSON.stringify(faqPage)}</script>}
-        {softwareApp && <script type="application/ld+json">{JSON.stringify(softwareApp)}</script>}
       </Head>
       <OriginalLayout {...props} />
     </>

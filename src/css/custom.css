@@ -256,3 +256,22 @@
 
 /* Footer-duplicated nav links step out between the phone menu and 1200 px, so the bar never overlaps (2026-11-20). */
 @media (min-width: 997px) and (max-width: 1199px) { .navbar > .navbar__inner .nav-step-out { display: none; } }
+
+/*
+ * Footer text (smsapp-docs#2). Infima's dark footer colours its links with --ifm-color-secondary, which this theme
+ * sets to a near-black slate (#1f2933), so links and the copyright line sank into the footer. The footer now names
+ * its own colours in both modes: #d8dee9 on #303846 is 8.7:1, #ffffff titles 11.8:1, the hover violet 8.2:1.
+ */
+.footer--dark {
+  --ifm-footer-background-color: #303846;
+  --ifm-footer-color: #d8dee9;
+  --ifm-footer-link-color: #d8dee9;
+  --ifm-footer-link-hover-color: #ddd1ff;
+  --ifm-footer-title-color: #ffffff;
+}
+
+.footer--dark a {
+  text-decoration: underline;
+  text-decoration-color: rgba(216, 222, 233, 0.35);
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,102 @@
+---
+title: SMS App documentation
+description: Prepare an SMS job in the web dashboard, check who will get it, and send it from your own Android phone's SIM. Setup, limits, plans and answers.
+slug: /
+sidebar_position: 1
+faq:
+  - question: Does SMS App send through a cloud SMS gateway?
+    answer: No. Every message leaves from your own Android phone, through its SIM, so your carrier's charges and limits apply to each one. The dashboard only prepares and watches the job; it never sends.
+  - question: Which numbers can a job send to?
+    answer: Ordinary Pakistani mobile numbers in the 030 to 036 ranges. Foreign numbers, landlines, short codes, premium and special-service numbers, and malformed entries are rejected, each with its reason shown before you release the job.
+  - question: Will importing contacts or a CSV file send anything?
+    answer: No. A contact sync, a CSV upload or a saved draft never sends. You see the eligible, excluded and duplicate counts first, and the phone starts only after you release the job yourself.
+  - question: Where do I get the Android app?
+    answer: From the Apps page on smsapp.aoneahsan.com, as a signed APK you install yourself. Later fixes to the app's web layer reach it over the air, so you do not reinstall for each one.
+  - question: Does SMS App read my incoming messages?
+    answer: No. It is not your default SMS app and it never reads, receives or uploads the messages that arrive on your phone. It only sends the jobs you release.
+  - question: What does it cost?
+    answer: The Free plan costs nothing and gives 10 messages on your first day, 10 more for each day in a row you send, up to 70 a day. Pro is $9.99 a month and Family is $8 per seat a month with three seats at least. Your carrier bills each SMS separately.
+---
+
+import DocsFaq from '@site/src/components/DocsFaq';
+
+# SMS App documentation
+
+**Get SMS App:** [web dashboard](https://smsapp.aoneahsan.com) · [Android app (signed APK)](https://smsapp.aoneahsan.com/apps#download) · [plans and prices](https://smsapp.aoneahsan.com/pricing) · [all apps](/apps)
+
+SMS App is for sending one message to many people from a phone you already own. You write the message and choose who gets it in the [web dashboard](https://smsapp.aoneahsan.com), from your phone's synced contacts or a CSV file. The dashboard checks every number before anything moves: only ordinary Pakistani mobile numbers stay in, and every number it drops is shown with its reason. When the list looks right, you release the job, and your Android phone sends it through its own SIM, at least 30 seconds apart, while the dashboard shows each recipient's result.
+
+There is no cloud gateway and no shared pool of phones. Your phone, your SIM and your carrier do the sending, so your carrier's prices and limits apply. A dual-SIM phone shares the work between its SIMs, 50 messages at a time, and each SIM's daily cap grows as delivery reports come back. The app never reads the messages you receive.
+
+These pages are written by the SMS App team. They cover setting up the phone, building a job, the limits each plan sets, and what to do when a send fails.
+
+:::caution[Where the Android app comes from]
+The Android app `com.aoneahsan.smsapp` ("SMS Mobile App") is installed as a signed APK from the [Apps page](https://smsapp.aoneahsan.com/apps#download), not from Google Play. Updates to the app's web layer arrive over the air.
+:::
+
+<a id="start-here"></a>
+## Start here&nbsp;[#](#start-here)
+
+1. **Install the Android app** from the signed APK and sign in with Google: [Install the Android app](./tutorials/04-install-the-android-app.md).
+2. **Register the phone** and switch it on as a sender, then grant SMS and contact access: [Register an Android phone](./how-to/auth-and-devices/register-your-android-device.md).
+3. **Bring in recipients**, either by syncing the phone's contacts or by preparing a CSV file: [Prepare a CSV recipient file](./how-to/auth-and-devices/import-contacts-from-csv.md).
+4. **Build the job, review it and release it** from the dashboard: [Create a job in the admin](./how-to/admin/create-a-job-from-the-admin-dashboard.md).
+5. **Watch the results** and deal with anything that did not go out: [Monitor job progress](./how-to/admin/monitor-job-progress.md).
+
+The whole path, start to finish, is in [Get started with SMS App](./tutorials/01-get-started-in-5-minutes.md).
+
+<a id="popular-guides"></a>
+## Popular guides&nbsp;[#](#popular-guides)
+
+- [Set up a contacts or CSV batch](./tutorials/03-set-up-a-batch-send.md): one job from first upload to release, with the checks in between.
+- [Grant Android permissions](./how-to/auth-and-devices/grant-sms-permissions.md): what the phone asks for, why, and how dual-SIM rotation uses it.
+- [Assign a batch to the selected phone](./how-to/admin/assign-a-batch-to-selected-phone.md): pick the one phone that sends a job.
+- [Handle failures and uncertain outcomes](./how-to/admin/handle-failures-and-partial-sends.md): what each failed or unknown result means and what is safe to do next.
+- [Retry confirmed-safe failures](./how-to/sending-sms/retry-failed-messages.md): send again only where a duplicate cannot happen.
+- [Quotas and limits](./reference/quotas-and-limits.md): every plan limit, the Free daily allowance and the per-SIM caps.
+- [Android permissions](./reference/permissions.md): each permission in the app's manifest and what it is used for.
+- [Routes and screens](./reference/routes-and-screens.md): every dashboard page and phone screen the first release uses.
+- [How Android SMS dispatch works](./explanation/how-silent-sms-works.md): what the phone does, one recipient at a time, after you release a job.
+- [Why SMS App is not a default SMS handler](./explanation/not-a-default-sms-handler.md): why it sends but never reads your inbox.
+- [Privacy and data handling](./explanation/privacy-and-data-handling.md): what is stored, and what never leaves your phone.
+
+<a id="recipient-policy"></a>
+## Recipient policy&nbsp;[#](#recipient-policy)
+
+A job accepts ordinary Pakistani mobile numbers in the `030`–`036` ranges. Local `03…`, `923…`, `00923…` and `+923…` forms are normalized when their structure is unambiguous.
+
+This filter reduces destination risk; it does not prove consent, current ownership, reachability, tariff, balance or delivery. Send only to people who have agreed to hear from you. Carrier charges, sending limits and local rules still apply.
+
+<a id="limits-and-boundaries"></a>
+## Limits and boundaries&nbsp;[#](#limits-and-boundaries)
+
+| Item | Behavior |
+|---|---|
+| Sender | One selected Android phone per job |
+| SIMs | A dual-SIM phone rotates between its SIMs every 50 sends |
+| Each SIM's daily cap | Starts at 150 and can rise to 400 as delivery reports come back |
+| Recipient sources | A completed contact sync from that phone, or a CSV file |
+| Job size | Up to 5,000 unique eligible numbers |
+| CSV size | Up to 5 MiB |
+| Gap between sends | At least 30 seconds |
+| Sender enrollment | Explicit and off by default |
+| Incoming SMS | Never read or uploaded |
+| Cloud gateway | None |
+| Shared phone pool | Not supported |
+| Delivery guarantee | None; the app records the strongest result Android and the carrier report |
+
+Plan limits, such as stored contacts and recipients per job on Free, are in [Quotas and limits](./reference/quotas-and-limits.md). Long jobs can take many hours and may need you again if Android stops the sender, the app closes, the SIM changes or the connection drops.
+
+<a id="questions"></a>
+## Questions people ask first&nbsp;[#](#questions)
+
+<DocsFaq />
+
+<a id="where-to-go-next"></a>
+## Where to go next&nbsp;[#](#where-to-go-next)
+
+- The [how-to guides](./how-to/index.md) cover one task each.
+- The [reference](./reference/index.md) lists permissions, limits, routes and state.
+- The [explanations](./explanation/index.md) cover the architecture, privacy and Android's rules.
+- Moving from another SMS tool? [Moving to SMS App](./compare/index.md) compares them.
+- SMS App is built by [Ahsan Mahmood](https://aoneahsan.com/) under Zaions. His other products are on [More from Zaions](/ecosystem/).

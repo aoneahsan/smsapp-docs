@@ -2,6 +2,8 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
+import { OWNER_KEYWORDS, publisherGraph } from './src/data/publisher';
+import externalLinks from './plugins/external-links';
 
 // SMSApp — public documentation site, by the SMS App team
 // Source: https://github.com/aoneahsan/smsapp-docs
@@ -60,7 +62,11 @@ const config: Config = {
             'PROJECT-CONTEXT.md',
             // docs/PACKAGES.md is the fleet's fixed-path dependency record, never a published page.
             'PACKAGES.md',
+            // docs/search-consoles/fix-log.md is the fleet's fixed-path search fix record, never a published page.
+            'search-consoles/**',
           ],
+          // The link law: third-party Markdown links get nofollow, our own products stay do-follow (src/data/linkPolicy.ts).
+          rehypePlugins: [externalLinks],
           routeBasePath: '/',
           editUrl: `${REPO_URL}/edit/main/`,
           showLastUpdateAuthor: false,
@@ -120,31 +126,11 @@ const config: Config = {
       tagName: 'link',
       attributes: { rel: 'alternate', type: 'application/rss+xml', title: 'SMSApp documentation updates', href: `${SITE_URL}/feed.xml` },
     },
+    // One publisher graph on every page (Person, Zaions, SMS App with its live plans, this site): src/data/publisher.ts.
     {
       tagName: 'script',
       attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'WebSite',
-            '@id': `${SITE_URL}/#website`,
-            url: SITE_URL,
-            name: 'SMSApp Documentation',
-            description: 'Documentation for SMSApp: reviewed SMS jobs prepared in a web dashboard and sent from your own Android phone.',
-            inLanguage: 'en-US',
-            publisher: { '@id': `${SITE_URL}/#org` },
-          },
-          {
-            '@type': 'Organization',
-            '@id': `${SITE_URL}/#org`,
-            name: 'SMSApp',
-            url: APP_URL,
-            logo: `${APP_URL}/icons/icon-512.png`,
-            sameAs: [APP_URL, REPO_URL],
-          },
-        ],
-      }),
+      innerHTML: JSON.stringify(publisherGraph()),
     },
   ],
   themeConfig: {
@@ -152,7 +138,7 @@ const config: Config = {
     metadata: [
       { name: 'yandex-verification', content: 'bfb02722189028cf' },
       { name: 'author', content: TEAM_NAME },
-      { name: 'keywords', content: 'android sms dispatch, web sms admin, pakistan mobile sms, sim sms sender, smsapp documentation' },
+      { name: 'keywords', content: `android sms dispatch, web sms admin, pakistan mobile sms, sim sms sender, smsapp documentation, ${OWNER_KEYWORDS}` },
       { name: 'theme-color', content: '#6e56cf' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'SMSApp Documentation' },
@@ -204,6 +190,7 @@ const config: Config = {
           title: 'Get SMS App',
           items: [
             ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
+            { label: 'Pricing', href: `${APP_URL}/pricing` },
             { label: 'All apps', to: '/apps' },
           ],
         },
@@ -233,6 +220,8 @@ const config: Config = {
             { label: 'Source on GitHub', href: REPO_URL },
             { label: 'Report an issue', href: `${REPO_URL}/issues` },
             { label: 'Contact', href: `${APP_URL}/contact` },
+            { label: 'More from Zaions', to: '/ecosystem/' },
+            { label: 'Built by Ahsan Mahmood', href: 'https://aoneahsan.com/' },
             { label: 'Sitemap', to: '/sitemap' },
             { label: 'Feed', to: '/feed' },
             // Emitted after MDX compilation, so the link checker cannot see them: absolute on purpose.
