@@ -21,7 +21,7 @@ SMS Mobile App is SMS only: your own number on each message to people in Pakista
 3. **Gather the Pakistani mobile numbers** into a CSV with a `phone` column: [Prepare a CSV recipient file](/how-to/auth-and-devices/import-contacts-from-csv).
 4. **Install the app on the phone whose SIM will send,** checking the SHA-256 on the download page: [Install the Android app](/tutorials/install-the-android-app). Then [register the phone](/how-to/auth-and-devices/register-your-android-device).
 5. **Create the job and read the review screen.** [Create a job](/how-to/admin/create-a-job-from-the-admin-dashboard); excluded numbers are listed with the reason.
-6. **Release and follow it.** [Monitor job progress](/how-to/admin/monitor-job-progress).
+6. **Release and follow it.** [Monitor campaign progress](/how-to/admin/monitor-job-progress).
 
 ## What does not move
 

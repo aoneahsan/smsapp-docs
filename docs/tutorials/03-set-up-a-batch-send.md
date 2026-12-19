@@ -1,35 +1,43 @@
 ---
-title: Set up a contacts or CSV batch
-description: Prepare, review, assign, and start a bounded SMS job on one selected Android phone.
+title: Set up a campaign from a contact list
+description: "One campaign from a spreadsheet to its results: import the list, read what was left out, write the message, start it and follow it."
 sidebar_position: 3
 slug: /tutorials/set-up-a-batch-send
 ---
 
-# Set up a contacts or CSV batch
+# Set up a campaign from a contact list
 
-<a id="choose-the-sender"></a>
-## Choose the sender&nbsp;[#](#choose-the-sender)
+This walks through one real campaign: a shop telling its customers about new opening hours. Use your own list as you go. You need a phone that shows **Ready to send** on **My phones**; [Get started](./01-get-started-in-5-minutes.md) covers that.
 
-Open the admin batch import screen and select one phone owned by the signed-in account. The phone must be active, explicitly enabled, on the current sender protocol, granted SMS permission, and configured with a default SMS subscription.
+<a id="bring-in-the-list"></a>
+## Bring in the list&nbsp;[#](#bring-in-the-list)
 
-For contact-based jobs, the selected phone is also the contact source. SMSApp does not mix another phone's address book into this milestone.
+Export the customers to a CSV file with a `name` and a `number` column, then import it under **Contacts**. A file holds up to 5,000 rows and 5 MB.
 
-<a id="choose-recipients"></a>
-## Choose recipients&nbsp;[#](#choose-recipients)
+Say the shop's file has 240 rows. **Last import** might read: 221 added, 12 repeated in the file, 7 not sendable. Open the **Not sendable** filter and look at the reasons. A landline there is expected. A mobile number with a digit missing is worth correcting in your own records, then importing again.
 
-- **Synced contacts:** choose the latest completed sync from the selected phone.
-- **CSV:** upload a UTF-8 CSV up to 5 MiB with a recognized phone column.
+<a id="write-something-short"></a>
+## Write something short&nbsp;[#](#write-something-short)
 
-The recipient policy normalizes eligible ordinary Pakistani mobile values and deduplicates the normalized results. It excludes all destinations outside `030`–`036`, including foreign, landline, short, service, premium, malformed, and unrecognized values.
+Open **New campaign**. The shop writes:
 
-<a id="compose-and-review"></a>
-## Compose and review&nbsp;[#](#compose-and-review)
+> Rehman Stores: from Monday we open at 9 am and close at 10 pm, Sunday too. Reply STOP to this number if you'd rather not hear from us.
 
-Enter one message for the batch. Review the message, SMS segment estimate, accepted recipients, duplicate count, and exclusion reasons. A batch may contain at most 5,000 unique eligible recipients; SMSApp rejects an oversized input instead of silently truncating it.
+That fits in one part. The page counts parts while you type, because every extra part is another SMS for every person. The app doesn't read replies, so look at the phone's own messages for anyone who answers STOP and leave them out next time.
 
-<a id="create-and-start"></a>
-## Create and start&nbsp;[#](#create-and-start)
+<a id="choose-the-audience-and-phone"></a>
+## Choose the audience and phone&nbsp;[#](#choose-the-audience-and-phone)
 
-Create the draft, open its detail screen, and confirm the selected phone. Starting dispatch is a separate explicit action. Do not repeat the action while the browser is waiting; refresh the detail screen and verify whether the job already exists.
+Pick **One source**, the CSV import, so the rest of your contact book isn't included. Then choose the shop's phone. The estimate says about 2 days: 221 people at 150 a day from one SIM. On the Free plan a campaign holds 100 people, so this one needs Pro.
 
-Keep the Android sender enabled. Pause or cancel before changing SIM, permission, account, or phone configuration. An SMS already handed to Android cannot be recalled.
+<a id="start-and-follow"></a>
+## Start and follow&nbsp;[#](#start-and-follow)
+
+**Start campaign** shows the number of people, the parts and the phone once more. Confirm, and the campaign page opens. You can close the browser; the phone carries on.
+
+Look in again after an hour. A few failures are normal. If many fail, or the count stops moving, the page says why: see [Handle failed and stalled messages](../how-to/admin/handle-failures-and-partial-sends.md).
+
+<a id="when-it-finishes"></a>
+## When it finishes&nbsp;[#](#when-it-finishes)
+
+Compare **Delivered** with **Accepted by the network**, and read the list of reasons. Numbers that can't be reached are now on your excluded numbers, so the next campaign starts with a cleaner list.

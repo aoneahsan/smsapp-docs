@@ -1,6 +1,6 @@
 ---
 title: Quotas and limits
-description: SMSApp plan limits plus the fixed recipient, CSV, phone, SIM and destination limits every job follows.
+description: SMS App plan limits plus the fixed recipient, CSV, phone, SIM and destination limits every job follows.
 sidebar_position: 3
 ---
 

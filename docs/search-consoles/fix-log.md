@@ -3,6 +3,16 @@
 Newest entry first. Format: `aoneahsan-cccs-search-issue-remediation` (references/templates.md). This folder is
 excluded from the published site (`docusaurus.config.ts` docs `exclude`).
 
+## 2026-12-19 — aoneahsan/smsapp-docs#1 box 4: thin pages that described an older app
+
+**What was wrong.** Fourteen of the 27 named pages had 38 to 143 words, and several described screens people no longer use: an "admin batch import", a Google account "authorized for the project", one SIM per job.
+
+**Fix.** The nine how-to pages, two tutorials, the tutorial, explanation and reference indexes, four explanations, "Routes and screens" and "About" are written again from the app's own screens (campaigns, contact book, My phones, delivery checks). Addresses are unchanged. Headings' anchors now match their text.
+
+**Check.** The build reports no broken anchors; each named page is over 110 words and has at least two links from other pages' text, apart from the index, feed and about pages, which every page's footer links.
+
+**Live proof.** live 2026-12-19.
+
 ## 2026-12-19 — "More from Zaions" in the owner's order
 
 The vendored roster follows the owner's order of 2026-12-19 (`projects-finalization-record` commit `18807c9`). The band before the footer shows every product with a `mainOrder`, lowest number first, without this host's own product. `/ecosystem` shows every product, main ones first, then the rest by id. aoneahsan.com (button "Visit aoneahsan.com") and SlackVault joined the list, each with a line written for this site.

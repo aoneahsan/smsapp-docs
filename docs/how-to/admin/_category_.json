@@ -1,7 +1,7 @@
 {
-  "label": "Admin: jobs & batches",
+  "label": "Campaigns and phones",
   "position": 3,
   "collapsible": true,
   "collapsed": true,
-  "description": "Create, assign, monitor, pause, cancel, and reconcile owner-managed jobs."
+  "description": "Create a campaign, choose the phone, follow it and handle failures."
 }

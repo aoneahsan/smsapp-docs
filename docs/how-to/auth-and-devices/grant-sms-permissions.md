@@ -1,6 +1,6 @@
 ---
 title: Grant Android permissions
-description: Grant only the SMS and contacts permissions needed for an owner-managed sending phone.
+description: What SMS App asks Android for, when it asks, and what still works if you say no to contacts or phone access.
 sidebar_position: 3
 ---
 
@@ -9,14 +9,14 @@ sidebar_position: 3
 <a id="sms-permission"></a>
 ## SMS permission&nbsp;[#](#sms-permission)
 
-Open SMSApp settings and enable the sender. Android prompts for `SEND_SMS` when needed. Approve it only on a phone you control and intend to use for dispatch. If denied or later removed, the phone must remain unavailable for jobs.
+Android asks for `SEND_SMS` when the phone is about to become a sender. Allow it only on a phone you own and want to send from. If you refuse it or take it back later, **My phones** says so and the phone can't be chosen for a campaign.
 
-SMSApp is send-only. It does not request permission to read or receive SMS and is not a default SMS handler.
+SMS App only sends. It does not request permission to read or receive SMS and is not a default SMS handler.
 
 <a id="contacts-permission"></a>
 ## Contacts permission&nbsp;[#](#contacts-permission)
 
-Grant `READ_CONTACTS` only if you will create jobs from this phone's address book. Permission allows the app to read the address book locally; cloud sync still requires a separate **Sync Contacts Now** action.
+Grant `READ_CONTACTS` only if you want this phone's address book in your contact book. Allowing it uploads nothing. That happens when you open **Contacts** in the app and tap **Sync this phone's contacts**.
 
 The sync sends only the name and phone fields required for recipient selection. Address-book presence does not establish consent to message a person.
 

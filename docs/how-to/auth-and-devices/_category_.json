@@ -1,7 +1,7 @@
 {
-  "label": "Auth, devices, contacts",
+  "label": "Phones and contacts",
   "position": 1,
   "collapsible": true,
   "collapsed": true,
-  "description": "Sign in, register an Android phone, grant permissions, sync contacts, and prepare CSV input."
+  "description": "Sign in, register a phone, allow what it needs and import people."
 }

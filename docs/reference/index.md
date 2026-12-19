@@ -1,20 +1,22 @@
 ---
 title: Reference
-description: Exact first-release SMSApp permissions, limits, routes, data, and security boundaries.
+description: "Exact values for SMS App: plan and SIM limits, Android permissions, dashboard pages, stored records and who can read what."
 sidebar_position: 1
 slug: /reference
 ---
 
 # Reference
 
-| Page | Covers |
-|---|---|
-| [Permissions](./permissions.md) | Android permissions used and permissions deliberately absent |
-| [Quotas and limits](./quotas-and-limits.md) | Recipient, CSV, SIM, and pacing limits |
-| [Routes and screens](./routes-and-screens.md) | Relevant Android/web workflow routes |
-| [Data model](./firestore-data-model.md) | Phones, contacts, jobs, recipients, attempts and plans |
-| [Access boundaries](./security-rules.md) | Account, admin, assignment, plan and destination checks |
-| [Services and events](./services-and-events.md) | Browser, Supabase and Android responsibilities |
-| [Configuration](./configuration-and-env.md) | Release configuration without secret values |
+Look here for an exact number, name or rule. For the steps of a task, use the [how-to guides](../how-to/index.md).
 
-The private application source and release tracker are authoritative. This site documents the intended verified release contract and must be updated when that contract changes.
+| Page | What you can look up |
+|---|---|
+| [Quotas and limits](./quotas-and-limits.md) | What each plan includes, the Free daily allowance, each SIM's daily and hourly cap, file sizes |
+| [Android permissions](./permissions.md) | Every permission in the app, what it is for, and the ones it never asks for |
+| [Routes and screens](./routes-and-screens.md) | Which page does what, with its address |
+| [Data model](./firestore-data-model.md) | The records kept for your account: phones, contacts, jobs, recipients, attempts |
+| [Access boundaries](./security-rules.md) | Who can read or change each record, and what the database checks by itself |
+| [Services and state flow](./services-and-events.md) | What the browser, the database and the phone are each responsible for |
+| [Release configuration](./configuration-and-env.md) | The app's ID, its web addresses and how it is distributed |
+
+Three numbers people look for most: a SIM starts at **150** messages a day, one campaign holds up to **5,000** people on Pro and Family, and a CSV file can be up to **5 MB**.

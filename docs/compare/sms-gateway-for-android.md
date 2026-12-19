@@ -23,7 +23,7 @@ Open the scripts that call SMSGate. Anything that fires on its own (an order ale
 3. **Install SMS Mobile App on the phone that will send.** Get it from the download page and compare the SHA-256 before you open the file: [Install the Android app](/tutorials/install-the-android-app).
 4. **Sign in, register the phone, allow SMS.** [Sign in with Google](/how-to/auth-and-devices/sign-in-with-google), [register your Android device](/how-to/auth-and-devices/register-your-android-device), [grant SMS permissions](/how-to/auth-and-devices/grant-sms-permissions).
 5. **Create the job and read what was dropped.** [Create a job](/how-to/admin/create-a-job-from-the-admin-dashboard). Numbers your script used to send to may now be excluded: only `030` to `036` mobiles go through, each refusal comes with its reason, and there is no override.
-6. **Release it and follow the delivery reports.** [Monitor job progress](/how-to/admin/monitor-job-progress).
+6. **Release it and follow the delivery reports.** [Monitor campaign progress](/how-to/admin/monitor-job-progress).
 
 ## What you give up
 

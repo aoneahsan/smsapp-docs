@@ -1,6 +1,6 @@
 ---
 title: Privacy and data handling
-description: What SMSApp reads, stores, sends, and deliberately excludes in the owner-managed workflow.
+description: What SMS App reads, stores, sends, and deliberately excludes in the owner-managed workflow.
 sidebar_position: 6
 ---
 
@@ -9,14 +9,14 @@ sidebar_position: 6
 <a id="data-used"></a>
 ## Data used&nbsp;[#](#data-used)
 
-SMSApp uses the authenticated owner identity, registered-phone state, selected contact names and phone values, batch message, normalized recipients, claim/result state, and operational timestamps needed to run the job.
+SMS App uses your Google sign-in, the state of your registered phones, the names and numbers in your contact book, the messages you write, who each one goes to, and the result and time of each send.
 
 Contact sync is both permission-gated and owner-initiated. It stores the minimum name and phone fields required for recipient selection, scoped to the owner and source phone. A completed-generation marker prevents an interrupted replacement sync from appearing current.
 
 <a id="data-not-used"></a>
 ## Data not used&nbsp;[#](#data-not-used)
 
-SMSApp does not read or upload received SMS, call logs, location, advertising IDs, or legacy external-storage contents. It is not a default SMS handler. A public sender pool is not part of the first release.
+SMS App does not read or upload received SMS, call logs, location, advertising IDs, or legacy external-storage contents. It is not a default SMS handler. A public sender pool is not part of the first release.
 
 <a id="operational-responsibility"></a>
 ## Operational responsibility&nbsp;[#](#operational-responsibility)

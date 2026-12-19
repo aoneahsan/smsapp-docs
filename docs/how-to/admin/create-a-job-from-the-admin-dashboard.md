@@ -1,18 +1,42 @@
 ---
-title: Create a job in the admin
-description: Create a reviewed contacts or CSV draft for one selected owner-managed phone.
+title: Create a campaign
+description: "Write the message, choose who gets it and which phone sends it, and read the estimate before you start. Step by step, in the dashboard."
 sidebar_position: 1
 ---
 
-# Create a job in the admin
+# Create a campaign
 
-1. Open the admin batch import route.
-2. Select an owned Android phone that reports current sender readiness.
-3. Choose **Synced contacts from phone** or **CSV file**.
-4. Enter the shared message.
-5. Review accepted destinations, exclusions, duplicates, and segment estimates.
-6. Create the draft.
+A campaign is one message to many people from one of your phones. You build it in the dashboard, on **New campaign**. You need a [phone that is ready](../auth-and-devices/register-your-android-device.md) and people in your [contact book](../auth-and-devices/import-contacts-from-csv.md).
 
-Creation snapshots the message and recipients. It does not start dispatch. The contact source and sending device are the same phone for this milestone. The CSV path also requires a selected sending phone.
+<a id="1-write-the-message"></a>
+## 1. Write the message&nbsp;[#](#1-write-the-message)
 
-The job is limited to 5,000 unique eligible ordinary Pakistani mobile destinations. Oversized, malformed, foreign, landline, service, short, premium, and unrecognized inputs are blocked.
+Give the campaign a name only you will see, then write the text. The page counts as you type:
+
+- A plain text fits 160 characters in one SMS. With Urdu or an emoji, 70.
+- A longer text is split into parts, and each part is one SMS on your SIM for every person.
+- A link lowers delivery from a personal SIM. Unless you choose to keep it, the link is written out in words, which networks are more likely to let through.
+
+**Check with AI** can suggest a shorter text. It reads your text and your delivery numbers, never a phone number, and nothing changes until you accept it.
+
+<a id="2-choose-who-gets-it"></a>
+## 2. Choose who gets it&nbsp;[#](#2-choose-who-gets-it)
+
+Pick everyone in your contact book who can receive messages, or only the people from one phone or one CSV file. The page shows how many will be sent, how many are left out and how many of those failed before. Your plan sets how many people one campaign can hold: 100 on Free, 5,000 on Pro and Family.
+
+<a id="3-choose-the-phone"></a>
+## 3. Choose the phone&nbsp;[#](#3-choose-the-phone)
+
+Only a phone that is online, switched on and not resting can be chosen. The others say what's wrong. Under your choice is an estimate in days, worked out from that phone's SIMs and their daily caps.
+
+<a id="4-start-it"></a>
+## 4. Start it&nbsp;[#](#4-start-it)
+
+**Start campaign** asks once more, with the number of people, the parts and the phone. Until you choose **Yes, start sending**, nothing has gone out. On the Free plan it also tells you how many go today and how many carry on from tomorrow.
+
+Next: [watch the results](./monitor-job-progress.md), or pause and cancel from the same page.
+
+<a id="only-people-who-agreed"></a>
+## Only people who agreed&nbsp;[#](#only-people-who-agreed)
+
+A number in your address book isn't permission to message it. Send to people who asked to hear from you, and leave out anyone who tells you to stop.

@@ -40,22 +40,22 @@ The Android app `com.aoneahsan.smsapp` ("SMS Mobile App") is installed as a sign
 1. **Install the Android app** from the signed APK and sign in with Google: [Install the Android app](./tutorials/04-install-the-android-app.md).
 2. **Register the phone** and switch it on as a sender, then grant SMS and contact access: [Register an Android phone](./how-to/auth-and-devices/register-your-android-device.md).
 3. **Bring in recipients**, either by syncing the phone's contacts or by preparing a CSV file: [Prepare a CSV recipient file](./how-to/auth-and-devices/import-contacts-from-csv.md).
-4. **Build the job, review it and release it** from the dashboard: [Create a job in the admin](./how-to/admin/create-a-job-from-the-admin-dashboard.md).
-5. **Watch the results** and deal with anything that did not go out: [Monitor job progress](./how-to/admin/monitor-job-progress.md).
+4. **Create a campaign and start it** from the dashboard: [Create a campaign](./how-to/admin/create-a-job-from-the-admin-dashboard.md).
+5. **Watch the results** and deal with anything that did not go out: [Monitor campaign progress](./how-to/admin/monitor-job-progress.md).
 
 The whole path, start to finish, is in [Get started with SMS App](./tutorials/01-get-started-in-5-minutes.md).
 
 <a id="popular-guides"></a>
 ## Popular guides&nbsp;[#](#popular-guides)
 
-- [Set up a contacts or CSV batch](./tutorials/03-set-up-a-batch-send.md): one job from first upload to release, with the checks in between.
+- [Set up a campaign from a contact list](./tutorials/03-set-up-a-batch-send.md): one campaign from a spreadsheet to its results.
 - [Grant Android permissions](./how-to/auth-and-devices/grant-sms-permissions.md): what the phone asks for, why, and how dual-SIM rotation uses it.
-- [Assign a batch to the selected phone](./how-to/admin/assign-a-batch-to-selected-phone.md): pick the one phone that sends a job.
-- [Handle failures and uncertain outcomes](./how-to/admin/handle-failures-and-partial-sends.md): what each failed or unknown result means and what is safe to do next.
-- [Retry confirmed-safe failures](./how-to/sending-sms/retry-failed-messages.md): send again only where a duplicate cannot happen.
+- [Choose the phone that sends](./how-to/admin/assign-a-batch-to-selected-phone.md): which phone to use, and why one can't be chosen.
+- [Handle failed and stalled messages](./how-to/admin/handle-failures-and-partial-sends.md): what each reason means and what to check on the phone.
+- [Resend undelivered messages](./how-to/sending-sms/retry-failed-messages.md): who gets picked, and who might get it twice.
 - [Quotas and limits](./reference/quotas-and-limits.md): every plan limit, the Free daily allowance and the per-SIM caps.
 - [Android permissions](./reference/permissions.md): each permission in the app's manifest and what it is used for.
-- [Routes and screens](./reference/routes-and-screens.md): every dashboard page and phone screen the first release uses.
+- [Routes and screens](./reference/routes-and-screens.md): every dashboard page with its address, and what works only on the phone.
 - [How Android SMS dispatch works](./explanation/how-silent-sms-works.md): what the phone does, one recipient at a time, after you release a job.
 - [Why SMS App is not a default SMS handler](./explanation/not-a-default-sms-handler.md): why it sends but never reads your inbox.
 - [Privacy and data handling](./explanation/privacy-and-data-handling.md): what is stored, and what never leaves your phone.

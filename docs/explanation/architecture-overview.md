@@ -1,12 +1,12 @@
 ---
 title: Architecture overview
-description: How the SMSApp web dashboard, the Supabase database, and each user's own Android sender work together.
+description: How the SMS App web dashboard, the Supabase database, and each user's own Android sender work together.
 sidebar_position: 2
 ---
 
 # Architecture overview
 
-SMSApp separates job control from SMS transport. You sign in with Google, register your own Android phone, choose one recipient source, review a snapshot of the job and start it. Supabase (Postgres with row-level security) stores the account, phone, contact and job records. Your selected Android phone claims recipients and sends through its configured SIM.
+SMS App separates job control from SMS transport. You sign in with Google, register your own Android phone, choose one recipient source, review a snapshot of the job and start it. Supabase (Postgres with row-level security) stores the account, phone, contact and job records. Your selected Android phone claims recipients and sends through its configured SIM.
 
 <a id="why-three-parts"></a>
 ## Why three parts&nbsp;[#](#why-three-parts)

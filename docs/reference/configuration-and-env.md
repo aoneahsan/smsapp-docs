@@ -1,6 +1,6 @@
 ---
 title: Release configuration
-description: Public release identity and configuration boundaries for SMSApp without credential values.
+description: Public release identity and configuration boundaries for SMS App without credential values.
 sidebar_position: 8
 ---
 

@@ -21,7 +21,7 @@ SMS Mobile App suits someone who wants the message to carry their own number, a 
 3. **Turn your mass-text list into a CSV** of `030` to `036` numbers: [Prepare a CSV recipient file](/how-to/auth-and-devices/import-contacts-from-csv).
 4. **Install the app and register the phone.** From the download page, checking the SHA-256: [Install the Android app](/tutorials/install-the-android-app). Then [register your Android device](/how-to/auth-and-devices/register-your-android-device).
 5. **Create the job and read the review screen.** Exclusions are listed with their reason: [Create a job](/how-to/admin/create-a-job-from-the-admin-dashboard).
-6. **Release it and watch it run.** [Monitor job progress](/how-to/admin/monitor-job-progress).
+6. **Release it and watch it run.** [Monitor campaign progress](/how-to/admin/monitor-job-progress).
 
 ## What stays behind
 

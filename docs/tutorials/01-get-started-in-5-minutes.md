@@ -1,56 +1,56 @@
 ---
-title: Get started with SMSApp
-description: Register one Android phone, sync its contacts, and prepare a reviewed SMS job in the web admin.
+title: Get started with SMS App
+description: "From an empty account to one test message in your own hand: install the app, sign in twice, add a number and start a tiny campaign."
 sidebar_position: 1
 slug: /tutorials/get-started
 ---
 
-# Get started with SMSApp
+# Get started with SMS App
 
-This walkthrough connects one owner-managed Android phone to the web admin. It does not send a real message until you explicitly start a reviewed job.
+By the end of this page your phone will have sent one real message, to a number you own. Nothing goes to anyone else.
 
 <a id="before-you-start"></a>
 ## Before you start&nbsp;[#](#before-you-start)
 
-You need an Android phone with an active SMS-capable SIM, an APK from the owner's verified release channel, access to the SMSApp web admin, and a Google account authorized for the project. If you plan to run a real test, use a number you own and confirm your carrier tariff first.
+You need an Android phone with a Pakistani SIM that can send SMS, a Google account and a computer. Your carrier charges its normal rate for the test messages.
 
 <a id="connect-the-phone"></a>
 ## Connect the phone&nbsp;[#](#connect-the-phone)
 
-1. [Install the APK](./04-install-the-android-app.md).
-2. Open SMSApp and sign in.
-3. Register the current Android phone.
-4. In Android settings, choose a default SMS subscription.
-5. In SMSApp settings, grant `SEND_SMS` and explicitly enable the sender. Enrollment starts off.
-6. Keep the app open while the first readiness update reaches the server.
+1. [Install the app](./04-install-the-android-app.md) on the phone.
+2. Sign in with Google on the phone, then at [smsapp.aoneahsan.com](https://smsapp.aoneahsan.com) on the computer, with the same account.
+3. On the phone, allow SMS. With two SIMs, allow phone access too, so the app can use both.
+4. Go to **Settings → Device → Batch sending** and turn it on.
+5. On the computer, open **My phones** and wait for your phone to show **Ready to send**.
 
-The admin should show the same phone and report whether SMS permission, default-SIM selection, protocol version, and sender service are ready. A recent sign-in alone does not mean the phone is ready to send.
+<a id="check-delivery"></a>
+## Check delivery&nbsp;[#](#check-delivery)
 
-<a id="sync-contacts"></a>
-## Sync contacts&nbsp;[#](#sync-contacts)
+On the phone's card, choose **Run a delivery check** and enter your own number. Three messages arrive, and the card tells you how many were reported as delivered. If Android asks whether the app may send many messages, tap **Always allow**.
 
-1. Grant contact access on the phone.
-2. Separately choose **Sync Contacts Now**.
-3. Wait for the completed-sync timestamp.
+<a id="add-your-own-number"></a>
+## Add your own number&nbsp;[#](#add-your-own-number)
 
-Contact permission does not start a cloud upload on its own. The completed generation contains the minimum name and phone fields needed for this workflow and remains scoped to the signed-in owner and source phone.
+Save this as a CSV file, with your number in it:
 
-<a id="prepare-a-job"></a>
-## Prepare a job&nbsp;[#](#prepare-a-job)
+```csv
+name,number
+Me,03001234567
+```
 
-1. Open the web admin batch import screen.
-2. Select the registered phone.
-3. Select **Synced contacts from phone** or **CSV file**.
-4. Enter one SMS message.
-5. Review eligible, excluded, and duplicate totals.
-6. Create the draft and open its detail screen.
-7. Confirm the same phone as the only sender.
+Open **Contacts**, import the file and check that it says one was added. To use the phone's address book instead, open **Contacts** in the app and tap **Sync this phone's contacts**. That adds numbers to your contact book and sends nothing.
 
-Only ordinary Pakistani mobile destinations in the `030`–`036` ranges remain eligible. Excluded rows cannot be overridden.
+<a id="send-your-first-campaign"></a>
+## Send your first campaign&nbsp;[#](#send-your-first-campaign)
 
-<a id="send-a-controlled-test"></a>
-## Send a controlled test&nbsp;[#](#send-a-controlled-test)
+1. Open **New campaign**, name it "Test" and write a short message.
+2. Under **Who gets it**, choose one source, the CSV import. It should say 1 will be sent.
+3. Choose your phone, then **Start campaign**, then **Yes, start sending**.
+4. The campaign page opens. Watch the message go from queued to accepted, and then to delivered if your carrier returns reports.
 
-Before a larger job, create a one-recipient batch using a safe number you own. Start dispatch once, keep the phone available, and check the recipient outcome in the batch detail. A sent callback means Android accepted the send attempt; it is not a guarantee that the carrier delivered the message.
+<a id="what-next"></a>
+## What next&nbsp;[#](#what-next)
 
-If the outcome is uncertain, stop. Reconcile the handset and carrier state before deciding whether another attempt is safe.
+- [Set up a real campaign](./03-set-up-a-batch-send.md), from list to results.
+- [Plan a large send](../how-to/sending-sms/send-a-silent-batch-sms.md) before you message more than a hundred people.
+- [Quotas and limits](../reference/quotas-and-limits.md) has the Free allowance: 10 messages on day 1, and more each day in a row that you send.

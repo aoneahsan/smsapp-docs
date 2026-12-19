@@ -1,6 +1,6 @@
 ---
 title: Android permissions
-description: Android permissions used by the SMSApp owner-managed sender and permissions deliberately absent.
+description: Android permissions used by the SMS App owner-managed sender and permissions deliberately absent.
 sidebar_position: 2
 ---
 
@@ -19,6 +19,6 @@ sidebar_position: 2
 | `VIBRATE` | Haptic feedback and notification behavior. |
 | `com.google.android.gms.permission.AD_ID` | Declared in the manifest, as in every app the SMS App team ships, so store data declarations stay the same across them. |
 
-SMSApp does not request inbox/read-SMS, receive-SMS, call-log, location, legacy external-storage, exact-alarm or Privacy Sandbox ad-services access; the build removes the ones its libraries would add. It is not a default SMS handler.
+SMS App does not request inbox/read-SMS, receive-SMS, call-log, location, legacy external-storage, exact-alarm or Privacy Sandbox ad-services access; the build removes the ones its libraries would add. It is not a default SMS handler.
 
 SMS permission and contact permission are independent. Granting contact access does not enable sending or upload contacts; granting SMS access does not start a job. Sender enrollment and cloud contact sync each require a separate owner action.

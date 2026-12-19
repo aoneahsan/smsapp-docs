@@ -1,27 +1,43 @@
 ---
-title: Handle failures and uncertain outcomes
-description: Diagnose readiness, carrier, and callback problems without creating duplicate SMS attempts.
+title: Handle failed and stalled messages
+description: "Tell a number problem from a phone or SIM problem, answer the Android bulk SMS prompt, and know what SMS App retries by itself."
 sidebar_position: 4
 ---
 
-# Handle failures and uncertain outcomes
+# Handle failed and stalled messages
 
-<a id="phone-not-ready"></a>
-## Phone not ready&nbsp;[#](#phone-not-ready)
+The campaign page lists why messages didn't arrive. Every reason is one of two kinds, and SMS App treats them differently.
 
-Open the Android app and confirm the signed-in account, active registration, explicit sender enrollment, `SEND_SMS` permission, configured default SMS subscription, and sender-service state. Keep the phone online long enough to publish readiness.
+<a id="number-problems"></a>
+## Number problems&nbsp;[#](#number-problems)
 
-<a id="confirmed-failure"></a>
-## Confirmed failure&nbsp;[#](#confirmed-failure)
+The delivery report says failed, the number is invalid, or two campaigns reached nobody there. The number joins your excluded numbers and later campaigns leave it out. There is nothing to fix on the phone.
 
-Correct the reported cause before using the retry action. Common causes include missing permission, missing default SIM, no carrier service, or a phone becoming unavailable before dispatch. The destination policy runs again and can block a previously staged value if policy changes.
+<a id="phone-and-sim-problems"></a>
+## Phone and SIM problems&nbsp;[#](#phone-and-sim-problems)
 
-<a id="uncertain-outcome"></a>
-## Uncertain outcome&nbsp;[#](#uncertain-outcome)
+These are tried again and never block the number.
 
-Do not bulk retry. Android may have accepted the SMS before the app lost its callback or result upload. Check the phone and carrier records, then resolve the recipient explicitly. Treat duplicate-message risk as more important than making the progress counter look complete.
+| Reason shown | What to check |
+|---|---|
+| Radio off (code 2) | Flight mode, or a SIM switched off |
+| No service on the phone (code 4) | Signal, and whether the SIM is active |
+| Android's sending limit (code 5) | Answer Android's prompt on the phone |
+| Send failed on the phone | Usually passes. If it keeps happening, restart the phone |
 
-<a id="long-job-interrupted"></a>
-## Long job interrupted&nbsp;[#](#long-job-interrupted)
+After three such faults in a row, that SIM rests for an hour. On a dual-SIM phone the other SIM carries on.
 
-Android can stop a foreground task, the phone can reboot, or connectivity can disappear. Reopen SMSApp, restore readiness, and resume only the recipients that remain safely pending. Never replay the full source file as a new job without comparing existing outcomes.
+<a id="androids-bulk-sms-prompt"></a>
+## Android's bulk SMS prompt&nbsp;[#](#androids-bulk-sms-prompt)
+
+Android asks before an app sends many messages, about 30 in 30 minutes. Until someone answers, messages stall on the phone. Tap **Always allow** the first time it appears. The question is for the whole app, so switching SIMs doesn't avoid it.
+
+<a id="a-sim-that-rests-for-a-day"></a>
+## A SIM that rests for a day&nbsp;[#](#a-sim-that-rests-for-a-day)
+
+If delivery on a SIM drops below 80%, it rests for 24 hours and its daily cap returns to 150. That protects the number: carriers block SIMs that keep sending messages nobody receives. Check the message for a link or extra parts before the next campaign.
+
+<a id="no-report-at-all"></a>
+## No report at all&nbsp;[#](#no-report-at-all)
+
+After 48 hours without a delivery report, the page says so. The message may have arrived. Ask one of the recipients before you [resend](../sending-sms/retry-failed-messages.md).

@@ -1,12 +1,12 @@
 ---
 title: Data model
-description: Public overview of the account, phone, contact, job, recipient and attempt records SMSApp keeps in Supabase.
+description: Public overview of the account, phone, contact, job, recipient and attempt records SMS App keeps in Supabase.
 sidebar_position: 5
 ---
 
 # Data model
 
-SMSApp's records live in a Supabase Postgres database. Every table has row-level security.
+SMS App's records live in a Supabase Postgres database. Every table has row-level security.
 
 | Record | Responsibility |
 |---|---|

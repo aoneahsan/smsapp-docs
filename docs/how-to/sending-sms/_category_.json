@@ -1,7 +1,7 @@
 {
-  "label": "Sending SMS",
+  "label": "Large sends and resends",
   "position": 2,
   "collapsible": true,
   "collapsed": true,
-  "description": "Prepare an owner-managed batch and handle confirmed-safe retries."
+  "description": "Plan a long list and resend what did not arrive."
 }
