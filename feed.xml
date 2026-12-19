@@ -19,28 +19,28 @@
       <link>https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/grant-sms-permissions/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/grant-sms-permissions/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Grant only the SMS and contacts permissions needed for an owner-managed sending phone.</description>
+      <description>What SMS App asks Android for, when it asks, and what still works if you say no to contacts or phone access.</description>
     </item>
     <item>
       <title>Android permissions</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/permissions/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/permissions/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Android permissions used by the SMSApp owner-managed sender and permissions deliberately absent.</description>
+      <description>Android permissions used by the SMS App owner-managed sender and permissions deliberately absent.</description>
     </item>
     <item>
       <title>Quotas and limits</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/quotas-and-limits/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/quotas-and-limits/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
-      <description>SMSApp plan limits plus the fixed recipient, CSV, phone, SIM and destination limits every job follows.</description>
+      <description>SMS App plan limits plus the fixed recipient, CSV, phone, SIM and destination limits every job follows.</description>
     </item>
     <item>
       <title>Access boundaries</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/security-rules/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/security-rules/</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Authorization and validation boundaries for SMSApp phones, contacts, jobs and recipients, enforced in the database.</description>
+      <description>Authorization and validation boundaries for SMS App phones, contacts, jobs and recipients, enforced in the database.</description>
     </item>
     <item>
       <title>White-label &amp; licensing</title>
@@ -194,63 +194,63 @@
       <link>https://smsapp-docs.aoneahsan.com/explanation/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
-      <description>SMSApp architecture, Android dispatch, privacy, and policy choices.</description>
+      <description>Why SMS App sends from your own phone, what it can and cannot know about delivery, what it stores, and why it is not on Google Play.</description>
     </item>
     <item>
       <title>SMS permission and Google Play</title>
       <link>https://smsapp-docs.aoneahsan.com/explanation/google-play-sms-policy/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/google-play-sms-policy/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Why SMSApp ships as a signed APK instead of through Google Play, and how the app uses the SMS permission.</description>
+      <description>Google Play allows the SMS permission mostly to default messaging apps. Why SMS App ships as a signed APK, and how you check the file.</description>
     </item>
     <item>
       <title>Release configuration</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/configuration-and-env/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/configuration-and-env/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Public release identity and configuration boundaries for SMSApp without credential values.</description>
+      <description>Public release identity and configuration boundaries for SMS App without credential values.</description>
     </item>
     <item>
       <title>Install the Android app</title>
       <link>https://smsapp-docs.aoneahsan.com/tutorials/install-the-android-app/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/tutorials/install-the-android-app/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Install SMSApp from its signed APK, check the SHA-256 checksum, and confirm its application identity before setup.</description>
+      <description>Install SMS App from its signed APK, check the SHA-256 checksum, and confirm its application identity before setup.</description>
     </item>
     <item>
       <title>Architecture overview</title>
       <link>https://smsapp-docs.aoneahsan.com/explanation/architecture-overview/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/architecture-overview/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>How the SMSApp web dashboard, the Supabase database, and each user&apos;s own Android sender work together.</description>
+      <description>How the SMS App web dashboard, the Supabase database, and each user&apos;s own Android sender work together.</description>
     </item>
     <item>
       <title>Why the sender is Android-only</title>
       <link>https://smsapp-docs.aoneahsan.com/explanation/why-android-only/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/why-android-only/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Why SMSApp uses an Android phone for native SIM-based SMS dispatch.</description>
+      <description>Only Android lets an app send SMS through the phone&apos;s own SIM. Why a browser, a computer or an iPhone cannot do the same job.</description>
     </item>
     <item>
-      <title>Monitor job progress</title>
+      <title>Monitor campaign progress</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/admin/monitor-job-progress/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/admin/monitor-job-progress/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Read recipient state without overstating carrier delivery.</description>
+      <description>What queued, accepted, delivered and stalled mean on the campaign page, and how to pause, resume or cancel a campaign.</description>
     </item>
     <item>
       <title>Reference</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Exact first-release SMSApp permissions, limits, routes, data, and security boundaries.</description>
+      <description>Exact values for SMS App: plan and SIM limits, Android permissions, dashboard pages, stored records and who can read what.</description>
     </item>
     <item>
       <title>Data model</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/firestore-data-model/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/firestore-data-model/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Public overview of the account, phone, contact, job, recipient and attempt records SMSApp keeps in Supabase.</description>
+      <description>Public overview of the account, phone, contact, job, recipient and attempt records SMS App keeps in Supabase.</description>
     </item>
     <item>
       <title>Services and state flow</title>
@@ -264,112 +264,112 @@
       <link>https://smsapp-docs.aoneahsan.com/tutorials/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/tutorials/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Guided SMSApp setup and first-batch walkthroughs for the Android app and web admin.</description>
+      <description>Three walkthroughs in order: install the Android app, send yourself one message, then run a real campaign from a contact list.</description>
     </item>
     <item>
-      <title>Get started with SMSApp</title>
+      <title>Get started with SMS App</title>
       <link>https://smsapp-docs.aoneahsan.com/tutorials/get-started/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/tutorials/get-started/</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Register one Android phone, sync its contacts, and prepare a reviewed SMS job in the web admin.</description>
+      <description>From an empty account to one test message in your own hand: install the app, sign in twice, add a number and start a tiny campaign.</description>
     </item>
     <item>
       <title>How Android SMS dispatch works</title>
       <link>https://smsapp-docs.aoneahsan.com/explanation/how-silent-sms-works/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/how-silent-sms-works/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Native SMSApp dispatch, default-SIM selection, sent callbacks, pacing, and uncertain results.</description>
+      <description>From Start to Delivered: how the phone claims one person at a time, sends through a SIM, waits for reports and spaces messages out.</description>
     </item>
     <item>
-      <title>Why SMSApp is not a default SMS handler</title>
+      <title>Why SMS App is not a default SMS handler</title>
       <link>https://smsapp-docs.aoneahsan.com/explanation/not-a-default-sms-handler/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/not-a-default-sms-handler/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Why SMSApp sends approved messages without reading or managing the Android inbox.</description>
+      <description>SMS App can send but never reads your inbox. What that protects, what you give up, and where to find the replies people send you.</description>
     </item>
     <item>
       <title>Privacy and data handling</title>
       <link>https://smsapp-docs.aoneahsan.com/explanation/privacy-and-data-handling/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/explanation/privacy-and-data-handling/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>What SMSApp reads, stores, sends, and deliberately excludes in the owner-managed workflow.</description>
+      <description>What SMS App reads, stores, sends, and deliberately excludes in the owner-managed workflow.</description>
     </item>
     <item>
       <title>How-to guides</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Task-focused instructions for devices, contacts, recipients, jobs, and troubleshooting in SMSApp.</description>
+      <description>Short guides for one task each in SMS App: get a phone ready, import people, start a campaign, follow it and deal with failures.</description>
     </item>
     <item>
-      <title>Assign a batch to the selected phone</title>
+      <title>Choose the phone that sends</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/admin/assign-a-batch-to-selected-phone/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/admin/assign-a-batch-to-selected-phone/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Assign one prepared batch to its one owner-managed Android sender.</description>
+      <description>How to pick the sending phone for a campaign, why a phone cannot be chosen, and what happens when it goes offline halfway.</description>
     </item>
     <item>
-      <title>Create a job in the admin</title>
+      <title>Create a campaign</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/admin/create-a-job-from-the-admin-dashboard/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/admin/create-a-job-from-the-admin-dashboard/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Create a reviewed contacts or CSV draft for one selected owner-managed phone.</description>
+      <description>Write the message, choose who gets it and which phone sends it, and read the estimate before you start. Step by step, in the dashboard.</description>
     </item>
     <item>
-      <title>Handle failures and uncertain outcomes</title>
+      <title>Handle failed and stalled messages</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/admin/handle-failures-and-partial-sends/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/admin/handle-failures-and-partial-sends/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Diagnose readiness, carrier, and callback problems without creating duplicate SMS attempts.</description>
+      <description>Tell a number problem from a phone or SIM problem, answer the Android bulk SMS prompt, and know what SMS App retries by itself.</description>
     </item>
     <item>
       <title>Prepare a CSV recipient file</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/import-contacts-from-csv/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/import-contacts-from-csv/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Format and validate a bounded CSV for the first-release SMSApp batch importer.</description>
+      <description>Which columns and number formats the contact book accepts, what it does with numbers it cannot use, and how to fix a refused file.</description>
     </item>
     <item>
       <title>Register an Android phone</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/register-your-android-device/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/register-your-android-device/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Register one owner-managed Android phone and publish truthful sending readiness.</description>
+      <description>Get your phone ready to send: allow SMS and phone access, switch sending on, and prove delivery with three test messages.</description>
     </item>
     <item>
       <title>Sign in with Google</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/sign-in-with-google/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/sign-in-with-google/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Use the same authorized Google account on the Android app and web admin.</description>
+      <description>Use one Google account on the web dashboard and on your Android phone, so both show the same phones, contacts and campaigns.</description>
     </item>
     <item>
-      <title>Retry confirmed-safe failures</title>
+      <title>Resend undelivered messages</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/sending-sms/retry-failed-messages/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/sending-sms/retry-failed-messages/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Retry only failures known to occur before Android accepted the SMS attempt.</description>
+      <description>Who Resend undelivered picks, why it starts a new campaign, and when somebody could receive the same message twice.</description>
     </item>
     <item>
-      <title>Prepare an owner-managed batch</title>
+      <title>Plan a large send</title>
       <link>https://smsapp-docs.aoneahsan.com/how-to/sending-sms/send-a-silent-batch-sms/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/how-to/sending-sms/send-a-silent-batch-sms/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Prepare a reviewed contacts or CSV batch for one registered Android phone.</description>
+      <description>How long a big list takes from your own SIM, how the daily cap grows, and how to keep the phone sending over several days.</description>
     </item>
     <item>
       <title>Routes and screens</title>
       <link>https://smsapp-docs.aoneahsan.com/reference/routes-and-screens/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/reference/routes-and-screens/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Web and Android screens used by the first owner-managed SMSApp workflow.</description>
+      <description>Every page of the SMS App dashboard and what you do there, with its address, plus the screens that exist only on the phone.</description>
     </item>
     <item>
-      <title>Set up a contacts or CSV batch</title>
+      <title>Set up a campaign from a contact list</title>
       <link>https://smsapp-docs.aoneahsan.com/tutorials/set-up-a-batch-send/</link>
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/tutorials/set-up-a-batch-send/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Prepare, review, assign, and start a bounded SMS job on one selected Android phone.</description>
+      <description>One campaign from a spreadsheet to its results: import the list, read what was left out, write the message, start it and follow it.</description>
     </item>
   </channel>
 </rss>
