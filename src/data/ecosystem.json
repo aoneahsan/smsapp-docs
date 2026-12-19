@@ -1,123 +1,42 @@
 {
   "$source": "projects-finalization-record/ecosystem/products.json",
-  "sourceCommit": "155f8cf",
-  "vendoredOn": "2026-12-18",
+  "sourceCommit": "18807c9",
+  "vendoredOn": "2026-12-19",
   "note": "Showcase rows only; SMS App, SNGDC, the notebook and FilesHub are left out. Each line is this docs site's own angle (the first thing you do in that product), written from that row's facts only.",
   "featured": [
+    "rentparty",
+    "lifewell",
     "native-update",
-    "strata-storage",
-    "capacitor-auth-manager",
-    "callvault",
-    "netcage",
-    "achat",
+    "aoneahsan-portfolio",
+    "labflow",
+    "video-controls-plus",
     "ztools",
-    "trizlink",
+    "windowsweep",
+    "achat",
     "clearhire",
-    "linux-cleanup"
+    "netcage",
+    "habitforge",
+    "empora",
+    "trizlink",
+    "callvault",
+    "pregnancypal",
+    "tilawah",
+    "macleanup",
+    "linux-cleanup",
+    "waylock"
   ],
   "products": [
     {
-      "id": "achat",
-      "name": "AchatAI",
+      "id": "rentparty",
+      "name": "RentParty",
       "category": "web-app",
-      "url": "https://achat.aoneahsan.com",
-      "docsUrl": "https://achat-docs.aoneahsan.com",
-      "line": "Start by sharing a username, invite link or QR code; a chat begins without either side giving out a phone number.",
+      "url": "https://rentparty.aoneahsan.com",
+      "docsUrl": "https://rentparty-docs.aoneahsan.com",
+      "line": "Start a game, stop halfway and come back later: the bank is handled for you and every deed stays where it was.",
       "facts": [
-        "AChat is a messaging app on the web and Android for chosen people.",
-        "People can find a user by username, invite link or QR code without a phone number.",
-        "Anonymous rooms can be opened without an account."
-      ]
-    },
-    {
-      "id": "callvault",
-      "name": "CallVault",
-      "category": "mobile-app",
-      "url": "https://callvault.aoneahsan.com",
-      "docsUrl": "https://callvault-docs.aoneahsan.com",
-      "line": "Start a recording on an Android call, then find it later in a phone library with search, notes and export.",
-      "facts": [
-        "CallVault records calls on Android through the audio source a phone makes available.",
-        "Its phone library supports playback, search, notes and export.",
-        "Recordings stay on the phone unless the user enables private cloud backup."
-      ]
-    },
-    {
-      "id": "capacitor-auth-manager",
-      "name": "Capacitor Auth Manager",
-      "category": "package",
-      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
-      "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com",
-      "line": "Start a Capacitor app's Google sign-in without adding Firebase; version 4.x keeps Google as its one provider.",
-      "facts": [
-        "Capacitor Auth Manager offers one Google sign-in call for web, Android and iOS.",
-        "It does not require Firebase as a dependency.",
-        "Google is the only enabled provider in version 4.x."
-      ]
-    },
-    {
-      "id": "clearhire",
-      "name": "ClearHire",
-      "category": "web-app",
-      "url": "https://clearhire.aoneahsan.com",
-      "docsUrl": "https://clearhire-docs.aoneahsan.com",
-      "line": "Start a resume that exports to PDF and DOCX, then ask a past employer to confirm the company, title and dates.",
-      "facts": [
-        "Career tools, a resume builder, and employment history a named company can confirm, in one place.",
-        "ATS-friendly resume builder with structured profiles",
-        "50+ career tools — from bullet writing to ATS checks"
-      ]
-    },
-    {
-      "id": "eatthis",
-      "name": "Eat This",
-      "category": "mobile-app",
-      "url": "https://eatthis.aoneahsan.com/",
-      "docsUrl": "https://eatthis-docs.aoneahsan.com/",
-      "line": "Start by asking for a cheap food that covers what you need; it also says when the question belongs with a doctor.",
-      "facts": [
-        "Eat This lets a person look for food by nutrient, feeling or time of day.",
-        "It shows how much of a nutrient one serving gives.",
-        "It identifies a cheap pick and when a question belongs with a doctor."
-      ]
-    },
-    {
-      "id": "empora",
-      "name": "Empora",
-      "category": "wordpress-plugin-saas",
-      "url": "https://empora.aoneahsan.com",
-      "docsUrl": "https://empora-docs.aoneahsan.com",
-      "line": "Start by installing one WordPress plugin, then switch on only the WooCommerce modules your store needs.",
-      "facts": [
-        "Empora puts WooCommerce store modules in one WordPress plugin.",
-        "A merchant chooses which modules to switch on.",
-        "Its web dashboard handles licences and optional store connections."
-      ]
-    },
-    {
-      "id": "habitforge",
-      "name": "HabitForge",
-      "category": "web-app",
-      "url": "https://habitforge.aoneahsan.com",
-      "docsUrl": "https://habitforge-docs.aoneahsan.com",
-      "line": "Start a habit and check in each day; the rope thickens with every check-in and frays where you stopped.",
-      "facts": [
-        "Turns consistency into a rope you can see.",
-        "A rope that thickens with every check-in and frays where you stopped",
-        "Friends, challenges and a leaderboard you can leave"
-      ]
-    },
-    {
-      "id": "labflow",
-      "name": "LabFlow",
-      "category": "web-app",
-      "url": "https://labflow.aoneahsan.com",
-      "docsUrl": "https://labflow-docs.aoneahsan.com",
-      "line": "Start with a patient and an order; samples, results, validation and release follow in one lab system.",
-      "facts": [
-        "Run your diagnostic lab end to end.",
-        "Patients, orders, samples and results in one system",
-        "Validation workflow from draft to released"
+        "Rent Party is a property-trading game that can be paused.",
+        "Players can pass one phone around, play against CPU characters or open an online room.",
+        "The game handles the bank and keeps deeds in place when play resumes."
       ]
     },
     {
@@ -134,32 +53,6 @@
       ]
     },
     {
-      "id": "linux-cleanup",
-      "name": "linux-cleanup",
-      "category": "desktop-app-cli",
-      "url": "https://linux-cleanup.aoneahsan.com/",
-      "docsUrl": "https://linux-cleanup-docs.aoneahsan.com/",
-      "line": "Start with a scan and a dry run on x86_64 Linux; nothing is deleted until you choose the paths that go.",
-      "facts": [
-        "See what stays before anything goes.",
-        "Preview the cache paths it can remove, inspect the limits and run a dry run before a real removal.",
-        "A desktop app for x86_64 Linux (AppImage and .deb) with a dry run before every real run and a receipt after it."
-      ]
-    },
-    {
-      "id": "macleanup",
-      "name": "macleanup",
-      "category": "desktop-app-cli",
-      "url": "https://github.com/aoneahsan/macleanup",
-      "docsUrl": null,
-      "line": "Start by reading one of its 28 numbered sections; the sections that delete files ask before they do.",
-      "facts": [
-        "A Mac cleanup in 28 numbered sections you can look at before you run one.",
-        "The same section catalogue, for macOS",
-        "Sections that delete files ask first by default; some move files to the Trash and some delete for good"
-      ]
-    },
-    {
       "id": "native-update",
       "name": "Native Update",
       "category": "saas-package",
@@ -173,81 +66,33 @@
       ]
     },
     {
-      "id": "netcage",
-      "name": "NetCage",
-      "category": "mobile-app",
-      "url": "https://netcage.aoneahsan.com",
-      "docsUrl": "https://netcage-docs.aoneahsan.com",
-      "line": "Start by picking one Android app and refusing its Wi-Fi, mobile data or both, while the rest stays online.",
+      "id": "aoneahsan-portfolio",
+      "name": "Ahsan Mahmood",
+      "category": "portfolio",
+      "url": "https://aoneahsan.com",
+      "docsUrl": "https://docs.aoneahsan.com",
+      "line": "Start with a call: the work is scoped there and then quoted, and small, well-defined features begin at $800.",
       "facts": [
-        "NetCage can refuse Wi-Fi and mobile connections for a selected Android app while the rest of the phone stays online.",
-        "A rule can target Wi-Fi, mobile data or both.",
-        "Profiles can group apps and apply rules on chosen days and times."
-      ]
+        "The portfolio of Ahsan Mahmood, a full-stack developer in Lahore, Pakistan, who works with clients worldwide",
+        "29 products live on the web, Google Play and the Chrome, Firefox and Edge extension stores, each one designed, built and shipped by him",
+        "One React and TypeScript codebase becomes a web app, an Android app and a browser extension",
+        "Nine engineering services, each scoped on a call before it is quoted; small, well-defined features start at $800",
+        "Every engagement includes the repository with its full history, a README a second developer can start from and thirty days of bug fixes at no charge",
+        "25 packages on npm and more than eight years of shipping production software, since January 2018"
+      ],
+      "visitName": "aoneahsan.com"
     },
     {
-      "id": "pregnancypal",
-      "name": "PregnancyPal",
+      "id": "labflow",
+      "name": "LabFlow",
       "category": "web-app",
-      "url": "https://pregnancypal.aoneahsan.com",
-      "docsUrl": "https://pregnancypal-docs.aoneahsan.com",
-      "line": "Start at your current week; log blood pressure, symptoms, kicks and visits as the weeks go by.",
+      "url": "https://labflow.aoneahsan.com",
+      "docsUrl": "https://labflow-docs.aoneahsan.com",
+      "line": "Start with a patient and an order; samples, results, validation and release follow in one lab system.",
       "facts": [
-        "A calm companion through every week.",
-        "Week-by-week tracking with nutrition and exercise",
-        "Log blood pressure, symptoms, kicks and visits"
-      ]
-    },
-    {
-      "id": "rentparty",
-      "name": "RentParty",
-      "category": "web-app",
-      "url": "https://rentparty.aoneahsan.com",
-      "docsUrl": "https://rentparty-docs.aoneahsan.com",
-      "line": "Start a game, stop halfway and come back later: the bank is handled for you and every deed stays where it was.",
-      "facts": [
-        "Rent Party is a property-trading game that can be paused.",
-        "Players can pass one phone around, play against CPU characters or open an online room.",
-        "The game handles the bank and keeps deeds in place when play resumes."
-      ]
-    },
-    {
-      "id": "strata-storage",
-      "name": "Strata Storage",
-      "category": "package",
-      "url": "https://www.npmjs.com/package/strata-storage",
-      "docsUrl": "https://stratastorage-docs.aoneahsan.com",
-      "line": "Start by keeping a secret in the iOS Keychain or Android's encrypted preferences through the same call your web storage uses.",
-      "facts": [
-        "One storage API over localStorage, IndexedDB, cookies and native.",
-        "Zero dependencies, web plus iOS and Android",
-        "One interface over every storage layer"
-      ]
-    },
-    {
-      "id": "tilawah",
-      "name": "Tilawah",
-      "category": "web-app",
-      "url": "https://tilawah.aoneahsan.com",
-      "docsUrl": null,
-      "line": "Start by picking up a Tajweed or Tafseer course exactly where your saved progress stopped.",
-      "facts": [
-        "Tilawah offers recorded Tajweed and Tafseer lessons.",
-        "Learners can track progress through self-paced lessons.",
-        "It offers live one-on-one recitation sessions booked in the learner’s timezone."
-      ]
-    },
-    {
-      "id": "trizlink",
-      "name": "Trizlink",
-      "category": "web-app",
-      "url": "https://trizlink.com",
-      "docsUrl": "https://docs.trizlink.com",
-      "line": "Start with a short link on a slug you choose; later point it somewhere new and the link itself stays the same.",
-      "facts": [
-        "Short links, link-in-bio and click analytics.",
-        "Short links with a slug you choose; change where one goes and the link stays the same",
-        "Link-in-bio pages, and drafts of social posts; publishing a post isn't switched on"
+        "Run your diagnostic lab end to end.",
+        "Patients, orders, samples and results in one system",
+        "Validation workflow from draft to released"
       ]
     },
     {
@@ -264,16 +109,16 @@
       ]
     },
     {
-      "id": "waylock",
-      "name": "Waylock",
-      "category": "mobile-app",
-      "url": "https://waylock.aoneahsan.com",
-      "docsUrl": "https://waylock-docs.aoneahsan.com",
-      "line": "Start by entering a day's stops on Android, then send the ordered route to Google Maps (internal testing).",
+      "id": "ztools",
+      "name": "ZTools",
+      "category": "web-app",
+      "url": "https://ztools.zaions.com",
+      "docsUrl": "https://ztools-docs.zaions.com",
+      "line": "Start with the tool you need, a formatter, converter, encoder or generator, and see whether it runs in your browser.",
       "facts": [
-        "Waylock is an Android route planner that puts your stops in order and opens them in Google Maps. It is in internal testing, with no public install yet.",
-        "A planned control holds a chosen stop in place while the others are reordered around it.",
-        "After a wrong turn, the plan is for the chosen route to stay on the map beside the option to return to it or take a new one."
+        "Useful digital tools in one place.",
+        "Formatters, converters, encoders and generators in one place",
+        "Many tools run in your browser; others send your file or text to a server, and each tool says which"
       ]
     },
     {
@@ -290,16 +135,213 @@
       ]
     },
     {
-      "id": "ztools",
-      "name": "ZTools",
+      "id": "achat",
+      "name": "AchatAI",
       "category": "web-app",
-      "url": "https://ztools.zaions.com",
-      "docsUrl": "https://ztools-docs.zaions.com",
-      "line": "Start with the tool you need, a formatter, converter, encoder or generator, and see whether it runs in your browser.",
+      "url": "https://achat.aoneahsan.com",
+      "docsUrl": "https://achat-docs.aoneahsan.com",
+      "line": "Start by sharing a username, invite link or QR code; a chat begins without either side giving out a phone number.",
       "facts": [
-        "Useful digital tools in one place.",
-        "Formatters, converters, encoders and generators in one place",
-        "Many tools run in your browser; others send your file or text to a server, and each tool says which"
+        "AChat is a messaging app on the web and Android for chosen people.",
+        "People can find a user by username, invite link or QR code without a phone number.",
+        "Anonymous rooms can be opened without an account."
+      ]
+    },
+    {
+      "id": "clearhire",
+      "name": "ClearHire",
+      "category": "web-app",
+      "url": "https://clearhire.aoneahsan.com",
+      "docsUrl": "https://clearhire-docs.aoneahsan.com",
+      "line": "Start a resume that exports to PDF and DOCX, then ask a past employer to confirm the company, title and dates.",
+      "facts": [
+        "Career tools, a resume builder, and employment history a named company can confirm, in one place.",
+        "ATS-friendly resume builder with structured profiles",
+        "50+ career tools — from bullet writing to ATS checks"
+      ]
+    },
+    {
+      "id": "netcage",
+      "name": "NetCage",
+      "category": "mobile-app",
+      "url": "https://netcage.aoneahsan.com",
+      "docsUrl": "https://netcage-docs.aoneahsan.com",
+      "line": "Start by picking one Android app and refusing its Wi-Fi, mobile data or both, while the rest stays online.",
+      "facts": [
+        "NetCage can refuse Wi-Fi and mobile connections for a selected Android app while the rest of the phone stays online.",
+        "A rule can target Wi-Fi, mobile data or both.",
+        "Profiles can group apps and apply rules on chosen days and times."
+      ]
+    },
+    {
+      "id": "habitforge",
+      "name": "HabitForge",
+      "category": "web-app",
+      "url": "https://habitforge.aoneahsan.com",
+      "docsUrl": "https://habitforge-docs.aoneahsan.com",
+      "line": "Start a habit and check in each day; the rope thickens with every check-in and frays where you stopped.",
+      "facts": [
+        "Turns consistency into a rope you can see.",
+        "A rope that thickens with every check-in and frays where you stopped",
+        "Friends, challenges and a leaderboard you can leave"
+      ]
+    },
+    {
+      "id": "empora",
+      "name": "Empora",
+      "category": "wordpress-plugin-saas",
+      "url": "https://empora.aoneahsan.com",
+      "docsUrl": "https://empora-docs.aoneahsan.com",
+      "line": "Start by installing one WordPress plugin, then switch on only the WooCommerce modules your store needs.",
+      "facts": [
+        "Empora puts WooCommerce store modules in one WordPress plugin.",
+        "A merchant chooses which modules to switch on.",
+        "Its web dashboard handles licences and optional store connections."
+      ]
+    },
+    {
+      "id": "trizlink",
+      "name": "Trizlink",
+      "category": "web-app",
+      "url": "https://trizlink.com",
+      "docsUrl": "https://docs.trizlink.com",
+      "line": "Start with a short link on a slug you choose; later point it somewhere new and the link itself stays the same.",
+      "facts": [
+        "Short links, link-in-bio and click analytics.",
+        "Short links with a slug you choose; change where one goes and the link stays the same",
+        "Link-in-bio pages, and drafts of social posts; publishing a post isn't switched on"
+      ]
+    },
+    {
+      "id": "callvault",
+      "name": "CallVault",
+      "category": "mobile-app",
+      "url": "https://callvault.aoneahsan.com",
+      "docsUrl": "https://callvault-docs.aoneahsan.com",
+      "line": "Start a recording on an Android call, then find it later in a phone library with search, notes and export.",
+      "facts": [
+        "CallVault records calls on Android through the audio source a phone makes available.",
+        "Its phone library supports playback, search, notes and export.",
+        "Recordings stay on the phone unless the user enables private cloud backup."
+      ]
+    },
+    {
+      "id": "pregnancypal",
+      "name": "PregnancyPal",
+      "category": "web-app",
+      "url": "https://pregnancypal.aoneahsan.com",
+      "docsUrl": "https://pregnancypal-docs.aoneahsan.com",
+      "line": "Start at your current week; log blood pressure, symptoms, kicks and visits as the weeks go by.",
+      "facts": [
+        "A calm companion through every week.",
+        "Week-by-week tracking with nutrition and exercise",
+        "Log blood pressure, symptoms, kicks and visits"
+      ]
+    },
+    {
+      "id": "tilawah",
+      "name": "Tilawah",
+      "category": "web-app",
+      "url": "https://tilawah.aoneahsan.com",
+      "docsUrl": null,
+      "line": "Start by picking up a Tajweed or Tafseer course exactly where your saved progress stopped.",
+      "facts": [
+        "Tilawah offers recorded Tajweed and Tafseer lessons.",
+        "Learners can track progress through self-paced lessons.",
+        "It offers live one-on-one recitation sessions booked in the learner’s timezone."
+      ]
+    },
+    {
+      "id": "macleanup",
+      "name": "macleanup",
+      "category": "desktop-app-cli",
+      "url": "https://github.com/aoneahsan/macleanup",
+      "docsUrl": null,
+      "line": "Start by reading one of its 28 numbered sections; the sections that delete files ask before they do.",
+      "facts": [
+        "A Mac cleanup in 28 numbered sections you can look at before you run one.",
+        "The same section catalogue, for macOS",
+        "Sections that delete files ask first by default; some move files to the Trash and some delete for good"
+      ]
+    },
+    {
+      "id": "linux-cleanup",
+      "name": "linux-cleanup",
+      "category": "desktop-app-cli",
+      "url": "https://linux-cleanup.aoneahsan.com/",
+      "docsUrl": "https://linux-cleanup-docs.aoneahsan.com/",
+      "line": "Start with a scan and a dry run on x86_64 Linux; nothing is deleted until you choose the paths that go.",
+      "facts": [
+        "See what stays before anything goes.",
+        "Preview the cache paths it can remove, inspect the limits and run a dry run before a real removal.",
+        "A desktop app for x86_64 Linux (AppImage and .deb) with a dry run before every real run and a receipt after it."
+      ]
+    },
+    {
+      "id": "waylock",
+      "name": "Waylock",
+      "category": "mobile-app",
+      "url": "https://waylock.aoneahsan.com",
+      "docsUrl": "https://waylock-docs.aoneahsan.com",
+      "line": "Start by entering a day's stops on Android, then send the ordered route to Google Maps (internal testing).",
+      "facts": [
+        "Waylock is an Android route planner that puts your stops in order and opens them in Google Maps. It is in internal testing, with no public install yet.",
+        "A planned control holds a chosen stop in place while the others are reordered around it.",
+        "After a wrong turn, the plan is for the chosen route to stay on the map beside the option to return to it or take a new one."
+      ]
+    },
+    {
+      "id": "capacitor-auth-manager",
+      "name": "Capacitor Auth Manager",
+      "category": "package",
+      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com",
+      "line": "Start a Capacitor app's Google sign-in without adding Firebase; version 4.x keeps Google as its one provider.",
+      "facts": [
+        "Capacitor Auth Manager offers one Google sign-in call for web, Android and iOS.",
+        "It does not require Firebase as a dependency.",
+        "Google is the only enabled provider in version 4.x."
+      ]
+    },
+    {
+      "id": "eatthis",
+      "name": "Eat This",
+      "category": "mobile-app",
+      "url": "https://eatthis.aoneahsan.com/",
+      "docsUrl": "https://eatthis-docs.aoneahsan.com/",
+      "line": "Start by asking for a cheap food that covers what you need; it also says when the question belongs with a doctor.",
+      "facts": [
+        "Eat This lets a person look for food by nutrient, feeling or time of day.",
+        "It shows how much of a nutrient one serving gives.",
+        "It identifies a cheap pick and when a question belongs with a doctor."
+      ]
+    },
+    {
+      "id": "slackvault",
+      "name": "SlackVault",
+      "category": "web-app",
+      "url": "https://slackvault.aoneahsan.com",
+      "docsUrl": "https://slackvault-docs.aoneahsan.com",
+      "line": "Start from an official Slack export or a live sync; either way the messages land in Firebase your team owns.",
+      "facts": [
+        "Copies the messages, threads and reactions a Slack plan still returns into a Firebase project the team owns",
+        "Syncs every 15 minutes while the browser is open, and picks up what it missed on the next run",
+        "Every Slack permission it asks for is read-only, so it cannot post, edit or delete anything",
+        "Exports a channel or the whole archive as JSON, CSV, HTML or Markdown, and imports an official Slack export",
+        "Costs $0 on one plan: no paid tier, no trial and no seat count"
+      ]
+    },
+    {
+      "id": "strata-storage",
+      "name": "Strata Storage",
+      "category": "package",
+      "url": "https://www.npmjs.com/package/strata-storage",
+      "docsUrl": "https://stratastorage-docs.aoneahsan.com",
+      "line": "Start by keeping a secret in the iOS Keychain or Android's encrypted preferences through the same call your web storage uses.",
+      "facts": [
+        "One storage API over localStorage, IndexedDB, cookies and native.",
+        "Zero dependencies, web plus iOS and Android",
+        "One interface over every storage layer"
       ]
     }
   ]

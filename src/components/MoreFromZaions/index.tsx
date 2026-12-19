@@ -25,7 +25,7 @@ export default function MoreFromZaions(): ReactNode {
               <h3 className={styles.name}>{product.name}</h3>
               <p>{product.line}</p>
               <a href={product.url} target="_blank" rel="noopener">
-                Open {product.name}
+                Open {product.visitName ?? product.name}
               </a>
             </li>
           ))}

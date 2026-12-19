@@ -41,11 +41,11 @@ export default function EcosystemPage(): ReactNode {
               </ul>
               <p className={styles.links}>
                 <a href={product.url} target="_blank" rel="noopener">
-                  Open {product.name}
+                  Open {product.visitName ?? product.name}
                 </a>
                 {product.docsUrl ? (
                   <a href={product.docsUrl} target="_blank" rel="noopener">
-                    {product.name} documentation
+                    {product.visitName ?? product.name} documentation
                   </a>
                 ) : null}
               </p>

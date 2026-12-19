@@ -3,6 +3,12 @@
 Newest entry first. Format: `aoneahsan-cccs-search-issue-remediation` (references/templates.md). This folder is
 excluded from the published site (`docusaurus.config.ts` docs `exclude`).
 
+## 2026-12-19 — "More from Zaions" in the owner's order
+
+The vendored roster follows the owner's order of 2026-12-19 (`projects-finalization-record` commit `18807c9`). The band before the footer shows every product with a `mainOrder`, lowest number first, without this host's own product. `/ecosystem` shows every product, main ones first, then the rest by id. aoneahsan.com (button "Visit aoneahsan.com") and SlackVault joined the list, each with a line written for this site.
+
+The build's contract counts the band's followed product links, so a short or missing band stops the build. Retest: open the home page without scripts and compare the band with the roster's `mainOrder`.
+
 ## 2026-12-19 — aoneahsan/smsapp-docs#1 (raise indexing odds): link to the aoneahsan.com project page
 
 **Why.** The search audit's "raise indexing odds" box asks that product, docs and the aoneahsan.com project page link each other both ways with descriptive anchors. The project page (`https://aoneahsan.com/projects/com.aoneahsan.smsapp`, 200) linked here already, but nothing here linked back.
