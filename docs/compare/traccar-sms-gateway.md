@@ -3,7 +3,7 @@ title: Moving from Traccar SMS Gateway to SMS Mobile App
 description: "Traccar SMS Gateway sends a tracking server's alerts through a phone; SMS Mobile App sends one reviewed message to a list. Rarely a real move: how they differ and where to start. Facts dated."
 sidebar_position: 6
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

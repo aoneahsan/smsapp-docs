@@ -3,7 +3,7 @@ title: Moving from Twilio to SMS Mobile App
 description: "Twilio leases you a number and bills each segment. Moving the hand-prepared sends to Pakistani numbers onto your own SIM, and what stays on Twilio. Facts dated."
 sidebar_position: 8
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

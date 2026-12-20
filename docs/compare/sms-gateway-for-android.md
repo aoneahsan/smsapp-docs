@@ -3,7 +3,7 @@ title: Moving from SMSGate to SMS Mobile App
 description: "SMSGate turns your phone into an API for your own code. If a person, not a script, starts your sends, here is how to move them and what is left behind. Facts dated."
 sidebar_position: 2
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

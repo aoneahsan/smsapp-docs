@@ -3,7 +3,7 @@ title: Moving from textbee to SMS Mobile App
 description: "textbee and SMS Mobile App both send from your SIM; the difference is how a send starts. Which textbee sends can move, how to bring them across, and dated facts."
 sidebar_position: 4
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

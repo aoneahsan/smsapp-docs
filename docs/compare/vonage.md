@@ -3,7 +3,7 @@ title: Moving from Vonage to SMS Mobile App
 description: "Vonage rents virtual numbers and prices each message by country. Moving Pakistani sends to a SIM you own: the number change, replies, and the steps. Facts dated."
 sidebar_position: 9
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';
@@ -32,6 +32,8 @@ SMS Mobile App is for sending to Pakistani numbers from a SIM you already own, o
 ## Vonage's facts, dated
 
 The pages we read did not state whether Vonage uses an Android phone, has a web dashboard, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates, open source or a free tier. Those rows are hidden.
+
+Vonage's pricing page would not open for us on 20 December 2026, so the prices below are the ones we read on 7 November 2026. Open its page for today's rates.
 
 <RivalFacts slug="vonage" hideNotStated />
 

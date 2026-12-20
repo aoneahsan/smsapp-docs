@@ -97,7 +97,7 @@
       "group": "phone-gateway",
       "officialUrl": "https://sms-gate.app/",
       "whatItIs": "An open-source Android app that turns the phone into an SMS API, with a local, cloud or self-hosted server.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Local Server",
@@ -106,7 +106,7 @@
           "period": "month",
           "note": "Completely free, no restrictions or limits",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Cloud Server",
@@ -115,44 +115,44 @@
           "period": "month",
           "note": "Completely free; individual limits applied only if affecting other users",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "yes",
           "source": "https://sms-gate.app/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "yes",
           "source": "https://sms-gate.app/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "web-dashboard": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "http-api": {
           "status": "yes",
           "source": "https://sms-gate.app/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://sms-gate.app/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "dual-sim": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/features/multi-sim/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "send-rate-control": {
           "status": "not-stated"
@@ -163,7 +163,7 @@
         "delivery-reports": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "csv-import": {
           "status": "not-stated"
@@ -174,17 +174,17 @@
         "open-source": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "free-tier": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "no-per-message-fee": {
           "status": "yes",
           "source": "https://docs.sms-gate.app/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose SMS Gateway for Android if you write your own software and want a free REST API, webhooks and replies from a phone you run yourself.",
@@ -193,6 +193,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -203,7 +207,7 @@
       "group": "phone-gateway",
       "officialUrl": "https://httpsms.com/",
       "whatItIs": "An open-source Android companion app and hosted API that sends and receives SMS through your phone, priced by messages a month.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Free",
@@ -212,7 +216,7 @@
           "period": "month",
           "note": "Send or receive up to 200 SMS a month",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Pro",
@@ -221,7 +225,7 @@
           "period": "month",
           "note": "Up to 5,000 SMS a month; or $100 a year",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "10K Plan",
@@ -230,19 +234,19 @@
           "period": "month",
           "note": "Up to 10,000 SMS a month; or $200 a year",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "web-dashboard": {
           "status": "not-stated"
@@ -250,17 +254,17 @@
         "http-api": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "dual-sim": {
           "status": "not-stated"
@@ -268,12 +272,12 @@
         "send-rate-control": {
           "status": "yes",
           "source": "https://docs.httpsms.com/features/control-sms-send-rate",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "scheduling": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "delivery-reports": {
           "status": "not-stated"
@@ -281,7 +285,7 @@
         "csv-import": {
           "status": "yes",
           "source": "https://docs.httpsms.com/features/control-sms-send-rate",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "templates": {
           "status": "not-stated"
@@ -289,12 +293,12 @@
         "open-source": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "free-tier": {
           "status": "yes",
           "source": "https://httpsms.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "no-per-message-fee": {
           "status": "not-stated"
@@ -306,6 +310,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change. The home page draws its plans in the browser, so they were read from the page's own script."
         }
       ]
     },
@@ -316,16 +324,16 @@
       "group": "phone-gateway",
       "officialUrl": "https://textbee.dev/",
       "whatItIs": "An open-source Android SMS gateway with a dashboard and REST API, sold as flat monthly plans with a message allowance.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Free",
           "amount": 0,
           "currency": "USD",
           "period": "month",
-          "note": "1 device, max 50 messages a day, up to 300 a month",
+          "note": "1 device, max 50 messages a day, up to 300 a month, 3 message templates",
           "source": "https://textbee.dev/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Pro",
@@ -334,7 +342,7 @@
           "period": "month",
           "note": "Billed monthly; $99.99 a year on yearly billing; up to 5 devices and 5,000 messages a month",
           "source": "https://textbee.dev/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Scale",
@@ -343,39 +351,39 @@
           "period": "month",
           "note": "Billed monthly; $199.99 a year on yearly billing; up to 15 devices and 25,000 messages a month",
           "source": "https://textbee.dev/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "web-dashboard": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "http-api": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "yes",
           "source": "https://textbee.dev/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "dual-sim": {
           "status": "not-stated"
@@ -386,12 +394,12 @@
         "scheduling": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "delivery-reports": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "csv-import": {
           "status": "not-stated"
@@ -399,22 +407,22 @@
         "templates": {
           "status": "yes",
           "source": "https://textbee.dev/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "free-tier": {
           "status": "yes",
           "source": "https://textbee.dev/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "no-per-message-fee": {
           "status": "yes",
           "source": "https://textbee.dev/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose textbee if you want an API, webhooks, replies and automation tools such as n8n or Zapier, and its monthly message allowance covers what you send.",
@@ -423,6 +431,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Prices unchanged. The Free plan now lists 3 message templates."
         }
       ]
     },
@@ -433,57 +445,59 @@
       "group": "phone-gateway",
       "officialUrl": "https://smsmobileapi.com/",
       "whatItIs": "A paid phone-as-gateway service for SMS, WhatsApp and calls, with a REST API and many CRM and shop integrations.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Monthly",
-          "amount": 9,
-          "currency": "USD",
+          "country": "Pakistan",
+          "amount": 449,
+          "currency": "PKR",
           "period": "month",
-          "note": "3-day free trial; no SMSMobileAPI fee per SMS sent",
+          "note": "Price shown to a visitor in Pakistan; 3-day free trial; no SMSMobileAPI fee per SMS sent",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Annual",
-          "amount": 90,
-          "currency": "USD",
+          "country": "Pakistan",
+          "amount": 4490,
+          "currency": "PKR",
           "period": "year",
-          "note": "$7.5 a month billed annually",
+          "note": "Price shown to a visitor in Pakistan; 374.17 PKR a month billed annually",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "web-dashboard": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "http-api": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "dual-sim": {
           "status": "not-stated"
@@ -509,13 +523,13 @@
         "free-tier": {
           "status": "partial",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "A 3-day free trial, then the paid plan"
         },
         "no-per-message-fee": {
           "status": "yes",
           "source": "https://smsmobileapi.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose SMSMobileAPI if you also want WhatsApp, call handling and ready integrations with tools like Shopify, HubSpot or Zapier behind one subscription.",
@@ -524,6 +538,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Its pricing page now shows the price in the visitor's currency: 449 PKR a month and 4,490 PKR a year from Pakistan. On 2026-11-07 the same page showed $9 a month and $90 a year; a US dollar price could not be read this time."
         }
       ]
     },
@@ -534,18 +552,18 @@
       "group": "phone-gateway",
       "officialUrl": "https://www.traccar.org/sms-gateway/",
       "whatItIs": "An Android messaging app from the Traccar GPS project that exposes an HTTP API for sending SMS through the phone.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [],
       "features": {
         "own-sim": {
           "status": "yes",
           "source": "https://www.traccar.org/sms-gateway/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "yes",
           "source": "https://www.traccar.org/sms-gateway/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "web-dashboard": {
           "status": "not-stated"
@@ -553,7 +571,7 @@
         "http-api": {
           "status": "yes",
           "source": "https://www.traccar.org/sms-gateway/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "not-stated"
@@ -595,6 +613,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -605,7 +627,7 @@
       "group": "phone-gateway",
       "officialUrl": "https://smsgateway24.com/",
       "whatItIs": "A flat-fee workspace that sends SMS and WhatsApp from your own Android phone, with chats, orders and invoices for small businesses.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "One plan",
@@ -614,39 +636,39 @@
           "period": "month",
           "note": "5-day free trial; unlimited outgoing SMS through your connected phone; multiple devices on individual pricing",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "web-dashboard": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "http-api": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "partial",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Multiple devices on individual pricing, by contact"
         },
         "dual-sim": {
@@ -661,7 +683,7 @@
         "delivery-reports": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "csv-import": {
           "status": "not-stated"
@@ -669,7 +691,7 @@
         "templates": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "not-stated"
@@ -677,13 +699,13 @@
         "free-tier": {
           "status": "partial",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "A 5-day free trial, then the paid plan"
         },
         "no-per-message-fee": {
           "status": "yes",
           "source": "https://smsgateway24.com/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose SmsGateWay24 if you want SMS and WhatsApp chats, team access, orders and invoices in one workspace for one flat monthly fee.",
@@ -692,6 +714,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -702,7 +728,7 @@
       "group": "hosted-provider",
       "officialUrl": "https://www.twilio.com/en-us/sms/pricing/pk",
       "whatItIs": "A hosted messaging API that sends through leased numbers and charges per message segment by destination.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "SMS outbound",
@@ -712,7 +738,7 @@
           "period": "message",
           "note": "Per segment, international numbers; carrier fees may apply",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "International number",
@@ -721,14 +747,14 @@
           "period": "month",
           "note": "Starting at; Twilio leased",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "no",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "not-stated"
@@ -739,7 +765,7 @@
         "http-api": {
           "status": "yes",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "not-stated"
@@ -756,12 +782,12 @@
         "scheduling": {
           "status": "yes",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "delivery-reports": {
           "status": "yes",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "csv-import": {
           "status": "not-stated"
@@ -775,13 +801,13 @@
         "free-tier": {
           "status": "partial",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Start for free; the page prices every message"
         },
         "no-per-message-fee": {
           "status": "no",
           "source": "https://www.twilio.com/en-us/sms/pricing/pk",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Twilio if your software must send at any volume to many countries from a leased number, with carrier handling and delivery insight built in.",
@@ -790,6 +816,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -847,13 +877,13 @@
         },
         "http-api": {
           "status": "yes",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://developer.vonage.com/en/messaging/sms/overview",
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://developer.vonage.com/en/messaging/sms/overview",
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "not-stated"
@@ -894,6 +924,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Not checked again in full: on 2026-12-20 its pricing page answered with a browser check and would not open for us, so the three prices and the own-SIM and per-message rows keep their 2026-11-07 date. The API and replies rows were read again on its developer page."
         }
       ]
     },
@@ -904,7 +938,7 @@
       "group": "hosted-provider",
       "officialUrl": "https://bird.com/pricing/sms",
       "whatItIs": "A hosted messaging platform where you fund a balance and pay per SMS segment, with numbers rented separately.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "SMS long code outbound",
@@ -914,7 +948,7 @@
           "period": "message",
           "note": "Per segment; carrier and registration fees separate",
           "source": "https://bird.com/pricing/sms",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "SMS long code inbound",
@@ -924,7 +958,7 @@
           "period": "message",
           "note": "Per segment",
           "source": "https://bird.com/pricing/sms",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Local number",
@@ -934,14 +968,14 @@
           "period": "month",
           "note": "Rental; usage priced separately",
           "source": "https://bird.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "no",
           "source": "https://bird.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "not-stated"
@@ -952,12 +986,12 @@
         "http-api": {
           "status": "yes",
           "source": "https://bird.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://bird.com/pricing/sms",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "not-stated"
@@ -986,13 +1020,13 @@
         "free-tier": {
           "status": "partial",
           "source": "https://bird.com/pricing",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Free tiers exist on some products; SMS is pay as you go"
         },
         "no-per-message-fee": {
           "status": "no",
           "source": "https://bird.com/pricing/sms",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Bird if you want email, SMS, WhatsApp and a shared inbox on one funded balance, with low per-segment US rates for software that sends at volume.",
@@ -1001,6 +1035,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -1011,7 +1049,7 @@
       "group": "hosted-provider",
       "officialUrl": "https://www.plivo.com/sms/pricing/pk/",
       "whatItIs": "A hosted SMS API with pay-as-you-go rates per destination network and volume discounts.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Long code outbound (Zong)",
@@ -1021,7 +1059,7 @@
           "period": "message",
           "note": "Starts at; lowest network rate on the page",
           "source": "https://www.plivo.com/sms/pricing/pk/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Long code outbound (all networks)",
@@ -1031,14 +1069,14 @@
           "period": "message",
           "note": "Pakistan All rate; Mobilink and Warid $0.4734",
           "source": "https://www.plivo.com/sms/pricing/pk/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "no",
           "source": "https://www.plivo.com/sms/pricing/pk/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "not-stated"
@@ -1049,7 +1087,7 @@
         "http-api": {
           "status": "yes",
           "source": "https://www.plivo.com/sms/pricing/pk/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "not-stated"
@@ -1081,13 +1119,13 @@
         "free-tier": {
           "status": "partial",
           "source": "https://www.plivo.com/sms/pricing/pk/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Trial credits on sign-up; every message is priced"
         },
         "no-per-message-fee": {
           "status": "no",
           "source": "https://www.plivo.com/sms/pricing/pk/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Plivo if your software needs a hosted API into Pakistan with published per-network rates, queueing included and discounts as volume grows.",
@@ -1096,6 +1134,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -1106,7 +1148,7 @@
       "group": "hosted-provider",
       "officialUrl": "https://sinch.com/pricing/sms/",
       "whatItIs": "A hosted SMS API with pay-as-you-go pricing; its rate table did not render on the pages we could read.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [],
       "features": {
         "own-sim": {
@@ -1121,7 +1163,7 @@
         "http-api": {
           "status": "yes",
           "source": "https://sinch.com/pricing/sms/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "not-stated"
@@ -1153,13 +1195,13 @@
         "free-tier": {
           "status": "partial",
           "source": "https://sinch.com/pricing/sms/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Try for free, then pay as you go"
         },
         "no-per-message-fee": {
           "status": "no",
           "source": "https://sinch.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Sinch if you want one hosted vendor for SMS, RCS, WhatsApp and email behind an API, priced as you go.",
@@ -1168,6 +1210,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change. Its rate table still shows no figures on the pages we could read."
         }
       ]
     },
@@ -1178,7 +1224,7 @@
       "group": "hosted-provider",
       "officialUrl": "https://telnyx.com/pricing/messaging",
       "whatItIs": "A hosted messaging API that publishes its own per-part rate and passes the carrier fee through at cost.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "SMS outbound",
@@ -1188,7 +1234,7 @@
           "period": "message",
           "note": "Per message part plus the carrier fee; volume tiers from 100M parts",
           "source": "https://telnyx.com/pricing/messaging",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "SMS inbound",
@@ -1198,7 +1244,7 @@
           "period": "message",
           "note": "Per message part plus the carrier fee",
           "source": "https://telnyx.com/pricing/messaging",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -1214,12 +1260,12 @@
         "http-api": {
           "status": "yes",
           "source": "https://telnyx.com/pricing/messaging",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
           "source": "https://telnyx.com/pricing/messaging",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "not-stated"
@@ -1251,7 +1297,7 @@
         "no-per-message-fee": {
           "status": "no",
           "source": "https://telnyx.com/pricing/messaging",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Telnyx if you build on an API and want each line of the bill published: its own per-part rate and the carrier's fee, with discounts at very high volume.",
@@ -1260,6 +1306,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Checked again; no change"
         }
       ]
     },
@@ -1268,10 +1318,31 @@
       "name": "ClickSend",
       "line": "sms-to-your-users",
       "group": "hosted-provider",
-      "officialUrl": "https://www.clicksend.com/us/pricing/us/",
-      "whatItIs": "A hosted business SMS service with a dashboard, mass texting and an API; its per-message rates are shown by a calculator we could not read.",
-      "lastChecked": "2026-11-07",
-      "prices": [],
+      "officialUrl": "https://www.clicksend.com/us/pricing/",
+      "whatItIs": "A hosted business SMS service with a dashboard, mass texting and an API, paid from a prepaid balance at a per-message rate that falls as you top up more.",
+      "lastChecked": "2026-12-20",
+      "prices": [
+        {
+          "plan": "SMS, top-up from $20",
+          "country": "United States",
+          "amount": 0.0267,
+          "currency": "USD",
+          "period": "message",
+          "note": "Prepaid credit; a carrier fee of $0.0044 a message applies on top; $0.0087 a message on a $2,000 top-up",
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "plan": "Toll-free number",
+          "country": "United States",
+          "amount": 3.26,
+          "currency": "USD",
+          "period": "month",
+          "note": "Dedicated number; inbound SMS free",
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20"
+        }
+      ],
       "features": {
         "own-sim": {
           "status": "not-stated"
@@ -1280,17 +1351,19 @@
           "status": "not-stated"
         },
         "web-dashboard": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20"
         },
         "http-api": {
           "status": "yes",
-          "source": "https://www.clicksend.com/us/pricing/us/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20"
         },
         "incoming-sms": {
           "status": "yes",
-          "source": "https://www.clicksend.com/us/pricing/us/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "not-stated"
@@ -1317,10 +1390,15 @@
           "status": "not-stated"
         },
         "free-tier": {
-          "status": "not-stated"
+          "status": "partial",
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20",
+          "note": "A free trial, then prepaid credit"
         },
         "no-per-message-fee": {
-          "status": "not-stated"
+          "status": "no",
+          "source": "https://www.clicksend.com/us/pricing/",
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose ClickSend if you want a hosted service with mass texting, email to SMS and an API, and you send enough to use its volume pricing.",
@@ -1329,6 +1407,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Its rates can now be read on the page (United States): $0.0267 a message on a $20 top-up, falling to $0.0087 on $2,000, plus a $0.0044 carrier fee; toll-free number $3.26 a month. Before, the rates sat behind a calculator we could not read. Dashboard, free trial and per-message pricing rows filled in. The page address is now /us/pricing/."
         }
       ]
     },
@@ -1337,9 +1419,9 @@
       "name": "Textmagic",
       "line": "sms-to-your-users",
       "group": "hosted-provider",
-      "officialUrl": "https://www.textmagic.com/sms-pricing/",
+      "officialUrl": "https://www.textmagic.com/pricing/",
       "whatItIs": "A hosted business texting service with pay-as-you-go credit, a monthly texting number and a web app.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Outbound SMS",
@@ -1348,8 +1430,8 @@
           "currency": "USD",
           "period": "message",
           "note": "Per 160-character part; page default country; $0.01 only through a connected CPaaS account",
-          "source": "https://www.textmagic.com/sms-pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.textmagic.com/pricing/",
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Texting number",
@@ -1357,15 +1439,15 @@
           "currency": "USD",
           "period": "month",
           "note": "Required to start texting; first month free for US, Canada, UK and Australia numbers",
-          "source": "https://www.textmagic.com/sms-pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.textmagic.com/pricing/",
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "own-sim": {
           "status": "no",
-          "source": "https://www.textmagic.com/sms-pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.textmagic.com/pricing/",
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "not-stated"
@@ -1378,8 +1460,8 @@
         },
         "incoming-sms": {
           "status": "yes",
-          "source": "https://www.textmagic.com/sms-pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.textmagic.com/pricing/",
+          "checkedOn": "2026-12-20"
         },
         "multi-phone": {
           "status": "not-stated"
@@ -1410,8 +1492,8 @@
         },
         "no-per-message-fee": {
           "status": "no",
-          "source": "https://www.textmagic.com/sms-pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.textmagic.com/pricing/",
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Textmagic if you want a hosted texting number with free inbound replies and prepaid credit, and your contacts are mostly in the US, Canada, the UK or Australia.",
@@ -1420,6 +1502,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Prices unchanged. Its pricing page moved from /sms-pricing/ to /pricing/."
         }
       ]
     }

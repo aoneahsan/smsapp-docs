@@ -3,7 +3,7 @@ title: Moving from SMSMobileAPI to SMS Mobile App
 description: "SMSMobileAPI bundles SMS, WhatsApp, calls and shop integrations. If plain SMS to Pakistani numbers is what you use, here is how to try the move on the Free plan first. Facts dated."
 sidebar_position: 5
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

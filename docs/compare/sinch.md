@@ -3,7 +3,7 @@ title: Moving from Sinch to SMS Mobile App
 description: "Sinch prices SMS pay as you go, but its rate table did not render for us. Get your own rate first, then the steps to send from your own SIM. Facts dated."
 sidebar_position: 12
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

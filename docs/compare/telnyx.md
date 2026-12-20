@@ -3,7 +3,7 @@ title: Moving from Telnyx to SMS Mobile App
 description: "Telnyx bills its own per-part rate plus the carrier's fee, for software on its API. If you are not building software and your recipients are in Pakistan, the steps. Facts dated."
 sidebar_position: 13
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

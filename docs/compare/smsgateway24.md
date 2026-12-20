@@ -3,7 +3,7 @@ title: Moving from SmsGateWay24 to SMS Mobile App
 description: "SmsGateWay24 is a whole workspace: chats, WhatsApp, orders and invoices. If you only need reviewed SMS to Pakistani numbers, save your records first, then move. Facts dated."
 sidebar_position: 7
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';

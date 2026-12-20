@@ -3,7 +3,7 @@ title: Moving from Textmagic to SMS Mobile App
 description: "Textmagic rents a texting number and sells per-text credit, mostly for the US, Canada, the UK and Australia. Moving your Pakistani contacts to your own SIM. Facts dated."
 sidebar_position: 15
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';
