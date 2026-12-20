@@ -255,8 +255,8 @@
       "id": "macleanup",
       "name": "macleanup",
       "category": "desktop-app-cli",
-      "url": "https://github.com/aoneahsan/macleanup",
-      "docsUrl": null,
+      "url": "https://macleanup.aoneahsan.com",
+      "docsUrl": "https://macleanup-docs.aoneahsan.com",
       "line": "Start by reading one of its 28 numbered sections; the sections that delete files ask before they do.",
       "facts": [
         "A Mac cleanup in 28 numbered sections you can look at before you run one.",
@@ -335,7 +335,7 @@
       "id": "strata-storage",
       "name": "Strata Storage",
       "category": "package",
-      "url": "https://www.npmjs.com/package/strata-storage",
+      "url": "https://stratastorage.aoneahsan.com",
       "docsUrl": "https://stratastorage-docs.aoneahsan.com",
       "line": "Start by keeping a secret in the iOS Keychain or Android's encrypted preferences through the same call your web storage uses.",
       "facts": [
