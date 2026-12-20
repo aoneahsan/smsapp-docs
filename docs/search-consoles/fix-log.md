@@ -5,13 +5,15 @@ excluded from the published site (`docusaurus.config.ts` docs `exclude`).
 
 ## 2026-12-20 — "Moving here" guides: rival facts checked again
 
+Status: live since 2026-12-20, commit `a8bdbaf`, gh-pages `39adb42d`. Rendered at 1440 and 390; live pages match the build; IndexNow 200.
+
 **What was wrong.** The fourteen guides showed facts last checked on 7 November 2026, past the 30-day limit, and the ClickSend guide said its rates sat behind a calculator we could not read.
 
 **Fix.** `src/data/competitors.json` now equals the app's refreshed facts: thirteen rivals read again on 20 December 2026. SMSMobileAPI is priced in rupees (449 PKR a month, 4,490 PKR a year), ClickSend has a readable United States rate ($0.0267 a message on a $20 top-up) and three more stated rows, textbee's Free plan lists 3 templates, Textmagic's page address changed. `docs/compare/clicksend.md` is rewritten where its point changed (description, opening, step 1, the list of hidden rows). `docs/compare/vonage.md` says its pricing page would not open on 20 December, so its prices are still the ones read on 7 November. `last_update` is 2026-12-20 on the fourteen rival guides; the overview's words did not change, so its date stays.
 
 **Check.** `yarn typecheck` passes. The app's comparison test, which holds this file to the app's facts, passes 10 of 10.
 
-**Live proof.** pending deploy.
+**Live proof.** See the status line.
 
 ## 2026-12-19 — aoneahsan/smsapp-docs#1 box 4: thin pages that described an older app
 
