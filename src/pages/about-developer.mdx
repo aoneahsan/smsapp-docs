@@ -1,0 +1,104 @@
+---
+title: "About the developer: Ahsan Mahmood"
+description: "Ahsan Mahmood built SMS App so your own phone's SIM could send your texts. His idea in his own words, the dated journey and how the app is built."
+last_update:
+  date: 2026-12-21
+---
+
+import { PERSON_ID, SITE_URL, PLANS } from '@site/src/data/publisher';
+
+<head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          '@id': `${SITE_URL}/about-developer/#webpage`,
+          url: `${SITE_URL}/about-developer/`,
+          name: 'About the developer: Ahsan Mahmood',
+          about: { '@id': PERSON_ID },
+          mainEntity: { '@id': PERSON_ID },
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          inLanguage: 'en',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'SMS App documentation', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'About the developer', item: `${SITE_URL}/about-developer/` },
+          ],
+        },
+      ],
+    })}
+  </script>
+</head>
+
+{/* Click dummy: smsapp-root/click-dummy/about-developer.html (the app's version of the same page). Every date below
+    has its source in the app's `src/routes/aboutDeveloper/aboutDeveloperFacts.ts`. */}
+
+<p className="margin-bottom--sm"><strong>About the developer</strong></p>
+
+# Built by Ahsan Mahmood
+
+Ahsan Mahmood, known online as aoneahsan, is the founder and developer of Zaions. He built SMS App because SMS providers charge for every text, while the Android phone in your pocket already has a SIM that can send it from a number people know.
+
+<p>
+  <a className="button button--primary button--lg margin-right--sm margin-bottom--sm" href="https://aoneahsan.com" target="_blank" rel="noopener">Visit Ahsan's portfolio</a>
+  <a className="button button--outline button--primary button--lg margin-bottom--sm" href="https://zaions.com/" target="_blank" rel="noopener">Zaions, the team behind it</a>
+</p>
+
+## The idea, in his words
+
+On <time dateTime="2026-11-07">7 November 2026</time> Ahsan said what SMS App is for. He said it out loud, so it reads the way people talk:
+
+> …the providers, obviously we have providers for that, but they are too expensive. With this, you can like you just pay like $9 or whatever the lowest price possible one month, and then just send as many messages through your SIM as possible. It's as simple as that.
+
+### Where that stands today
+
+- **Your own SIM, no gateway: shipped.** Marketing and personal texts go out from your registered phone's SIM to ordinary Pakistani mobile numbers. SMS App charges nothing per message; your carrier's normal rate applies.
+- **About $9 a month: almost.** Pro is ${PLANS.find((plan) => plan.name === 'Pro').priceUsd} a month, and every account starts on the Free plan. The [plan limits](/reference/quotas-and-limits/) list what each one includes.
+- **As many messages as the SIM allows: capped on purpose.** Each SIM keeps its own daily cap, starting at 150 and rising towards 400 as delivery reports come back. The cap is there to protect the SIM.
+- **Automation and one-time codes: not yet.** SMS App has no HTTP API, so other software can't send through it. Every job is prepared on the web dashboard.
+
+## The journey so far
+
+Each date comes from the app's own history: its commits, release notes and decision records.
+
+- <time dateTime="2025-11-27">27 November 2025</time>: the first commit of the app.
+- <time dateTime="2026-05-07">7 May 2026</time>: the Android app gets a batch sender of its own, so the phone works down a list of numbers by itself.
+- <time dateTime="2026-05-10">10 May 2026</time>: this documentation site starts, with its first five tutorials.
+- <time dateTime="2026-10-30">30 October 2026</time>: the backend moves to Supabase, the Free, Pro and Family plans arrive, and the web dashboard moves to smsapp.aoneahsan.com.
+- <time dateTime="2026-10-31">31 October 2026</time>: "Write it for me" arrives in the composer. Describe the text, typed or spoken, and it drafts one; you still send it yourself.
+- <time dateTime="2026-11-02">2 November 2026</time>: Ahsan decides the Android app is installed from a signed APK on the SMS App site, with updates delivered inside the app, and not through Google Play.
+- <time dateTime="2026-11-03">3 November 2026</time>, version 1.12.0: a message counts as delivered only when the carrier's report says so, and a dual-SIM phone switches SIM every 50 messages.
+- <time dateTime="2026-11-18">18 November 2026</time>, version 1.15.0: the Free plan's daily allowance grows with a sending streak, from 10 to 70 a day, and the signed APK goes up on the apps page.
+- <time dateTime="2026-11-19">19 November 2026</time>, version 1.16.0: updates arrive in the background and stay in place after you close the app.
+- <time dateTime="2026-12-18">18 December 2026</time>: More from Zaions joins every page of the app's site and of these docs, with the team's other products.
+
+## How it is built
+
+- **The web dashboard** is React and TypeScript on Cloudflare Pages. It prepares jobs and shows results; it never sends a message itself.
+- **The Android app**, built with Capacitor, is the only part that sends. It needs Android 8.0 or newer and updates itself after the first install ([installing it](/tutorials/install-the-android-app/)).
+- **Your data** lives in Supabase, a Postgres database with row-level security, so each account reads only its own phones, contacts and jobs.
+- **Send-only.** It never reads, uploads or stores the messages you receive, and never asks for permission to read your inbox.
+- **One rule for numbers.** Every number is checked before it joins a job: ordinary Pakistani mobile numbers, `030` to `036`, stored as `+92`. Anything else is refused, with the reason on the review screen.
+- **Google sign-in**, with the same account on the phone and on the web.
+- **These docs** are Docusaurus on GitHub Pages, and their source is public under the MIT License.
+
+## More from Ahsan and Zaions
+
+SMS App is one of several products Ahsan builds under Zaions.
+
+- [Every product from Zaions](/ecosystem/)
+- [Ahsan's projects](https://aoneahsan.com/projects)
+- [The SMS App project page](https://aoneahsan.com/projects/com.aoneahsan.smsapp)
+- [Zaions](https://zaions.com/)
+- [Ahsan on GitHub](https://github.com/aoneahsan)
+- [Ahsan on LinkedIn](https://www.linkedin.com/in/aoneahsan)
+
+## Questions about SMS App
+
+Something wrong with a job, or a question about your plan? The [contact page](https://smsapp.aoneahsan.com/contact) reaches the team that builds it. A mistake in these docs can go to the [documentation's issue list](https://github.com/aoneahsan/smsapp-docs/issues).
+
+<p><small>Page last updated <time dateTime="2026-12-21">21 December 2026</time></small></p>

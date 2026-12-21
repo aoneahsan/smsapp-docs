@@ -32,6 +32,10 @@ SMSApp is send-only. It does not read or upload received SMS, call logs, locatio
 
 A business can license SMS Mobile App to run under its own name, or buy it outright. With a licence we host and deploy it, connect the buyer's domain and apply their name, logo and colours; no source code changes hands, and the product stays available to other buyers until a buyout. The licence covers the Android app (the buyer's own signed APK, installed from their site and updated over the air, never through Google Play) with the web dashboard and backend. There is no iOS build. Six months of updates are included; renewals run 3, 6 or 12 months. A buyout hands over the source of every repository that builds the product, and it is then sold to nobody else; the buyer pays us a royalty of 7% of the gross revenue it earns (excluding sales tax or VAT collected), quarterly with a revenue statement, for as long as it earns revenue, including after a resale. Each deployment serves /.well-known/smsapp-white-label-license.json, checkable at https://smsapp.aoneahsan.com/verify-license. Prices: https://smsapp.aoneahsan.com/white-label/pricing. Guide: https://smsapp-docs.aoneahsan.com/white-label
 
+## Who builds it
+
+SMS App is built by Ahsan Mahmood (aoneahsan), founder and developer of Zaions, and the Zaions team. He built it because SMS providers charge for every text, while an Android phone already has a SIM that can send it from a number people know. It has no HTTP API, so automated sends and one-time codes from other software are not supported. The app's first commit was on 27 November 2025, this documentation started on 10 May 2026, and version 1.16.0 was released on 19 November 2026. Page: https://smsapp-docs.aoneahsan.com/about-developer/ · Portfolio: https://aoneahsan.com
+
 ## Documentation
 
 - https://smsapp-docs.aoneahsan.com/
@@ -40,3 +44,4 @@ A business can license SMS Mobile App to run under its own name, or buy it outri
 - https://smsapp-docs.aoneahsan.com/reference
 - https://smsapp-docs.aoneahsan.com/explanation
 - https://smsapp-docs.aoneahsan.com/white-label
+- https://smsapp-docs.aoneahsan.com/about-developer/

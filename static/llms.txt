@@ -33,6 +33,7 @@ The Android app `com.aoneahsan.smsapp` ("SMS Mobile App") is installed as a sign
 - Reference: https://smsapp-docs.aoneahsan.com/reference
 - Explanation: https://smsapp-docs.aoneahsan.com/explanation
 - White-label & licensing: https://smsapp-docs.aoneahsan.com/white-label
+- About the developer: https://smsapp-docs.aoneahsan.com/about-developer/ (Ahsan Mahmood, why he built SMS App, the dated journey)
 - Sitemap: https://smsapp-docs.aoneahsan.com/sitemap
 - Feed (RSS): https://smsapp-docs.aoneahsan.com/feed.xml
 - Public repository: https://github.com/aoneahsan/smsapp-docs

@@ -225,6 +225,7 @@ const config: Config = {
             { label: 'Report an issue', href: `${REPO_URL}/issues` },
             { label: 'Contact', href: `${APP_URL}/contact` },
             { label: 'More from Zaions', to: '/ecosystem/' },
+            { label: 'About the developer', to: '/about-developer/' },
             { label: 'Built by Ahsan Mahmood', href: 'https://aoneahsan.com/' },
             { label: 'The SMS App project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.smsapp' },
             { label: 'Sitemap', to: '/sitemap' },
@@ -235,7 +236,8 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} The SMS App team. SMSApp documentation under MIT.`,
+      // The credit every Zaions product carries (aoneahsan-cccs-about-developer); the copyright belongs to the product.
+      copyright: `SMS App — developed with love by the Zaions team · <a href="/about-developer/">About the developer</a><br>© ${new Date().getFullYear()} SMS App. Documentation under the MIT License.`,
     },
     prism: {
       theme: prismThemes.github,
