@@ -40,3 +40,2325 @@ A business can license SMS Mobile App to run under its own name, or buy it outri
 - https://smsapp-docs.aoneahsan.com/reference
 - https://smsapp-docs.aoneahsan.com/explanation
 - https://smsapp-docs.aoneahsan.com/white-label
+
+---
+
+# SMS App documentation
+
+Source: https://smsapp-docs.aoneahsan.com/
+
+Get SMS App: web dashboard · Android app (signed APK) · plans and prices · all apps
+
+SMS Mobile App is an Android app with a web dashboard that sends one message to many Pakistani mobile numbers through your own phone's SIM. In these pages it is SMS App for short.
+
+SMS App is for sending one message to many people from a phone you already own. You write the message and choose who gets it in the web dashboard , from your phone's synced contacts or a CSV file. The dashboard checks every number before anything moves: only ordinary Pakistani mobile numbers stay in, and every number it drops is shown with its reason. When the list looks right, you release the job, and your Android phone sends it through its own SIM, at least 30 seconds apart, while the dashboard shows each recipient's result.
+
+There is no cloud gateway and no shared pool of phones. Your phone, your SIM and your carrier do the sending, so your carrier's prices and limits apply. A dual-SIM phone shares the work between its SIMs, 50 messages at a time, and each SIM's daily cap grows as delivery reports come back. The app never reads the messages you receive.
+
+These pages are written by the SMS App team. They cover setting up the phone, building a job, the limits each plan sets, and what to do when a send fails.
+
+Where the Android app comes from
+The Android app com.aoneahsan.smsapp ("SMS Mobile App") is installed as a signed APK from the Apps page , not from Google Play. Updates to the app's web layer arrive over the air.
+
+## Start here #
+
+- Install the Android app from the signed APK and sign in with Google: Install the Android app .
+
+- Register the phone and switch it on as a sender, then grant SMS and contact access: Register an Android phone .
+
+- Bring in recipients , either by syncing the phone's contacts or by preparing a CSV file: Prepare a CSV recipient file .
+
+- Create a campaign and start it from the dashboard: Create a campaign .
+
+- Watch the results and deal with anything that did not go out: Monitor campaign progress .
+
+The whole path, start to finish, is in Get started with SMS App .
+
+## Popular guides #
+
+- Set up a campaign from a contact list : one campaign from a spreadsheet to its results.
+
+- Grant Android permissions : what the phone asks for, why, and how dual-SIM rotation uses it.
+
+- Choose the phone that sends : which phone to use, and why one can't be chosen.
+
+- Handle failed and stalled messages : what each reason means and what to check on the phone.
+
+- Resend undelivered messages : who gets picked, and who might get it twice.
+
+- Quotas and limits : every plan limit, the Free daily allowance and the per-SIM caps.
+
+- Android permissions : each permission in the app's manifest and what it is used for.
+
+- Routes and screens : every dashboard page with its address, and what works only on the phone.
+
+- How Android SMS dispatch works : what the phone does, one recipient at a time, after you release a job.
+
+- Why SMS App is not a default SMS handler : why it sends but never reads your inbox.
+
+- Privacy and data handling : what is stored, and what never leaves your phone.
+
+## Recipient policy #
+
+A job accepts ordinary Pakistani mobile numbers in the 030 – 036 ranges. Local 03… , 923… , 00923… and +923… forms are normalized when their structure is unambiguous.
+
+This filter reduces destination risk; it does not prove consent, current ownership, reachability, tariff, balance or delivery. Send only to people who have agreed to hear from you. Carrier charges, sending limits and local rules still apply.
+
+## Limits and boundaries #
+
+Item Behavior Sender One selected Android phone per job SIMs A dual-SIM phone rotates between its SIMs every 50 sends Each SIM's daily cap Starts at 150 and can rise to 400 as delivery reports come back Recipient sources A completed contact sync from that phone, or a CSV file Job size Up to 5,000 unique eligible numbers CSV size Up to 5 MiB Gap between sends At least 30 seconds Sender enrollment Explicit and off by default Incoming SMS Never read or uploaded Cloud gateway None Shared phone pool Not supported Delivery guarantee None; the app records the strongest result Android and the carrier report
+
+Plan limits, such as stored contacts and recipients per job on Free, are in Quotas and limits . Long jobs can take many hours and may need you again if Android stops the sender, the app closes, the SIM changes or the connection drops.
+
+## What you need before you start #
+
+Gather these first. Most setup problems come from one of them being missing.
+
+- An Android phone on Android 8.0 or newer. This is the phone that sends, so pick the one whose number your recipients already know. It stays with you; nothing is sent from our side.
+
+- A Pakistani SIM that can send SMS, with balance or an SMS bundle. Your carrier bills every part of every message at its usual rate. A phone with two SIMs can use both.
+
+- A Google account. You sign in with it on the phone and in the dashboard. Use the same account on both, or the dashboard will not see the phone.
+
+- A browser on a computer or another phone, for the dashboard at smsapp.aoneahsan.com . The dashboard prepares and watches; it never sends.
+
+- Your recipients' numbers, either in the phone's address book or in a spreadsheet you can save as CSV.
+
+There is no iPhone app. iOS does not let an app send SMS from the SIM for you, so the sender is always Android. An iPhone can still open the dashboard in Safari. The reasoning is in Why Android only .
+
+## Setup, in order #
+
+Do these once per phone. Each step links to the page with the detail.
+
+- Download the APK from the Apps page and compare the SHA-256 checksum shown there with the file you downloaded. If they differ, delete the file and download it again. Install the Android app covers what Android asks along the way.
+
+- Install it and open it. Android may ask you to allow installs from the app you opened the file with. Allow it for this install, then take the permission back if you like.
+
+- Sign in with Google on the phone, then in the dashboard, with the same account: Sign in with Google .
+
+- Allow SMS when Android asks. Without SEND_SMS the phone cannot be chosen for a campaign.
+
+- Allow phone access if the phone has two SIMs. The app uses it only to list the active SIMs. Skip it and the default SMS SIM does all the sending.
+
+- Switch on Batch sending in the app under Settings → Device . Every new phone starts with it off, so installing the app can never send anything by accident.
+
+- Open My phones in the dashboard. Within about a minute the phone appears with its ready checks. Fix whatever is still marked, then wait for Ready to send .
+
+- Run a delivery check from the phone's card, to a number you can see. Three messages go out and the card reports how many came back as delivered. If Android asks whether SMS App may send many messages, tap Always allow .
+
+Contacts permission is optional and separate. Grant it only if you want to sync this phone's address book; granting it uploads nothing until you tap Sync this phone's contacts . Every permission and the reason for it is listed in Android permissions .
+
+## Your first campaign #
+
+Send the first one to yourself. It proves the whole path without bothering anyone else.
+
+- Save a CSV file with two columns, name and number , and one row with your own number, for example Me,03001234567 .
+
+- In the dashboard open Contacts , import the file and read Last import . It should say one was added.
+
+- Open New campaign . Give it a name only you will see, such as "Test", and write a short message. The counter under the box shows characters and SMS parts.
+
+- Under Who gets it , pick that CSV import as the only source. The page should say 1 will be sent.
+
+- Choose your phone. Only a phone that is online, switched on and not resting can be picked; the others say what is wrong.
+
+- Press Start campaign , read the confirmation, then Yes, start sending . Nothing leaves the phone before that second press.
+
+- The campaign page opens. Watch your message move from Queued to Accepted by the network , then to Delivered if your carrier returns delivery reports.
+
+From here, Set up a campaign from a contact list walks a real list from spreadsheet to results, and Plan a large send covers anything over a hundred people.
+
+## How the pieces fit #
+
+Three parts work together, and knowing which does what explains most of the behaviour you will see.
+
+Part What it does What it never does Web dashboard Imports contacts, builds and starts campaigns, shows results Send a message; read a SIM or an address book Server (Supabase) Holds your account, phones, contacts and campaigns; checks plan limits and SIM caps; hands out one recipient at a time Send a message; let one account see another's data Android app Syncs contacts when you ask, sends through its SIM, reports each result Read, receive or upload the texts that arrive on the phone
+
+When a campaign is running, the phone asks the server for the next person. The server checks the plan's allowance and the SIM's cap, then lends that one recipient to the phone for a short time, so no other phone can send to them meanwhile. The phone checks the number again, hands the text to Android, reports what Android said, then waits before asking again. The walk-through, step by step, is How Android SMS dispatch works , and the bigger picture is in the architecture overview .
+
+Two results matter and they are kept apart on purpose. Accepted means the network took the message from your phone. Delivered means the receiving phone's delivery report came back through the carrier. Some carriers never send reports, so a campaign that went well can still show more accepted than delivered. If the app stops in the moment between handing a message to Android and hearing back, the outcome is uncertain , and SMS App will not send that message again unless you choose to.
+
+## Campaign states at a glance #
+
+You see It means What you can do Queued Not sent yet; the phone will get to it Wait, or pause the campaign Accepted by the network Your carrier took it Wait for a delivery report Delivered The delivery report came back Nothing; it arrived Delivery failed The network reported it did not arrive Read the reason; a number fault excludes the number Stalled on the phone Android is waiting for someone to answer it Pick up the phone and answer the prompt Not sent The campaign ended before this one went out Start a new campaign if it still matters Waiting for tomorrow Free's daily allowance is used up Nothing; sending resumes at 12:00 am Pakistan time
+
+Pause stops after the message in hand. Resume carries on with whoever is left. Cancel campaign ends it for good, and a message already sent cannot be recalled. All three are on the campaign page: Monitor campaign progress .
+
+## Plans in short #
+
+Every account starts on Free, which costs nothing and has no end date. Free gives one sending phone, 100 stored contacts, 100 people per campaign and a daily allowance: 10 messages on the first day, 10 more for each day in a row on which you send, up to 70 a day from day 7. A missed day starts the count again. Days are Pakistan calendar days. A campaign larger than today's allowance still starts and finishes over the following days on its own.
+
+Pro ($9.99 a month) and Family ($8 per seat a month, three seats at least) remove the daily plan limit and raise the other limits. They never lift a SIM's own daily cap, which protects your number whatever you pay. Paid plans are requested in the app and paid by manual transfer, which the team confirms. Every figure, per plan, is in Quotas and limits ; prices are on the pricing page .
+
+## Troubleshooting map #
+
+Find the line that matches what you see, then open the page beside it.
+
+What you see Where to look The phone never appears on My phones Register an Android phone : same Google account on both, app open once after sign-in The phone appears but cannot be chosen Choose the phone that sends : offline, switched off or resting Last import says nothing was added Prepare a CSV recipient file : column names, scientific notation, a lost first zero A number shows Not sendable Recipient policy : only 030 to 036 mobile numbers are accepted The campaign started but nothing goes out Monitor campaign progress : the page names the reason Messages say Stalled on the phone Android's bulk SMS prompt : answer it with Always allow A SIM is resting Handle failed and stalled messages : an hour after faults, a day after poor delivery Many accepted, few delivered How Android SMS dispatch works : some carriers send no reports Resend undelivered is locked Resend undelivered messages : run a delivery check first The app says a newer version is needed Install the Android app : download the new signed APK
+
+## Glossary #
+
+These are the words the app and these pages use. Each means one thing everywhere.
+
+Term Meaning Device, phone An Android phone signed in to your account and registered as a possible sender Source device The phone a synced contact came from Contact sync Copying a phone's address book into your contact book, only when you tap it Contact book Every contact on your account, from syncs and CSV files, with duplicates merged Eligible recipient A number that passes the recipient policy and is not excluded Excluded recipient A number kept out of every campaign: it failed as a number, or you added it yourself SMS job, campaign One message to a list of eligible recipients, sent from one phone. Older pages say job Dispatch The phone sending a released campaign, one recipient at a time Batch sending The switch on the phone that lets it dispatch campaigns; off on a new phone Ready checks The list on My phones that says whether a phone can be chosen Delivery check Three messages to a number you can see, to prove the phone, SIM and network work together SIM block The 50 messages one SIM sends before a dual-SIM phone switches to the other Daily cap, hourly cap How many people one SIM may text a day (150 rising to 400) and an hour (a fifth of that) Resting A SIM paused for an hour after three faults in a row, or for a day when delivery drops below 80% Daily allowance Free's messages for the current Pakistan day, which grow with each day in a row you send Pause, resume Stopping a campaign after the current message, and carrying on from where it stopped Uncertain outcome A send whose result the phone could not confirm; never repeated automatically
+
+## Data and privacy, briefly #
+
+SMS App stores your Google sign-in, your phones and their state, the names and numbers in your contact book, the messages you write and the result of each send. Contact sync sends only the name and number fields needed to pick recipients. The app never reads, receives or uploads the messages that arrive on your phone, and it is not your default SMS app. Send logs keep only the last four digits of a number. The full account is in Privacy and data handling , and the app's own privacy policy is the one that governs the service.
+
+## How these docs are organised #
+
+- Tutorials take you through a whole path once, from install to a first campaign.
+
+- How-to guides solve one task each: register a phone, import a CSV, resend, deal with failures.
+
+- Reference is for exact values: limits, permissions, routes and settings.
+
+- Explanation covers the why: dispatch, privacy, Android's rules, and why there is no iPhone version.
+
+- Moving to SMS App sets SMS App beside phone gateways and hosted SMS providers, with dated prices.
+
+- White-label is for a business that wants to run SMS App under its own name.
+
+These pages describe the Android app from version 1.12.0, which added delivery reports and two-SIM rotation. Release notes for every version since are on the release feed .
+
+## Questions people ask first #
+
+### Does SMS App send through a cloud SMS gateway?
+
+No. Every message leaves from your own Android phone, through its SIM, so your carrier's charges and limits apply to each one. The dashboard only prepares and watches the job; it never sends.
+
+### Which numbers can a job send to?
+
+Ordinary Pakistani mobile numbers in the 030 to 036 ranges. Foreign numbers, landlines, short codes, premium and special-service numbers, and malformed entries are rejected, each with its reason shown before you release the job.
+
+### Will importing contacts or a CSV file send anything?
+
+No. A contact sync, a CSV upload or a saved draft never sends. You see the eligible, excluded and duplicate counts first, and the phone starts only after you release the job yourself.
+
+### Where do I get the Android app?
+
+From the Apps page on smsapp.aoneahsan.com, as a signed APK you install yourself. Later fixes to the app's web layer reach it over the air, so you do not reinstall for each one.
+
+### Does SMS App read my incoming messages?
+
+No. It is not your default SMS app and it never reads, receives or uploads the messages that arrive on your phone. It only sends the jobs you release.
+
+### What does it cost?
+
+The Free plan costs nothing and gives 10 messages on your first day, 10 more for each day in a row you send, up to 70 a day. Pro is $9.99 a month and Family is $8 per seat a month with three seats at least. Your carrier bills each SMS separately.
+
+## Where to go next #
+
+- The how-to guides cover one task each.
+
+- The reference lists permissions, limits, routes and state.
+
+- The explanations cover the architecture, privacy and Android's rules.
+
+- Moving from another SMS tool? Moving to SMS App compares them.
+
+- SMS App is built by Ahsan Mahmood under Zaions. His other products are on More from Zaions .
+
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# About SMS App
+
+Source: https://smsapp-docs.aoneahsan.com/about/
+
+SMS App sends one message to many people from an Android phone you already own. You write it in the web dashboard, choose who gets it, and your phone sends it from its own SIM, a little at a time. There is no SMS gateway behind it and no shared pool of phones, so the number people see is yours and so is the carrier's bill.
+
+It is made for shops, schools, clinics and small offices in Pakistan that know the people they write to. It sends only to ordinary Pakistani mobile numbers, 030 to 036 . If you need one-time codes, other countries or thousands of messages an hour, a hosted service is the better tool, and the comparisons say which.
+
+Anyone can sign in with Google and start on the Free plan. Pro and Family raise the limits; the pricing page has the current figures.
+
+SMS App is made by the SMS App team at Zaions, and by Ahsan Mahmood , who started it. The Android app, "SMS Mobile App" ( com.aoneahsan.smsapp ), is a signed APK from the Apps page , not a Google Play app. The app's source is private. This documentation is public under the MIT License.
+
+---
+
+# Get SMS App
+
+Source: https://smsapp-docs.aoneahsan.com/apps/
+
+Prepare jobs in the dashboard, send them from your own Android phone, and keep these docs a tab away. SMS App web dashboard
+
+## In your browser
+
+Prepare SMS jobs, pick contacts and watch every send from the dashboard.
+Open the dashboard Android app (signed APK)
+
+## On your Android phone
+
+The phone that sends your SMS through its own SIM. Installed as a signed APK from the Apps page, not from Google Play.
+Download the APK Documentation
+
+## These docs
+
+Tutorials, how-to guides and the reference for the dashboard and the sender phone.
+You're reading it
+
+---
+
+# Moving to SMS App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/
+
+One guide per service: what stays behind, the steps, and the dated facts with a link to check each one. Some of these moves are not worth making, and the guide says so. SMS Mobile App has no HTTP API, so anything your software sends has to stay where it is.
+
+## From an app that uses your phone
+
+- SMS Gateway for Android (SMSGate)
+
+- httpSMS
+
+- textbee
+
+- SMSMobileAPI
+
+- Traccar SMS Gateway
+
+- SmsGateWay24
+
+## From a hosted SMS provider
+
+- Twilio
+
+- Vonage
+
+- Bird (formerly MessageBird)
+
+- Plivo
+
+- Sinch
+
+- Telnyx
+
+- ClickSend
+
+- Textmagic
+
+The comparison pages on the app's site put these services side by side.
+Edit this page
+Last updated on Nov 7, 2026
+
+---
+
+# Moving from Bird (formerly MessageBird) to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/bird/
+
+Bird is a hosted messaging platform. You fund a balance and pay per SMS segment, with numbers rented separately, and the same balance covers email, WhatsApp and a shared inbox. If you use those channels together, or send at volume to the US where its segment rates are low, Bird fits better.
+
+SMS Mobile App is SMS only: your own number on each message to people in Pakistan, a phone you already own as the sender, and a flat monthly plan.
+
+## Moving the SMS part
+
+- Settle the balance first. Use it up or withdraw it under Bird's own terms; nothing transfers.
+
+- Leave email, WhatsApp and the inbox on Bird if you still need them.
+
+- Gather the Pakistani mobile numbers into a CSV with a phone column: Prepare a CSV recipient file .
+
+- Install the app on the phone whose SIM will send, checking the SHA-256 on the download page: Install the Android app . Then register the phone .
+
+- Create the job and read the review screen. Create a job ; excluded numbers are listed with the reason.
+
+- Release and follow it. Monitor campaign progress .
+
+## What does not move
+
+- The balance, rented numbers, inbox, other channels and API access.
+
+- Numbers outside Pakistan, landlines and short codes.
+
+- Unpaced volume. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back, with an hourly cap of a fifth of that and at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day, and your carrier's SMS rate applies on top.
+
+## Bird's facts, dated
+
+Bird's pages did not state whether it uses an Android phone, has a web dashboard, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates or open source; those rows are left out.
+
+Last checked 20 December 2026. Check Bird (formerly MessageBird)'s own page
+
+### What Bird (formerly MessageBird) charges
+
+Plan or rate Price Country Their note Source SMS long code outbound $0.0035 a message United States Per segment; carrier and registration fees separate Their page, 20 December 2026 SMS long code inbound $0.001 a message United States Per segment Their page, 20 December 2026 Local number $0.5 a month United States Rental; usage priced separately Their page, 20 December 2026
+
+### Side by side
+
+What you might need Bird (formerly MessageBird) SMS Mobile App Sends from your own SIM No ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Free tier Partly. Free tiers exist on some products; SMS is pay as you go ( their page ) Yes No per-message platform fee No ( their page ) Yes
+
+Side by side: SMS Mobile App vs Bird .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from ClickSend to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/clicksend/
+
+ClickSend is a hosted business SMS service with a dashboard, mass texting, email to SMS and an API. If you use email to SMS or send enough to benefit from its volume pricing, ClickSend is the better fit. You pay per message from a prepaid balance, and the rate falls as you top up more. The price below is its United States rate, the country its pricing page opened on.
+
+SMS Mobile App suits someone who wants the message to carry their own number, a review screen before it leaves, and a plan price readable on one page.
+
+## From a mass text to a job
+
+- Switch ClickSend's pricing page to Pakistan and note the rate for your volume. That figure is what you compare against a plan plus your carrier's rate.
+
+- Keep email to SMS, replies and API sends on ClickSend. None of them exist here.
+
+- Turn your mass-text list into a CSV of 030 to 036 numbers: Prepare a CSV recipient file .
+
+- Install the app and register the phone. From the download page, checking the SHA-256: Install the Android app . Then register your Android device .
+
+- Create the job and read the review screen. Exclusions are listed with their reason: Create a job .
+
+- Release it and watch it run. Monitor campaign progress .
+
+## What stays behind
+
+- Email to SMS, inbound replies and the API.
+
+- Numbers outside Pakistan.
+
+- Mass-text speed. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back, with an hourly cap of a fifth of that and at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Your carrier's SMS rate is yours on top of any plan, and the carrier decides delivery.
+
+## ClickSend's facts, dated
+
+The pages we read stated that ClickSend has a dashboard, an API and free inbound replies, a free trial, and a price for every message. They did not say whether it sends from your own SIM, uses an Android phone, or has several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates or open source, so those rows are hidden.
+
+Last checked 20 December 2026. Check ClickSend's own page
+
+### What ClickSend charges
+
+Plan or rate Price Country Their note Source SMS, top-up from $20 $0.0267 a message United States Prepaid credit; a carrier fee of $0.0044 a message applies on top; $0.0087 a message on a $2,000 top-up Their page, 20 December 2026 Toll-free number $3.26 a month United States Dedicated number; inbound SMS free Their page, 20 December 2026
+
+### Side by side
+
+What you might need ClickSend SMS Mobile App Web dashboard Yes ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Free tier Partly. A free trial, then prepaid credit ( their page ) Yes No per-message platform fee No ( their page ) Yes
+
+Compared on the app's site: SMS Mobile App vs ClickSend .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from httpSMS to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/httpsms/
+
+httpSMS is an open-source Android companion app with a hosted API that sends and receives through your phone, priced by messages a month. It suits someone building on an API who wants scheduling, a send rate set per phone and offline alerts, and whose volume fits a few thousand messages a month.
+
+SMS Mobile App suits someone sending to Pakistani numbers from a dashboard rather than from code. Pro has no monthly message cap, and a dual-SIM phone rotates its SIMs on its own. Your phone and SIM can stay the same.
+
+## Moving your sends
+
+- Keep the CSV you already upload. It needs one recognised phone column, such as phone or mobile , and must stay under 5 MiB: Prepare a CSV recipient file .
+
+- Write down the send rate you set on httpSMS. Here the rate belongs to the job (messages per second, minute or hour), and each SIM keeps its own daily and hourly caps on top: Quotas and limits .
+
+- Install the app from the download page and check its SHA-256 before opening it: Install the Android app .
+
+- Sign in and register the phone. Sign in with Google , then register it and grant SMS permissions . On a dual-SIM phone both SIMs are used, switching every 50 sends.
+
+- Create a job from the CSV and start small. Create a job with a handful of your own numbers, read the review screen, release it, then watch it run .
+
+## What stays on httpSMS
+
+- The API and anything that calls it. SMS Mobile App has no HTTP API.
+
+- Replies. It sends only; received messages are never read or uploaded.
+
+- Destinations outside Pakistan, and any number outside the 030 to 036 mobile ranges.
+
+- Sending past a SIM's caps. A SIM starts at 150 a day and can rise to 400 as delivery reports come back; the hourly cap is a fifth of that, with at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day, and your carrier's SMS rate applies to every message.
+
+## httpSMS's facts, dated
+
+Last checked 20 December 2026. Check httpSMS's own page
+
+### What httpSMS charges
+
+Plan or rate Price Country Their note Source Free $0 a month Not tied to a country Send or receive up to 200 SMS a month Their page, 20 December 2026 Pro $10 a month Not tied to a country Up to 5,000 SMS a month; or $100 a year Their page, 20 December 2026 10K Plan $20 a month Not tied to a country Up to 10,000 SMS a month; or $200 a year Their page, 20 December 2026
+
+### Side by side
+
+What you might need httpSMS SMS Mobile App Sends from your own SIM Yes ( their page ) Yes An Android phone is the sender Yes ( their page ) Yes Web dashboard Not stated on the pages we checked Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Several phones on one account Yes ( their page ) Yes Dual-SIM rotation Not stated on the pages we checked Yes Send-rate control Yes ( their page ) Yes Scheduled sending Yes ( their page ) Partly Delivery reports Not stated on the pages we checked Yes Spreadsheet recipient import Yes ( their page ) Yes Message templates Not stated on the pages we checked Yes Open source Yes ( their page ) No Free tier Yes ( their page ) Yes No per-message platform fee Not stated on the pages we checked Yes
+
+For the side-by-side view: SMS Mobile App vs httpSMS .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Plivo to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/plivo/
+
+Plivo is a hosted SMS API with pay-as-you-go rates for each destination network and discounts as volume grows. If your software needs a route into Pakistan with published per-network rates and queueing included, Plivo does that and we do not.
+
+SMS Mobile App fits when the job is a few hundred reviewed messages a day from your own SIM, and a flat plan plus your carrier's rate suits you better than a per-message price.
+
+## Checking it fits, then moving
+
+- Count a normal day's messages. A SIM starts at 150 a day and can rise to 400 as delivery reports come back; its hourly cap is a fifth of that. If your Plivo traffic is far above that, stop here: Quotas and limits .
+
+- Keep API sends and OTP flows on Plivo. There is no API here.
+
+- Note which network your SIM is on. Plivo prices Zong, Mobilink and the rest separately; here your own carrier's SMS rate applies to every message, on top of the plan.
+
+- Put the recipients in a CSV of 030 to 036 numbers: Prepare a CSV recipient file .
+
+- Install, sign in and register the phone. Install the Android app from the download page and check the SHA-256; then sign in and register it .
+
+- Set the send rate on the job and release it. Create a job , monitor it .
+
+## What stays on Plivo
+
+- The API, OTP and Plivo's queueing.
+
+- Volume a hosted route carries. Each job also waits at least 30 seconds between sends, and the Free plan sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Anything outside Pakistan's mobile ranges.
+
+- Delivery is in your carrier's hands. Whether a message arrives depends on your SIM and carrier, and their SMS rate is yours to pay.
+
+## Plivo's facts, dated
+
+Plivo's pages did not state whether it uses an Android phone, has a web dashboard, receives replies, runs several phones or dual-SIM rotation, controls send rate, schedules, reports delivery, imports spreadsheets, keeps templates or is open source. We left those rows out.
+
+Last checked 20 December 2026. Check Plivo's own page
+
+### What Plivo charges
+
+Plan or rate Price Country Their note Source Long code outbound (Zong) $0.2574 a message Pakistan Starts at; lowest network rate on the page Their page, 20 December 2026 Long code outbound (all networks) $0.3564 a message Pakistan Pakistan All rate; Mobilink and Warid $0.4734 Their page, 20 December 2026
+
+### Side by side
+
+What you might need Plivo SMS Mobile App Sends from your own SIM No ( their page ) Yes HTTP API for your own software Yes ( their page ) No Free tier Partly. Trial credits on sign-up; every message is priced ( their page ) Yes No per-message platform fee No ( their page ) Yes
+
+Read them side by side: SMS Mobile App vs Plivo .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Sinch to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/sinch/
+
+Sinch is one hosted vendor for SMS, RCS, WhatsApp and email, reached through an API and priced as you go. Its rate table did not render on the pages we could read, so there is no Sinch price below. If you want several channels from one vendor behind an API, Sinch is built for that.
+
+SMS Mobile App suits someone who wants to see the whole cost before starting: a plan from the pricing page and your carrier's SMS rate, with nothing charged per message by us.
+
+## Before and after you switch
+
+- Ask Sinch for your current SMS rate to Pakistan. We cannot quote it, and without it there is nothing to compare.
+
+- Keep RCS, WhatsApp, email and API sends on Sinch.
+
+- List the Pakistani mobile numbers you send to by hand, in a CSV: Prepare a CSV recipient file .
+
+- Install the app and register the phone. From the download page, checking the SHA-256: Install the Android app ; then register your Android device .
+
+- Create one job and read the review. Create a job , release it, monitor it .
+
+## What does not come across
+
+- Every channel except SMS, and the API.
+
+- Numbers outside Pakistan.
+
+- Sending without caps. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back, with an hourly cap of a fifth of that and at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Delivery is up to your SIM and carrier, and their SMS rate is yours to pay.
+
+## Sinch's facts, dated
+
+Apart from its API and pricing, Sinch's pages did not state anything this table asks about: own SIM, Android phone, web dashboard, replies, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates or open source. Those rows are hidden.
+
+Last checked 20 December 2026. Check Sinch's own page
+
+### What Sinch charges
+
+Sinch did not state a price on the pages we checked.
+
+### Side by side
+
+What you might need Sinch SMS Mobile App HTTP API for your own software Yes ( their page ) No Free tier Partly. Try for free, then pay as you go ( their page ) Yes No per-message platform fee No ( their page ) Yes
+
+Side by side: SMS Mobile App vs Sinch .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from SMSGate to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/sms-gateway-for-android/
+
+SMSGate is an open-source Android app that turns the phone into an SMS API, through a local, cloud or self-hosted server. If you write your own software and want a free REST API, webhooks and replies, it is the better fit and you should stay.
+
+SMS Mobile App is for people who would rather not write code. The list goes into a web dashboard, you read it on a review screen, and the phone sends it with each SIM paced for you. There is no API, so only the sends a person prepares by hand can come across.
+
+## Sorting out what can move
+
+Open the scripts that call SMSGate. Anything that fires on its own (an order alert, a webhook reply, a login code) has nothing to call here and stays where it is. A send that starts because someone edited a list and ran a script is the kind that moves.
+
+- Pull the numbers out of that script's input. Put them in a CSV with one column headed phone or mobile : Prepare a CSV recipient file .
+
+- Check for per-person text. If your script built a different message for each number, that ends here: a job sends one message to everyone, and a message column in the CSV is ignored.
+
+- Install SMS Mobile App on the phone that will send. Get it from the download page and compare the SHA-256 before you open the file: Install the Android app .
+
+- Sign in, register the phone, allow SMS. Sign in with Google , register your Android device , grant SMS permissions .
+
+- Create the job and read what was dropped. Create a job . Numbers your script used to send to may now be excluded: only 030 to 036 mobiles go through, each refusal comes with its reason, and there is no override.
+
+- Release it and follow the delivery reports. Monitor campaign progress .
+
+## What you give up
+
+- The REST API, webhooks and replies. None of these exist here, and received messages are never read.
+
+- Open source. SMSGate's code is public; ours is not.
+
+- Foreign numbers. Only Pakistani mobile numbers are accepted.
+
+- Unpaced sending. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back, with an hourly cap of a fifth of that and at least 30 seconds between sends. The Free plan sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day, and your carrier's SMS rate is yours to pay on top.
+
+## SMSGate's facts, dated
+
+Last checked 20 December 2026. Check SMS Gateway for Android (SMSGate)'s own page
+
+### What SMS Gateway for Android (SMSGate) charges
+
+Plan or rate Price Country Their note Source Local Server $0 a month Not tied to a country Completely free, no restrictions or limits Their page, 20 December 2026 Cloud Server $0 a month Not tied to a country Completely free; individual limits applied only if affecting other users Their page, 20 December 2026
+
+### Side by side
+
+What you might need SMS Gateway for Android (SMSGate) SMS Mobile App Sends from your own SIM Yes ( their page ) Yes An Android phone is the sender Yes ( their page ) Yes Web dashboard Yes ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Several phones on one account Yes ( their page ) Yes Dual-SIM rotation Yes ( their page ) Yes Send-rate control Not stated on the pages we checked Yes Scheduled sending Not stated on the pages we checked Partly Delivery reports Yes ( their page ) Yes Spreadsheet recipient import Not stated on the pages we checked Yes Message templates Not stated on the pages we checked Yes Open source Yes ( their page ) No Free tier Yes ( their page ) Yes No per-message platform fee Yes ( their page ) Yes
+
+Both side by side on the app's site: SMS Mobile App vs SMSGate .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from SmsGateWay24 to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/smsgateway24/
+
+SmsGateWay24 is a flat-fee workspace that sends SMS and WhatsApp from your own Android phone, with chats, team access, orders and invoices for a small business. If you run the business out of it, stay: none of that comes across.
+
+SMS Mobile App sends reviewed SMS to Pakistani mobile numbers and nothing else around it. In return there is a free tier and a lower paid plan for one person.
+
+## Leaving the workspace
+
+- Save what you will need later. Chats, orders and invoices stay behind, so keep your own copy before you cancel.
+
+- Pull the customer numbers into a CSV with one phone column: Prepare a CSV recipient file .
+
+- Install the app on the phone that will send. Download it from the download page and compare the SHA-256: Install the Android app . Then register it and grant SMS permissions .
+
+- Save the reminders you send often as templates , so each job starts from the same wording.
+
+- Send a job and read the review screen before it goes. Create a job , release it, monitor it .
+
+## What changes
+
+- No WhatsApp, chats, team inbox, orders or invoices.
+
+- No API, and replies are not read.
+
+- Pakistani mobile numbers only.
+
+- Capped, not unlimited. SmsGateWay24 lists unlimited outgoing SMS through your phone. Here a SIM starts at 150 messages a day and can rise to 400 as delivery reports come back, with an hourly cap of a fifth of that and at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day, and your carrier's rate applies on top.
+
+## SmsGateWay24's facts, dated
+
+Last checked 20 December 2026. Check SmsGateWay24's own page
+
+### What SmsGateWay24 charges
+
+Plan or rate Price Country Their note Source One plan $38 a month Not tied to a country 5-day free trial; unlimited outgoing SMS through your connected phone; multiple devices on individual pricing Their page, 20 December 2026
+
+### Side by side
+
+What you might need SmsGateWay24 SMS Mobile App Sends from your own SIM Yes ( their page ) Yes An Android phone is the sender Yes ( their page ) Yes Web dashboard Yes ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Several phones on one account Partly. Multiple devices on individual pricing, by contact ( their page ) Yes Dual-SIM rotation Not stated on the pages we checked Yes Send-rate control Not stated on the pages we checked Yes Scheduled sending Not stated on the pages we checked Partly Delivery reports Yes ( their page ) Yes Spreadsheet recipient import Not stated on the pages we checked Yes Message templates Yes ( their page ) Yes Open source Not stated on the pages we checked No Free tier Partly. A 5-day free trial, then the paid plan ( their page ) Yes No per-message platform fee Yes ( their page ) Yes
+
+Side by side on the app's site: SMS Mobile App vs SmsGateWay24 .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from SMSMobileAPI to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/smsmobileapi/
+
+SMSMobileAPI is a paid phone-as-gateway service for SMS, WhatsApp and calls, with a REST API and ready connections to tools like Shopify, HubSpot and Zapier. If WhatsApp, calls or those integrations are why you pay, keep it; this move would take them away.
+
+SMS Mobile App does one of those things. It sends SMS to Pakistani numbers, and nothing leaves the phone until you have read the review screen. There is a free tier to start on, and each SIM is paced for you.
+
+## Trying it before you cancel
+
+- Start on the Free plan. It has one sending phone and 10 messages on day 1, rising to 70 a day as you keep sending, enough to send a real message to your own team before you stop paying anyone.
+
+- Get the numbers out of the shop or CRM that SMSMobileAPI was connected to, as a CSV with a phone column: Prepare a CSV recipient file . Nothing syncs from those tools here.
+
+- Install the Android app from the download page and compare its SHA-256: Install the Android app . Then sign in , register the phone and allow SMS .
+
+- Write one message for everyone. A job sends the same text to every recipient.
+
+- Read the review screen. Customers abroad, landlines and short codes are dropped there with a reason. Create a job , release it, and follow its progress .
+
+## What you would give up
+
+- WhatsApp, calls and the shop and CRM connections.
+
+- The REST API. There is none, and replies are not read.
+
+- Anything outside Pakistan. Only 030 to 036 mobile numbers go through.
+
+- Sending without a daily cap. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back; its hourly cap is a fifth of that, and a job waits at least 30 seconds between sends. Your carrier's SMS rate is on top of any plan.
+
+## SMSMobileAPI's facts, dated
+
+Last checked 20 December 2026. Check SMSMobileAPI's own page
+
+### What SMSMobileAPI charges
+
+Plan or rate Price Country Their note Source Monthly 449 PKR a month Pakistan Price shown to a visitor in Pakistan; 3-day free trial; no SMSMobileAPI fee per SMS sent Their page, 20 December 2026 Annual 4490 PKR a year Pakistan Price shown to a visitor in Pakistan; 374.17 PKR a month billed annually Their page, 20 December 2026
+
+### Side by side
+
+What you might need SMSMobileAPI SMS Mobile App Sends from your own SIM Yes ( their page ) Yes An Android phone is the sender Yes ( their page ) Yes Web dashboard Yes ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Several phones on one account Yes ( their page ) Yes Dual-SIM rotation Not stated on the pages we checked Yes Send-rate control Not stated on the pages we checked Yes Scheduled sending Not stated on the pages we checked Partly Delivery reports Not stated on the pages we checked Yes Spreadsheet recipient import Not stated on the pages we checked Yes Message templates Not stated on the pages we checked Yes Open source Not stated on the pages we checked No Free tier Partly. A 3-day free trial, then the paid plan ( their page ) Yes No per-message platform fee Yes ( their page ) Yes
+
+Compared side by side: SMS Mobile App vs SMSMobileAPI .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Telnyx to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/telnyx/
+
+Telnyx is a hosted messaging API that publishes its own per-part rate and passes the carrier's fee through at cost. If you build on an API and want every line of the bill spelled out, with discounts at very high volume, Telnyx is made for you.
+
+SMS Mobile App is for people who are not building software. If your recipients are in Pakistan, a flat plan with your own SIM is the simpler bill.
+
+## Moving across
+
+- Leave the integration and inbound messages on Telnyx. There is no API here and replies are not read.
+
+- Foreign destinations stay on Telnyx. Only 030 to 036 Pakistani mobiles are accepted here.
+
+- Warn recipients about the new number. Messages will come from your SIM.
+
+- Put the Pakistani numbers in a CSV: Prepare a CSV recipient file .
+
+- Install and register the phone. Install the Android app from the download page, check the SHA-256, then register it and grant SMS permissions .
+
+- Send, then read the delivery reports. Create a job , monitor it .
+
+## What you lose
+
+- The API, inbound messages and every non-Pakistani route.
+
+- Very high volume. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back; the hourly cap is a fifth of that, and a job waits at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Delivery is up to your carrier, and its SMS rate applies on top of the plan.
+
+## Telnyx's facts, dated
+
+Telnyx's pages did not state whether it sends from your own SIM, uses an Android phone, has a web dashboard, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates, open source or a free tier. Those rows are not shown.
+
+Last checked 20 December 2026. Check Telnyx's own page
+
+### What Telnyx charges
+
+Plan or rate Price Country Their note Source SMS outbound $0.004 a message United States Per message part plus the carrier fee; volume tiers from 100M parts Their page, 20 December 2026 SMS inbound $0.004 a message United States Per message part plus the carrier fee Their page, 20 December 2026
+
+### Side by side
+
+What you might need Telnyx SMS Mobile App HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No No per-message platform fee No ( their page ) Yes
+
+Both side by side: SMS Mobile App vs Telnyx .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from textbee to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/textbee/
+
+textbee is an open-source Android gateway with a dashboard and a REST API, sold as flat monthly plans with a message allowance. Both send from your SIM, so the move is about how a send gets started. If you rely on its API, webhooks, replies or n8n and Zapier flows, and the monthly allowance covers you, textbee is the better home.
+
+SMS Mobile App is built around one job: a reviewed message to people in Pakistan, prepared in a web dashboard. Pro has no monthly cap, and each SIM is paced against its own daily limit.
+
+## Bringing your sends across
+
+- Split automated from hand-made. Anything n8n, Zapier or a webhook triggers has no equivalent here. Sends you type into textbee's dashboard move cleanly.
+
+- Copy the wording of the templates you reuse. SMS Mobile App has message templates too, but nothing imports them, so paste each one in.
+
+- Pick where the numbers come from. A job can use the phone's synced contacts or a CSV: Prepare a CSV recipient file .
+
+- Install and register your phones. Install the Android app from the download page, check its SHA-256, then register each phone . textbee Pro allows five devices; here Free has one sending phone, Pro three and Family four per seat, and each job uses one phone.
+
+- Create the job, read the review, release. Create a job , then monitor it .
+
+## What does not come with you
+
+- API calls, webhooks and automation flows. There is no HTTP API.
+
+- Replies. Received messages are never read.
+
+- Open source. textbee's code is public; ours is not.
+
+- Numbers outside Pakistan. Foreign numbers, landlines and short codes are refused.
+
+- Unlimited pace. A SIM starts at 150 messages a day (textbee's Free plan stops at 50) and can rise to 400 as delivery reports come back. Its hourly cap is a fifth of that, with at least 30 seconds between sends. Our Free plan sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day, and your carrier's rate applies on top.
+
+## textbee's facts, dated
+
+Last checked 20 December 2026. Check textbee's own page
+
+### What textbee charges
+
+Plan or rate Price Country Their note Source Free $0 a month Not tied to a country 1 device, max 50 messages a day, up to 300 a month, 3 message templates Their page, 20 December 2026 Pro $14.99 a month Not tied to a country Billed monthly; $99.99 a year on yearly billing; up to 5 devices and 5,000 messages a month Their page, 20 December 2026 Scale $29.99 a month Not tied to a country Billed monthly; $199.99 a year on yearly billing; up to 15 devices and 25,000 messages a month Their page, 20 December 2026
+
+### Side by side
+
+What you might need textbee SMS Mobile App Sends from your own SIM Yes ( their page ) Yes An Android phone is the sender Yes ( their page ) Yes Web dashboard Yes ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No Several phones on one account Yes ( their page ) Yes Dual-SIM rotation Not stated on the pages we checked Yes Send-rate control Not stated on the pages we checked Yes Scheduled sending Yes ( their page ) Partly Delivery reports Yes ( their page ) Yes Spreadsheet recipient import Not stated on the pages we checked Yes Message templates Yes ( their page ) Yes Open source Yes ( their page ) No Free tier Yes ( their page ) Yes No per-message platform fee Yes ( their page ) Yes
+
+The app's site has SMS Mobile App vs textbee side by side.
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Textmagic to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/textmagic/
+
+Textmagic is a hosted business texting service: pay-as-you-go credit, a monthly texting number and a web app. If your contacts are mostly in the US, Canada, the UK or Australia, and you want free inbound replies on a hosted number, it is the better fit.
+
+SMS Mobile App suits contacts in Pakistan who already know your number, and someone who would rather pay a flat plan than a number rental plus a per-text price.
+
+## Splitting your contact list
+
+- Sort contacts by country. Only Pakistani mobile numbers ( 030 to 036 ) can come across; everyone else stays on Textmagic.
+
+- Use up your credit first. Remaining credit and the rented number stay behind.
+
+- Save the Pakistani contacts as a CSV with a phone column: Prepare a CSV recipient file .
+
+- Install the app on your own phone from the download page and compare the SHA-256: Install the Android app . Then sign in and register it .
+
+- Send a small job first. Create a job , read the review, release, monitor it .
+
+## What you leave behind
+
+- The rented number and its inbound replies. Replies to your SIM go to the phone's own messaging app; SMS Mobile App does not read them.
+
+- Every contact outside Pakistan.
+
+- Uncapped sending. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back; its hourly cap is a fifth of that, with at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Your carrier's rate applies to every message, on top of the plan.
+
+## Textmagic's facts, dated
+
+Textmagic's pages did not state whether it uses an Android phone, has a web dashboard or an HTTP API, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates, open source or a free tier. Those rows are left out.
+
+Last checked 20 December 2026. Check Textmagic's own page
+
+### What Textmagic charges
+
+Plan or rate Price Country Their note Source Outbound SMS $0.049 a message United States Per 160-character part; page default country; $0.01 only through a connected CPaaS account Their page, 20 December 2026 Texting number $10 a month Not tied to a country Required to start texting; first month free for US, Canada, UK and Australia numbers Their page, 20 December 2026
+
+### Side by side
+
+What you might need Textmagic SMS Mobile App Sends from your own SIM No ( their page ) Yes Receives replies Yes ( their page ) No No per-message platform fee No ( their page ) Yes
+
+Side by side: SMS Mobile App vs Textmagic .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Traccar SMS Gateway to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/traccar-sms-gateway/
+
+Traccar SMS Gateway is an Android messaging app from the Traccar GPS project. It gives a Traccar server a small HTTP API so the server's alerts go out as SMS through a phone. If that is what you use it for, keep it: SMS Mobile App has no API, so a server cannot send through it.
+
+SMS Mobile App is for a different job: one message, written by a person, sent to a list of people, with a review screen, delivery reports and plan limits.
+
+## Where to start
+
+Keep your Traccar alerts where they are. If you also need to text a list of drivers or customers by hand, that part can run here alongside:
+
+- Install SMS Mobile App from the download page, checking the SHA-256: Install the Android app .
+
+- Sign in and register the phone that will send: Sign in with Google , register your Android device , grant SMS permissions .
+
+- Build the list from the phone's synced contacts or a CSV: Prepare a CSV recipient file .
+
+- Create the job, review it and release it: Create a job .
+
+## Limits to know first
+
+- Pakistani mobile numbers only. Foreign numbers, landlines and short codes are refused.
+
+- Paced per SIM. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back; the hourly cap is a fifth of that, with at least 30 seconds between sends. The Free plan sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Your carrier still decides delivery, and its SMS rate is yours to pay on top of any plan.
+
+## Traccar SMS Gateway's facts, dated
+
+Traccar's page told us three things: the app sends from your own SIM, runs on an Android phone and offers an HTTP API. It did not say whether there is a web dashboard, replies, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates, open source, a free tier or a per-message fee, so those rows are left out below.
+
+Last checked 20 December 2026. Check Traccar SMS Gateway's own page
+
+### What Traccar SMS Gateway charges
+
+Traccar SMS Gateway did not state a price on the pages we checked.
+
+### Side by side
+
+What you might need Traccar SMS Gateway SMS Mobile App Sends from your own SIM Yes ( their page ) Yes An Android phone is the sender Yes ( their page ) Yes HTTP API for your own software Yes ( their page ) No
+
+The app's site puts them side by side: SMS Mobile App vs Traccar SMS Gateway .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Twilio to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/twilio/
+
+Twilio is a hosted messaging API. It sends through numbers it leases to you and charges per message segment by destination. If your software sends at any volume, to many countries, from a leased number, with carrier handling and delivery insight built in, Twilio is the right tool.
+
+SMS Mobile App suits a narrower case: your people are in Pakistan, you would rather pay a flat plan and your carrier's rate than a per-message price, and you want your own number on every message.
+
+## Taking the Pakistani sends off Twilio
+
+- Leave OTP codes and code-triggered sends on Twilio. There is no API here for your software to call.
+
+- Take the recipient list your code reads from and keep the Pakistani mobiles. Only 030 to 036 numbers ( +92 30 to +92 36 ) are accepted. Save them as a CSV: Prepare a CSV recipient file .
+
+- Tell people the number is changing. They will see your SIM's number, not your Twilio one.
+
+- Install the app on the phone with that SIM , from the download page, checking the SHA-256: Install the Android app . Sign in , register the phone and allow SMS .
+
+- Size the job to the SIM. A SIM starts at 150 messages a day and can rise to 400; the hourly cap is a fifth of that. A list Twilio sent in minutes may take days here: Quotas and limits .
+
+- Create, review, release, then check delivery reports. Create a job , monitor it .
+
+## What stays on Twilio
+
+- Your Twilio number, the API and any OTP flow.
+
+- Every destination outside Pakistan.
+
+- High volume. Besides the caps above, a job waits at least 30 seconds between sends, and the Free plan sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Delivery is up to your SIM and carrier, and their SMS rate is yours to pay on top of any plan.
+
+## Twilio's facts, dated
+
+Twilio's pages did not say whether it uses an Android phone, has a web dashboard, receives replies, supports several phones or dual-SIM rotation, controls send rate, imports spreadsheets, keeps templates or is open source. Those rows are left out.
+
+Last checked 20 December 2026. Check Twilio's own page
+
+### What Twilio charges
+
+Plan or rate Price Country Their note Source SMS outbound $0.4734 a message Pakistan Per segment, international numbers; carrier fees may apply Their page, 20 December 2026 International number $1.15 a month Not tied to a country Starting at; Twilio leased Their page, 20 December 2026
+
+### Side by side
+
+What you might need Twilio SMS Mobile App Sends from your own SIM No ( their page ) Yes HTTP API for your own software Yes ( their page ) No Scheduled sending Yes ( their page ) Partly Delivery reports Yes ( their page ) Yes Free tier Partly. Start for free; the page prices every message ( their page ) Yes No per-message platform fee No ( their page ) Yes
+
+Who each one suits, side by side: SMS Mobile App vs Twilio .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Moving from Vonage to SMS Mobile App
+
+Source: https://smsapp-docs.aoneahsan.com/compare/vonage/
+
+Vonage is a hosted communications API. It sends and receives SMS through virtual numbers you rent, at a per-message rate set by country. For software that sends worldwide and needs two-way SMS on rented numbers, it does the job.
+
+SMS Mobile App is for sending to Pakistani numbers from a SIM you already own, on a flat plan, with no per-message price and no number rental.
+
+## Switching numbers
+
+- Get your own Pakistan rate from Vonage before you compare. The rates in the table below are for the United States, the page's default country.
+
+- Decide what happens to replies. Recipients will now see your SIM's number. Their replies reach that phone's own messaging app; SMS Mobile App never reads them.
+
+- Keep only Pakistani mobile numbers ( 030 to 036 ) and save them as a CSV: Prepare a CSV recipient file .
+
+- Install and register the phone. Install the Android app from the download page, check the SHA-256, then register it and grant SMS permissions .
+
+- Send a small job to yourself first. Create a job with a few of your own numbers, release it, and watch it .
+
+## What stays with Vonage
+
+- The rented numbers, two-way SMS and the API.
+
+- Destinations outside Pakistan.
+
+- Volume beyond one SIM. A SIM starts at 150 messages a day and can rise to 400 as delivery reports come back; the hourly cap is a fifth of that, with at least 30 seconds between sends. Free sends 10 messages on day 1, rising by 10 each day you keep sending to 70 a day.
+
+- Your carrier's SMS rate is paid on top of any plan, and the carrier decides delivery.
+
+## Vonage's facts, dated
+
+The pages we read did not state whether Vonage uses an Android phone, has a web dashboard, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates, open source or a free tier. Those rows are hidden.
+
+Vonage's pricing page would not open for us on 20 December 2026, so the prices below are the ones we read on 7 November 2026. Open its page for today's rates.
+
+Last checked 7 November 2026. Check Vonage's own page
+
+### What Vonage charges
+
+Plan or rate Price Country Their note Source Send a message $0.0086 a message United States Page default country; additional carrier fees on some US networks Their page, 7 November 2026 Receive a message $0.00691 a message United States Page default country Their page, 7 November 2026 Virtual phone number $1.28 a month United States Initial set-up fee $1.09 Their page, 7 November 2026
+
+### Side by side
+
+What you might need Vonage SMS Mobile App Sends from your own SIM No ( their page ) Yes HTTP API for your own software Yes ( their page ) No Receives replies Yes ( their page ) No No per-message platform fee No ( their page ) Yes
+
+The two side by side: SMS Mobile App vs Vonage .
+Edit this page
+Last updated on Dec 20, 2026
+
+---
+
+# Products from Zaions
+
+Source: https://smsapp-docs.aoneahsan.com/ecosystem/
+
+SMS App is one of 25 products Ahsan Mahmood builds under Zaions. The other 24 are listed here with the first thing you would do in each. None of them sends SMS or reads your contacts; each is its own product with its own site and, where it has one, its own docs.
+- Web app
+
+## Rent Party
+
+Start a game, stop halfway and come back later: the bank is handled for you and every deed stays where it was.
+- Rent Party is a property-trading game that can be paused.
+- Players can pass one phone around, play against CPU characters or open an online room.
+- The game handles the bank and keeps deeds in place when play resumes.
+Open Rent Party Rent Party documentation
+- Web app
+
+## LifeWell
+
+Start a page for someone who matters, with what they told you and what they like, and grow a family tree from there.
+- The people and moments of your life, in one place.
+- A page for each person who matters: what they told you and what they like
+- A family tree that grows across generations, and photos and notes kept with their people and days
+Open LifeWell LifeWell documentation
+- Service and SDKs
+
+## Native Update
+
+Start by publishing a web bundle for a Capacitor app; it reaches installed phones without a store review.
+- Ship Capacitor app updates without the store wait.
+- Live over-the-air bundle updates
+- In-app store-update and review prompts
+Open Native Update Native Update documentation
+- Portfolio
+
+## Ahsan Mahmood
+
+Start with a call: the work is scoped there and then quoted, and small, well-defined features begin at $800.
+- The portfolio of Ahsan Mahmood, a full-stack developer in Lahore, Pakistan, who works with clients worldwide
+- 29 products live on the web, Google Play and the Chrome, Firefox and Edge extension stores, each one designed, built and shipped by him
+- One React and TypeScript codebase becomes a web app, an Android app and a browser extension
+- Nine engineering services, each scoped on a call before it is quoted; small, well-defined features start at $800
+- Every engagement includes the repository with its full history, a README a second developer can start from and thirty days of bug fixes at no charge
+- 25 packages on npm and more than eight years of shipping production software, since January 2018
+Open aoneahsan.com aoneahsan.com documentation
+- Web app
+
+## LabFlow
+
+Start with a patient and an order; samples, results, validation and release follow in one lab system.
+- Run your diagnostic lab end to end.
+- Patients, orders, samples and results in one system
+- Validation workflow from draft to released
+Open LabFlow LabFlow documentation
+- Browser extension
+
+## Video Controls Plus
+
+Start any HTML5 video at 0.1x to 16x speed, loop a section from A to B, or step frame by frame.
+- Take complete control of any HTML5 video.
+- Speed 0.1×–16×, A–B loop and frame-step
+- Audio boost to 400%, filters and color correction
+Open Video Controls Plus Video Controls Plus documentation
+- Web app
+
+## ZTools
+
+Start with the tool you need, a formatter, converter, encoder or generator, and see whether it runs in your browser.
+- Useful digital tools in one place.
+- Formatters, converters, encoders and generators in one place
+- Many tools run in your browser; others send your file or text to a server, and each tool says which
+Open ZTools ZTools documentation
+- Desktop app and command line
+
+## windowsweep
+
+Start with npx and a dry run on Windows; every path is named before anything is removed.
+- Windows cleanup CLI: dry-run first, personal files chosen row by row, zero install via npx.
+- Names every path before it touches one
+- 33 numbered sections, a dry run that removes nothing, and no network calls from the cleanup itself
+Open windowsweep
+- Web app
+
+## AchatAI
+
+Start by sharing a username, invite link or QR code; a chat begins without either side giving out a phone number.
+- AChat is a messaging app on the web and Android for chosen people.
+- People can find a user by username, invite link or QR code without a phone number.
+- Anonymous rooms can be opened without an account.
+Open AchatAI AchatAI documentation
+- Web app
+
+## ClearHire
+
+Start a resume that exports to PDF and DOCX, then ask a past employer to confirm the company, title and dates.
+- Career tools, a resume builder, and employment history a named company can confirm, in one place.
+- ATS-friendly resume builder with structured profiles
+- 50+ career tools — from bullet writing to ATS checks
+Open ClearHire ClearHire documentation
+- Android app
+
+## NetCage
+
+Start by picking one Android app and refusing its Wi-Fi, mobile data or both, while the rest stays online.
+- NetCage can refuse Wi-Fi and mobile connections for a selected Android app while the rest of the phone stays online.
+- A rule can target Wi-Fi, mobile data or both.
+- Profiles can group apps and apply rules on chosen days and times.
+Open NetCage NetCage documentation
+- Web app
+
+## HabitForge
+
+Start a habit and check in each day; the rope thickens with every check-in and frays where you stopped.
+- Turns consistency into a rope you can see.
+- A rope that thickens with every check-in and frays where you stopped
+- Friends, challenges and a leaderboard you can leave
+Open HabitForge HabitForge documentation
+- WordPress plugin
+
+## Empora
+
+Start by installing one WordPress plugin, then switch on only the WooCommerce modules your store needs.
+- Empora puts WooCommerce store modules in one WordPress plugin.
+- A merchant chooses which modules to switch on.
+- Its web dashboard handles licences and optional store connections.
+Open Empora Empora documentation
+- Web app
+
+## Trizlink
+
+Start with a short link on a slug you choose; later point it somewhere new and the link itself stays the same.
+- Short links, link-in-bio and click analytics.
+- Short links with a slug you choose; change where one goes and the link stays the same
+- Link-in-bio pages, and drafts of social posts; publishing a post isn't switched on
+Open Trizlink Trizlink documentation
+- Android app
+
+## CallVault
+
+Start a recording on an Android call, then find it later in a phone library with search, notes and export.
+- CallVault records calls on Android through the audio source a phone makes available.
+- Its phone library supports playback, search, notes and export.
+- Recordings stay on the phone unless the user enables private cloud backup.
+Open CallVault CallVault documentation
+- Web app
+
+## PregnancyPal
+
+Start at your current week; log blood pressure, symptoms, kicks and visits as the weeks go by.
+- A calm companion through every week.
+- Week-by-week tracking with nutrition and exercise
+- Log blood pressure, symptoms, kicks and visits
+Open PregnancyPal PregnancyPal documentation
+- Web app
+
+## Tilawah
+
+Start by picking up a Tajweed or Tafseer course exactly where your saved progress stopped.
+- Tilawah offers recorded Tajweed and Tafseer lessons.
+- Learners can track progress through self-paced lessons.
+- It offers live one-on-one recitation sessions booked in the learner’s timezone.
+Open Tilawah
+- Desktop app and command line
+
+## macleanup
+
+Start by reading one of its 28 numbered sections; the sections that delete files ask before they do.
+- A Mac cleanup in 28 numbered sections you can look at before you run one.
+- The same section catalogue, for macOS
+- Sections that delete files ask first by default; some move files to the Trash and some delete for good
+Open macleanup macleanup documentation
+- Desktop app and command line
+
+## linux-cleanup
+
+Start with a scan and a dry run on x86_64 Linux; nothing is deleted until you choose the paths that go.
+- See what stays before anything goes.
+- Preview the cache paths it can remove, inspect the limits and run a dry run before a real removal.
+- A desktop app for x86_64 Linux (AppImage and .deb) with a dry run before every real run and a receipt after it.
+Open linux-cleanup linux-cleanup documentation
+- Android app
+
+## Waylock
+
+Start by entering a day's stops on Android, then send the ordered route to Google Maps (internal testing).
+- Waylock is an Android route planner that puts your stops in order and opens them in Google Maps. It is in internal testing, with no public install yet.
+- A planned control holds a chosen stop in place while the others are reordered around it.
+- After a wrong turn, the plan is for the chosen route to stay on the map beside the option to return to it or take a new one.
+Open Waylock Waylock documentation
+- npm package
+
+## Capacitor Auth Manager
+
+Start a Capacitor app's Google sign-in without adding Firebase; version 4.x keeps Google as its one provider.
+- Capacitor Auth Manager offers one Google sign-in call for web, Android and iOS.
+- It does not require Firebase as a dependency.
+- Google is the only enabled provider in version 4.x.
+Open Capacitor Auth Manager Capacitor Auth Manager documentation
+- Android app
+
+## Eat This
+
+Start by asking for a cheap food that covers what you need; it also says when the question belongs with a doctor.
+- Eat This lets a person look for food by nutrient, feeling or time of day.
+- It shows how much of a nutrient one serving gives.
+- It identifies a cheap pick and when a question belongs with a doctor.
+Open Eat This Eat This documentation
+- Web app
+
+## SlackVault
+
+Start from an official Slack export or a live sync; either way the messages land in Firebase your team owns.
+- Copies the messages, threads and reactions a Slack plan still returns into a Firebase project the team owns
+- Syncs every 15 minutes while the browser is open, and picks up what it missed on the next run
+- Every Slack permission it asks for is read-only, so it cannot post, edit or delete anything
+- Exports a channel or the whole archive as JSON, CSV, HTML or Markdown, and imports an official Slack export
+- Costs $0 on one plan: no paid tier, no trial and no seat count
+Open SlackVault SlackVault documentation
+- npm package
+
+## Strata Storage
+
+Start by keeping a secret in the iOS Keychain or Android's encrypted preferences through the same call your web storage uses.
+- One storage API over localStorage, IndexedDB, cookies and native.
+- Zero dependencies, web plus iOS and Android
+- One interface over every storage layer
+Open Strata Storage Strata Storage documentation
+Taken from the Zaions product roster on December 19, 2026.
+
+---
+
+# Explanation
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/
+
+These pages explain why SMS App works the way it does. You don't need them to send a campaign, but they answer the questions people ask once they have sent one.
+
+- Architecture overview : what the dashboard, the database and the phone each do, and why there are three parts.
+
+- Why the sender is Android-only : why there is no iPhone or desktop sender.
+
+- How Android SMS dispatch works : what happens on the phone between "start" and "delivered", and what nobody can prove.
+
+- Why SMS App is not a default SMS handler : why it never asks to read your inbox, and what that costs you.
+
+- Privacy and data handling : what is stored in your account and what stays on the phone.
+
+- SMS permission and Google Play : why you install it from a signed APK.
+
+One idea runs through all of them: the messages are yours. They leave from your phone, with your number, on your carrier's bill. Most of the limits follow from that.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Architecture overview
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/architecture-overview/
+
+SMS App separates job control from SMS transport. You sign in with Google, register your own Android phone, choose one recipient source, review a snapshot of the job and start it. Supabase (Postgres with row-level security) stores the account, phone, contact and job records. Your selected Android phone claims recipients and sends through its configured SIM.
+
+## Why three parts #
+
+- The web dashboard gives a larger screen for import, review, assignment and monitoring.
+
+- Supabase gives both surfaces one authenticated record. Every table has row-level security, and queue changes go only through database functions, so neither surface can skip a check.
+
+- Android exposes SmsManager , the runtime SMS permission, a default subscription and sent-result callbacks.
+
+There is no SMS gateway. Every message leaves from a real phone's SIM.
+
+## Safety boundaries #
+
+The recipient policy runs during import, persistence, release and native dispatch. Contact data is scoped to the account and the phone it came from. Creating a job does not start it. One selected phone owns the job, and a claim lease stops another runner from silently taking the same recipient. Plan limits are checked by the database when a job is released.
+
+SMS outcomes are limited by what Android reports. A callback can confirm submission success or failure, but it cannot guarantee carrier delivery. A lost callback after modem handoff becomes uncertain and is never retried automatically.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# SMS permission and Google Play
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/google-play-sms-policy/
+
+SMS App isn't on Google Play. You install it from a signed APK on the Apps page .
+
+## Why it isn't on Play #
+
+Google Play restricts the permission to send SMS to a small set of approved uses, mainly apps that are the phone's default messaging app. SMS App chooses not to be one , because that would give it your inbox. Sending from your own SIM is its whole purpose, so it can't drop the permission either.
+
+## How to check the file #
+
+The Apps page shows the current version and the file's SHA-256 checksum. Compare the checksum with the file you downloaded, then install it. Install the Android app has the steps. Android also refuses an update that isn't signed with the same key as the app you already have, so nobody else can replace it with their own.
+
+## How updates arrive #
+
+Most fixes reach the app over the air, signed, without a reinstall. When Android itself needs something new, such as delivery reports in 1.12.0, you download the new APK and open it. Your account and contact book stay as they are.
+
+## Only from our site #
+
+Don't install a copy from another website or from a message, even if it has our name and icon. An app that can send SMS from your SIM can spend your money.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# How Android SMS dispatch works
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/how-silent-sms-works/
+
+When you start a campaign, nothing is sent from the dashboard. It marks the campaign as ready, and your phone takes over.
+
+## One person at a time #
+
+The phone asks the server for the next person. The server checks the plan's allowance and the SIM's cap, then lends that person to this phone for a short time. Nothing else can send to them meanwhile. The phone checks the number again, hands the text to Android and reports back. Then it waits 45 to 120 seconds and asks for the next one.
+
+## Accepted and delivered #
+
+Android gives two separate answers.
+
+- Accepted. The network took the message from the phone. A long text is split into parts, and it counts only when every part is accepted.
+
+- Delivered. Later, the carrier may return a report from the receiving phone. It may take seconds or hours, and some carriers never send one.
+
+SMS App shows them as two counts. Calling the first one "delivered" would look better and be untrue.
+
+## Two SIMs #
+
+With two SIMs, the phone sends 50 messages from one and the next 50 from the other. Each SIM has its own daily cap, and one can rest while the other carries on.
+
+## When nobody knows #
+
+If the app is stopped in the second between handing a message over and hearing back, there is no way to tell whether it went. SMS App doesn't send it again by itself, because a missing message is usually better than the same one twice. You can decide to resend it.
+
+## Why the gaps #
+
+A person doesn't send 400 identical messages in ten minutes, and networks block SIMs that do. The gaps and caps keep your number working. They don't guarantee delivery or exempt you from your carrier's terms.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Why SMS App is not a default SMS handler
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/not-a-default-sms-handler/
+
+Your phone has one default SMS app: the one that shows your conversations. SMS App never asks to take its place.
+
+## What it asks for #
+
+SMS App asks to send SMS. It doesn't ask to read or receive them, so Android itself keeps your messages out of its reach. You can check this on the phone under Settings → Apps → SMS Mobile App → Permissions . The full list is in Android permissions .
+
+## Why we chose that #
+
+An inbox holds bank codes, passwords and private conversations. A tool for telling customers about opening hours has no business near them. Not asking is a stronger promise than asking and saying we won't look.
+
+## What you give up #
+
+- Replies don't appear in SMS App. They arrive in your normal messages app, on the phone that sent the campaign.
+
+- It can't act on "STOP". Check the replies yourself and leave those people out of the next campaign.
+
+- It can't tell you who read a message. SMS has no read receipts. A delivery report says only that the phone received it.
+
+If you need replies, automatic opt-outs and conversations in one place, a hosted messaging service does that and SMS App doesn't. The comparisons say which ones.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Privacy and data handling
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/privacy-and-data-handling/
+
+## Data used #
+
+SMS App uses your Google sign-in, the state of your registered phones, the names and numbers in your contact book, the messages you write, who each one goes to, and the result and time of each send.
+
+Contact sync is both permission-gated and owner-initiated. It stores the minimum name and phone fields required for recipient selection, scoped to the owner and source phone. A completed-generation marker prevents an interrupted replacement sync from appearing current.
+
+## Data not used #
+
+SMS App does not read or upload received SMS, call logs, location, advertising IDs, or legacy external-storage contents. It is not a default SMS handler. A public sender pool is not part of the first release.
+
+## Operational responsibility #
+
+Address-book presence does not prove consent. The owner must have an appropriate basis to send each message, honor opt-outs, protect account/device access, and follow carrier and legal requirements. Logs and analytics must not include message bodies, contact lists, or full phone numbers.
+
+The public app privacy policy governs the deployed service. This explanation must not be used as a substitute for that policy.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Why the sender is Android-only
+
+Source: https://smsapp-docs.aoneahsan.com/explanation/why-android-only/
+
+SMS App sends from your phone's own SIM. Android is the only phone system that lets an app do that after you agree once.
+
+## What Android allows #
+
+An Android app can ask for permission to send SMS. With it, the app can hand a message to a chosen SIM, be told whether the network accepted it, and receive the delivery report if the carrier sends one. It can keep sending while the screen is off, as long as it shows a notification that it is running.
+
+## What the others don't #
+
+- A browser can't reach a phone's SIM. The dashboard prepares and follows campaigns, from any computer or phone, but never sends.
+
+- An iPhone shows a message for you to send yourself, one at a time. An app can't send it for you, so a campaign of a hundred would be a hundred taps. There is no iOS version of SMS App.
+
+- A computer has no SIM. Desktop tools that send SMS use a gateway and its numbers instead of yours.
+
+## What it means for you #
+
+You need one Android phone with a SIM. It doesn't have to be the phone in your pocket: an older phone left on a charger with your business SIM does the job well. Android still has the last word, though. It can ask before many messages go out, and it can stop an app that runs for a long time. The failure guide covers both.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# How-to guides
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/
+
+Each guide covers one task. If you haven't sent anything yet, Get started with SMS App is the better first page.
+
+## Phones and contacts #
+
+- Sign in with Google : the same account on the phone and the dashboard.
+
+- Register an Android phone : what "Ready to send" needs, and the delivery check.
+
+- Grant Android permissions : SMS, contacts and phone access, one by one.
+
+- Prepare a CSV recipient file : columns, number formats and spreadsheet traps.
+
+## Campaigns #
+
+- Create a campaign : message, people, phone, start.
+
+- Choose the phone that sends : why a phone is greyed out and which one to use.
+
+- Plan a large send : how many days a long list takes.
+
+- Monitor campaign progress : what each count means; pause, resume, cancel.
+
+- Handle failed and stalled messages : number problems against phone and SIM problems.
+
+- Resend undelivered messages : who gets picked, and who might get it twice.
+
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Choose the phone that sends
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/admin/assign-a-batch-to-selected-phone/
+
+Every campaign leaves from one phone. You pick it in step 3 of New campaign , and it stays with that campaign to the end. This is deliberate: two phones working through one list could message somebody twice.
+
+## When a phone can't be chosen #
+
+What the card says What to do Offline Open the app on that phone and check its connection Sending is switched off On the phone: Settings → Device → Batch sending Not allowed to send SMS Open the app and allow SMS No SIM chosen for messages Pick a default SMS SIM in Android's settings Every SIM is resting or at today's cap Wait for the time shown, or use another phone
+
+## Which phone to use #
+
+Use the one whose number people already know; a message from a stranger's number is easier to ignore or report. If two phones fit, look at their cards on My phones . They show each SIM's delivery rate and how much of today's cap is left.
+
+## If the phone goes offline #
+
+The campaign waits. When the phone is back with the app open, it carries on with the people who haven't been sent to yet. If the phone is lost or you remove it, start a new campaign from another phone.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Create a campaign
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/admin/create-a-job-from-the-admin-dashboard/
+
+A campaign is one message to many people from one of your phones. You build it in the dashboard, on New campaign . You need a phone that is ready and people in your contact book .
+
+## 1. Write the message #
+
+Give the campaign a name only you will see, then write the text. The page counts as you type:
+
+- A plain text fits 160 characters in one SMS. With Urdu or an emoji, 70.
+
+- A longer text is split into parts, and each part is one SMS on your SIM for every person.
+
+- A link lowers delivery from a personal SIM. Unless you choose to keep it, the link is written out in words, which networks are more likely to let through.
+
+Check with AI can suggest a shorter text. It reads your text and your delivery numbers, never a phone number, and nothing changes until you accept it.
+
+## 2. Choose who gets it #
+
+Pick everyone in your contact book who can receive messages, or only the people from one phone or one CSV file. The page shows how many will be sent, how many are left out and how many of those failed before. Your plan sets how many people one campaign can hold: 100 on Free, 5,000 on Pro and Family.
+
+## 3. Choose the phone #
+
+Only a phone that is online, switched on and not resting can be chosen. The others say what's wrong. Under your choice is an estimate in days, worked out from that phone's SIMs and their daily caps.
+
+## 4. Start it #
+
+Start campaign asks once more, with the number of people, the parts and the phone. Until you choose Yes, start sending , nothing has gone out. On the Free plan it also tells you how many go today and how many carry on from tomorrow.
+
+Next: watch the results , or pause and cancel from the same page.
+
+## Only people who agreed #
+
+A number in your address book isn't permission to message it. Send to people who asked to hear from you, and leave out anyone who tells you to stop.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Handle failed and stalled messages
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/admin/handle-failures-and-partial-sends/
+
+The campaign page lists why messages didn't arrive. Every reason is one of two kinds, and SMS App treats them differently.
+
+## Number problems #
+
+The delivery report says failed, the number is invalid, or two campaigns reached nobody there. The number joins your excluded numbers and later campaigns leave it out. There is nothing to fix on the phone.
+
+## Phone and SIM problems #
+
+These are tried again and never block the number.
+
+Reason shown What to check Radio off (code 2) Flight mode, or a SIM switched off No service on the phone (code 4) Signal, and whether the SIM is active Android's sending limit (code 5) Answer Android's prompt on the phone Send failed on the phone Usually passes. If it keeps happening, restart the phone
+
+After three such faults in a row, that SIM rests for an hour. On a dual-SIM phone the other SIM carries on.
+
+## Android's bulk SMS prompt #
+
+Android asks before an app sends many messages, about 30 in 30 minutes. Until someone answers, messages stall on the phone. Tap Always allow the first time it appears. The question is for the whole app, so switching SIMs doesn't avoid it.
+
+## A SIM that rests for a day #
+
+If delivery on a SIM drops below 80%, it rests for 24 hours and its daily cap returns to 150. That protects the number: carriers block SIMs that keep sending messages nobody receives. Check the message for a link or extra parts before the next campaign.
+
+## No report at all #
+
+After 48 hours without a delivery report, the page says so. The message may have arrived. Ask one of the recipients before you resend .
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Monitor campaign progress
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/admin/monitor-job-progress/
+
+Open Campaigns in the dashboard and pick one. The page updates by itself while the phone sends.
+
+## What each count means #
+
+Count Meaning Queued Not sent yet. The phone will get to it Accepted by the network Your carrier took the message. This isn't delivery Delivered The receiving phone's delivery report came back Delivery failed The network reported that it didn't arrive Stalled on the phone Android is waiting for you. Look at the phone Not sent The campaign ended before this one went out
+
+Some carriers never return a report, so Accepted can stay higher than Delivered on a campaign that went well. A message without a report is never counted as delivered.
+
+## Pause, resume, cancel #
+
+- Pause stops the phone after the message it is sending.
+
+- Resume carries on with the people who are left.
+
+- Cancel campaign ends it. Queued messages won't go out, and those already sent can't be recalled.
+
+## Nothing is going out? #
+
+The page says why: sending is switched off, SMS isn't allowed, every SIM is resting, or the phone is offline. On the Free plan it may say Waiting for tomorrow . Sending then carries on by itself at 12:00 am Pakistan time.
+
+## Learn from it #
+
+The same page splits the results by day and by SIM, and lists why messages failed. Delivery insights compares your last 7 or 14 days by network, message length, hour, and with or without a link. For a message that failed, see what each failure means .
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Grant Android permissions
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/grant-sms-permissions/
+
+## SMS permission #
+
+Android asks for SEND_SMS when the phone is about to become a sender. Allow it only on a phone you own and want to send from. If you refuse it or take it back later, My phones says so and the phone can't be chosen for a campaign.
+
+SMS App only sends. It does not request permission to read or receive SMS and is not a default SMS handler.
+
+## Contacts permission #
+
+Grant READ_CONTACTS only if you want this phone's address book in your contact book. Allowing it uploads nothing. That happens when you open Contacts in the app and tap Sync this phone's contacts .
+
+The sync sends only the name and phone fields required for recipient selection. Address-book presence does not establish consent to message a person.
+
+## SIMs #
+
+A single-SIM phone sends through that SIM. On a dual-SIM phone the app asks for phone-state access, only to list the SIMs, and then rotates between them: 50 sends on one, the next 50 on the other. Each SIM keeps its own daily cap, which starts at 150 and can rise to 400 as delivery reports come back. The figures are in Quotas and limits .
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Prepare a CSV recipient file
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/import-contacts-from-csv/
+
+A CSV file adds people to your contact book without touching a phone's address book. Two columns are enough: a name and a number.
+
+```
+name,number
+
+Example recipient,03001234567
+
+Second example,+923061234567
+```
+
+## Import it #
+
+- Open Contacts in the dashboard.
+
+- Choose the CSV file. Importing only fills the contact book; nothing is sent.
+
+- Read Last import . It counts what was added, updated and repeated, and what can't be sent to, by reason.
+
+## Columns and size #
+
+- The first row holds the column names. number , phone and mobile all work for the number. name is optional.
+
+- Any other column is ignored. The message isn't part of the file: you write it when you start a campaign .
+
+- A file can be up to 5 MB with 5,000 rows. A longer list is refused, never cut short, so split it into several files.
+
+## Numbers it accepts #
+
+03… , 923… , 00923… and +923… all work, with or without spaces and dashes. Only ordinary Pakistani mobile numbers from 030 to 036 can receive messages. Foreign numbers, landlines, short codes and invalid entries stay in your contact book marked Not sendable , with the reason, so you can see why and they are never imported twice.
+
+## Two spreadsheet traps #
+
+- 3.00123E+09 instead of a number. The spreadsheet turned the number into scientific notation. Format the column as text, then export again.
+
+- A missing first zero. The same fix: format the column as text before you paste the numbers in.
+
+Save as "CSV UTF-8" so names in Urdu arrive intact.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Register an Android phone
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/register-your-android-device/
+
+A phone sends for you once it is signed in, allowed to send SMS and switched on as a sender. My phones in the dashboard shows which of those are still missing.
+
+## Set it up #
+
+- Install the app on the phone and sign in with the Google account you use in the dashboard.
+
+- Allow SMS when Android asks. Without it the phone can't send.
+
+- Allow phone access if the phone has two SIMs. The app uses it to see which SIMs are active, and nothing else. Without it, only the default SMS SIM sends.
+
+- Go to Settings → Device → Batch sending and turn it on. A new phone starts switched off.
+
+- Open My phones in the dashboard. The phone appears within a minute, with a list of ready checks.
+
+## What the ready checks mean #
+
+Check If it needs attention SMS permission granted Open the app on the phone and allow SMS Phone access Optional. Until you allow it, the phone uses its default SIM only Sending switched on in the app Turn on Batch sending in the phone's settings App version Update to 1.12.0 or later. Older versions send without delivery reports
+
+## Prove it delivers #
+
+Choose Run a delivery check on the phone's card and enter a number you can see. The phone sends three messages to it and waits for the delivery reports. It's the quickest way to know that your SIM, your network and the app work together before you message anyone else.
+
+## More than one phone #
+
+Free covers one sending phone, Pro three and Family four per seat. Each campaign goes out from one phone that you pick. A phone belongs to your account alone and is never shared with other users.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Sign in with Google
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/auth-and-devices/sign-in-with-google/
+
+SMS App has one kind of account: your Google account. Anyone can sign in, and a new account starts on the Free plan.
+
+## Sign in on both #
+
+- On your computer, open smsapp.aoneahsan.com and choose Continue with Google .
+
+- On your Android phone, open SMS Mobile App and choose the same Google account. If you don't have the app yet, install it first .
+
+- Back on the computer, open My phones . Once the phone is set up for sending , it appears there within a minute.
+
+The two must match. A phone signed in with your work account will never show up in a dashboard signed in with your personal one.
+
+## What signing in does not do #
+
+Signing in doesn't send anything, read your address book or switch the phone on as a sender. You do each of those yourself, later.
+
+## Trying it without an account #
+
+The app can send 10 messages from one phone without an account, to numbers you type in. Those 10 don't refill. Contacts, campaigns and the dashboard need a sign-in, and so does the daily Free allowance .
+
+## Signed in with the wrong account? #
+
+Sign out on that device and sign in again with the right one. Contacts and campaigns stay with the account that made them; they don't move across.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Resend undelivered messages
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/sending-sms/retry-failed-messages/
+
+SMS App already retries phone and SIM problems while a campaign runs. Resend undelivered , on the campaign page, is for the people still without a delivery report once it has finished.
+
+## Who it picks #
+
+Everyone in that campaign with no delivery report, apart from your excluded numbers. It starts a new campaign, so the first one stays as your record. The button shows how many people that is.
+
+## Before you press it #
+
+- Find the cause in Why messages did not arrive . Resending into the same problem gets the same result.
+
+- Run a delivery check on the phone. Resend stays locked until one passes.
+
+- Wait for late reports. A phone that was switched off can report hours later.
+
+## Could someone get it twice? #
+
+Yes. No report doesn't prove that a message didn't arrive; some carriers never send one. If getting it twice would be a problem, as with a payment request, ask those people another way instead.
+
+## Numbers it never retries #
+
+Excluded numbers stay out of every campaign, and so does anything that isn't an ordinary Pakistani mobile number. Nothing on the resend page overrides that.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Plan a large send
+
+Source: https://smsapp-docs.aoneahsan.com/how-to/sending-sms/send-a-silent-batch-sms/
+
+Your phone can send a list of thousands, but not in an afternoon. It sends at the pace of a person with a SIM, because that is what keeps the number working. Plan in days.
+
+## How long it takes #
+
+Each SIM starts at 150 messages a day, with 45 to 120 seconds between them and no more than a fifth of the day's cap in any hour.
+
+People One SIM at 150 a day Two SIMs at 150 each 100 1 day 1 day 1,000 7 days 4 days 5,000 34 days 17 days
+
+These are the slowest figures. A SIM gains 25 a day after a day with at least 20 delivery reports, 95% of them delivered and no stall, up to 400. The Free plan has its own daily allowance , which is lower.
+
+## Before you start #
+
+- Run a delivery check and send a first campaign to a few people who know it's coming.
+
+- Keep the message to one part, without a link if you can. Two parts use two SMS per person.
+
+- Check your carrier's SMS bundle. Every message is charged to your SIM at its normal rate.
+
+- Tap Always allow when Android first asks about sending many messages.
+
+## While it runs #
+
+Keep the phone charged and online, and leave the app running. You can close the dashboard: the phone does the sending. If the phone restarts or Android stops the app, open it again and the campaign carries on where it was.
+
+When your list has a deadline, work backwards from the table. If the days don't fit, another phone with part of the list helps more than pushing one SIM harder. Pro covers three phones.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Reference
+
+Source: https://smsapp-docs.aoneahsan.com/reference/
+
+Look here for an exact number, name or rule. For the steps of a task, use the how-to guides .
+
+Page What you can look up Quotas and limits What each plan includes, the Free daily allowance, each SIM's daily and hourly cap, file sizes Android permissions Every permission in the app, what it is for, and the ones it never asks for Routes and screens Which page does what, with its address Data model The records kept for your account: phones, contacts, jobs, recipients, attempts Access boundaries Who can read or change each record, and what the database checks by itself Services and state flow What the browser, the database and the phone are each responsible for Release configuration The app's ID, its web addresses and how it is distributed
+
+Three numbers people look for most: a SIM starts at 150 messages a day, one campaign holds up to 5,000 people on Pro and Family, and a CSV file can be up to 5 MB .
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Release configuration
+
+Source: https://smsapp-docs.aoneahsan.com/reference/configuration-and-env/
+
+Item Current first-release value Android application ID com.aoneahsan.smsapp Distribution Signed APK from the Apps page , not Google Play; web-layer updates arrive inside the app Web application https://smsapp.aoneahsan.com Documentation https://smsapp-docs.aoneahsan.com Coordination Supabase (Postgres with row-level security); Google sign-in through Supabase Auth SMS transport Android SmsManager through the configured default SMS subscription Queue protocol Current release protocol only; legacy jobs are not automatically replayed
+
+The Android app com.aoneahsan.smsapp ("SMS Mobile App") is installed as a signed APK from the Apps page , not from Google Play. Updates to the app's web layer arrive inside the app. References to com.zaions.smsapp are stale or a future migration decision until the application build, signing, backend configuration, links and release documentation change together. The Android app runs on Supabase.
+
+The public Supabase URL and publishable key identify the project but do not authorize privileged access by themselves; row-level security is the boundary. Server credentials, signing material, and privileged API keys must never be committed, published in this site, or included in a frontend environment variable. Operators should obtain all configuration through the project's approved secret store and release process.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Data model
+
+Source: https://smsapp-docs.aoneahsan.com/reference/firestore-data-model/
+
+SMS App's records live in a Supabase Postgres database. Every table has row-level security.
+
+Record Responsibility devices The account's registered phones: active state, SMS permission, default SIM and readiness, and protocol version contacts · contact_phone_numbers Address-book entries from one phone, one row per number with the shared destination policy's verdict contact_syncs The last sync attempt per phone send_jobs One reviewed job: the message snapshot, the recipient source and the selected phone (a single message is a one-recipient job) send_job_recipients One eligible, normalized destination per job, with its claim lease and outcome send_attempts An append-only log of each modem attempt, with masked numbers plans The plan set and its limits, read by the database when a job is released
+
+Recipient destinations and message snapshots do not change after release. Claims use a lease on one selected phone, so another runner cannot silently own the same recipient. If the system cannot prove whether Android accepted a send, the recipient stays uncertain rather than becoming an automatic retry.
+
+This page leaves out field-by-field schemas. The released database migrations are authoritative.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Android permissions
+
+Source: https://smsapp-docs.aoneahsan.com/reference/permissions/
+
+Permission Purpose INTERNET , ACCESS_NETWORK_STATE Authenticate and synchronize phone, contact, job and result state with the Supabase database. SEND_SMS Send owner-authorized SMS through Android SmsManager . Granted at runtime. READ_CONTACTS Read names and phone values for an explicit device-scoped sync. Granted at runtime. READ_PHONE_STATE List the phone's active SIMs so a dual-SIM phone can rotate between them. Asked at runtime with a plain reason; never used to read the phone number, IMEI or call state. Denied: the default SMS SIM alone is used. RECORD_AUDIO , MODIFY_AUDIO_SETTINGS Record a spoken description for the message writer, only after you press the microphone. Granted at runtime. FOREGROUND_SERVICE , FOREGROUND_SERVICE_DATA_SYNC Run the visible Android sender while work is active. POST_NOTIFICATIONS Show foreground/local notifications where Android requires runtime approval. RECEIVE_BOOT_COMPLETED , WAKE_LOCK Restore scheduling support and let bounded native work complete. VIBRATE Haptic feedback and notification behavior. com.google.android.gms.permission.AD_ID Declared in the manifest, as in every app the SMS App team ships, so store data declarations stay the same across them.
+
+SMS App does not request inbox/read-SMS, receive-SMS, call-log, location, legacy external-storage, exact-alarm or Privacy Sandbox ad-services access; the build removes the ones its libraries would add. It is not a default SMS handler.
+
+SMS permission and contact permission are independent. Granting contact access does not enable sending or upload contacts; granting SMS access does not start a job. Sender enrollment and cloud contact sync each require a separate owner action.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Quotas and limits
+
+Source: https://smsapp-docs.aoneahsan.com/reference/quotas-and-limits/
+
+## Plan limits
+
+Each plan's limits are set on the plan by an admin and checked by the database: job limits when a job is released, the daily allowance each time a phone asks for its next message. The current values are on the pricing page .
+
+Limit Free Pro Family (per seat, 3 seats minimum) Sending phones 1 3 4 Stored contacts 100 25,000 28,750 Messages a day 10 on day 1, +10 each day you send in a row, 70 from day 7 no plan limit no plan limit Recipients in one job 100 5,000 5,000 Job history 90 days 1 year 1 year
+
+### The Free daily allowance
+
+- A day is a Pakistan calendar day, and it counts once at least one message goes out.
+
+- Day 1 allows 10 messages. Each day in a row with a send adds 10, up to 70 from day 7. Keep sending every day and it stays at 70.
+
+- Miss a day and the next day is day 1 again: 10 messages.
+
+- A campaign bigger than what is left today is accepted. The phone sends what today allows, waits until 12:00 am Pakistan time and carries on by itself.
+
+- Messages sent from the send page on the phone count too.
+
+- Without an account, a phone can send 10 messages once. They do not refill; signing in starts the daily allowance.
+
+## Limits every job follows
+
+Limit Value Unique eligible recipients per job, on any plan at most 5,000 CSV input size 5 MiB Selected sending phones per job 1 SIMs a dual-SIM phone rotates across its SIMs every 50 sends Each SIM's daily cap starts at 150, can rise to 400 as delivery reports come back Each SIM's hourly cap a fifth of its daily cap Wait between sends in a job at least 30 seconds Accepted Pakistani mobile prefixes 030 – 036 Send rate set per job: messages per second, minute or hour
+
+Duplicates are counted after destination normalization and sent at most once within a job. The importer rejects an oversized job instead of truncating it.
+
+These are product limits, not carrier allowances. A carrier may charge, throttle, block or prompt independently. A slow send rate on a large job means many hours of sending, so large jobs must survive several app sessions.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Routes and screens
+
+Source: https://smsapp-docs.aoneahsan.com/reference/routes-and-screens/
+
+Addresses are on smsapp.aoneahsan.com . The Android app has the same pages, reached from its menu.
+
+## Sending #
+
+Page Address What you do there Contacts /contact-book Import a CSV file, see who can't be sent to and why, clean up duplicates My phones /phones See each phone's ready checks, SIMs, caps and delivery check New campaign /campaigns/new Write a message, choose the audience and the phone, start Campaigns /campaigns Follow a campaign; pause, resume, cancel or resend Delivery insights /delivery-insights Compare delivery by day, network, SIM, length, link and hour
+
+## Other pages #
+
+Page Address What you do there Send /send-message Send one message from the phone you're holding Jobs /jobs See the send jobs on your account and their state Drafts /drafts Messages you saved without sending Dashboard /dashboard This device's send service at a glance Settings /settings Batch sending on this phone, notifications, diagnostics Sign in /login Continue with Google Pricing /pricing Compare Free, Pro and Family Apps /apps Download the APK and read its checksum Account deletion /account-deletion Delete your account and what it holds
+
+All of them need a sign-in except Send, Drafts, Sign in, Pricing, Apps and Account deletion.
+
+## Only on the phone #
+
+Syncing the address book, allowing SMS and phone access, and the batch-sending switch work only in the Android app. A browser can't reach a phone's SIM or contacts, so the same pages on the web show the state and tell you what to do on the phone.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Access boundaries
+
+Source: https://smsapp-docs.aoneahsan.com/reference/security-rules/
+
+Row-level security and database functions in Supabase enforce these boundaries:
+
+- Contact and sync records belong to the signed-in account and the phone they came from.
+
+- A job's selected phone must belong to the same account, be active, and report SMS permission and a default SIM.
+
+- Recipient destinations must match the normalized ordinary Pakistani mobile policy.
+
+- Releasing, pausing and cancelling a job, claiming recipients and reporting results happen only through database functions, never as direct table writes.
+
+- Message, destination, phone and source snapshots cannot be rewritten after release.
+
+- The plan's job limits (recipients per job) are checked when a job is released, and the Free daily allowance each time a phone claims its next messages; past it, the phone is told to wait until midnight Pakistan time.
+
+- Admin access does not bypass destination safety.
+
+Phones on the same account share that account's sign-in. SMS App checks the selected phone and the claim lease, but does not claim cryptographic per-phone identity isolation.
+
+Client validation improves feedback; the database checks and the native dispatch checks remain necessary because a modified client can bypass browser code.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Services and state flow
+
+Source: https://smsapp-docs.aoneahsan.com/reference/services-and-events/
+
+```
+Web dashboard
+
+-> sign in with Google
+
+-> select your phone and a recipient source
+
+-> normalize, exclude, deduplicate, preview
+
+-> create the job and its recipients as a draft
+
+-> explicitly release the job
+
+Supabase
+
+-> check the account, the phone and the plan limits
+
+-> persist phone, contact, job and recipient state
+
+-> hand out recipient claims (leased) and record results
+
+Android sender
+
+-> confirm the phone is ready: permission, default SIM, job state
+
+-> claim recipients
+
+-> enforce the destination policy again
+
+-> call subscription-aware SmsManager
+
+-> report a sent, failed or uncertain outcome
+```
+
+Supabase is coordination storage, not an SMS gateway. The browser never dispatches a native SMS. The Android sender rechecks the job and its own readiness before each modem call and stops new attempts when state cannot be confirmed.
+
+Analytics and error-reporting events must exclude message bodies, contact data and full phone numbers. Operational state belongs in the authorized job records, not in public logs.
+Edit this page
+Last updated on Oct 30, 2026
+
+---
+
+# Tutorials
+
+Source: https://smsapp-docs.aoneahsan.com/tutorials/
+
+Start here if you have never used SMS App. Each tutorial takes you through one thing from start to finish, and they build on each other.
+
+- Install the Android app . Download the signed APK, compare its checksum and open it. SMS App isn't on Google Play.
+
+- Get started with SMS App . Connect the phone to the dashboard and send one message to yourself.
+
+- Set up a campaign from a contact list . Follow a shop's opening-hours message from a spreadsheet to its delivery results.
+
+You need an Android phone with a SIM for all three, and a computer for the last two. The only messages you pay your carrier for are the ones you start.
+
+Already set up and looking for one task? The how-to guides are shorter. For exact numbers, go to the reference .
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Get started with SMS App
+
+Source: https://smsapp-docs.aoneahsan.com/tutorials/get-started/
+
+By the end of this page your phone will have sent one real message, to a number you own. Nothing goes to anyone else.
+
+## Before you start #
+
+You need an Android phone with a Pakistani SIM that can send SMS, a Google account and a computer. Your carrier charges its normal rate for the test messages.
+
+## Connect the phone #
+
+- Install the app on the phone.
+
+- Sign in with Google on the phone, then at smsapp.aoneahsan.com on the computer, with the same account.
+
+- On the phone, allow SMS. With two SIMs, allow phone access too, so the app can use both.
+
+- Go to Settings → Device → Batch sending and turn it on.
+
+- On the computer, open My phones and wait for your phone to show Ready to send .
+
+## Check delivery #
+
+On the phone's card, choose Run a delivery check and enter your own number. Three messages arrive, and the card tells you how many were reported as delivered. If Android asks whether the app may send many messages, tap Always allow .
+
+## Add your own number #
+
+Save this as a CSV file, with your number in it:
+
+```
+name,number
+
+Me,03001234567
+```
+
+Open Contacts , import the file and check that it says one was added. To use the phone's address book instead, open Contacts in the app and tap Sync this phone's contacts . That adds numbers to your contact book and sends nothing.
+
+## Send your first campaign #
+
+- Open New campaign , name it "Test" and write a short message.
+
+- Under Who gets it , choose one source, the CSV import. It should say 1 will be sent.
+
+- Choose your phone, then Start campaign , then Yes, start sending .
+
+- The campaign page opens. Watch the message go from queued to accepted, and then to delivered if your carrier returns reports.
+
+## What next #
+
+- Set up a real campaign , from list to results.
+
+- Plan a large send before you message more than a hundred people.
+
+- Quotas and limits has the Free allowance: 10 messages on day 1, and more each day in a row that you send.
+
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Install the Android app
+
+Source: https://smsapp-docs.aoneahsan.com/tutorials/install-the-android-app/
+
+The Android app com.aoneahsan.smsapp ("SMS Mobile App") is installed as a signed APK from the Apps page , not from Google Play. Updates to the app's web layer arrive inside the app.
+
+## Obtain the APK #
+
+Download the APK from the Apps page . The page shows the current version and the file's SHA-256 checksum; compare the checksum with the file you downloaded before you install it. Do not use an APK from an unrelated website or message.
+
+The current executable application ID is com.aoneahsan.smsapp . A future package migration would require a separately signed installation and coordinated documentation update.
+
+## Install #
+
+- Open the verified APK on the Android phone.
+
+- If Android blocks the install, allow installs from the specific app you used to open the file.
+
+- Complete installation, then remove that temporary install permission if you do not need it.
+
+- Open SMS App and confirm that it reaches the sign-in screen.
+
+Android may refuse an update if the installed app was signed with a different key. Do not uninstall an existing copy until you understand what local state may be removed.
+
+## Next steps #
+
+Continue with Get started with SMS App . Installing the app sends nothing: allowing SMS and turning on batch sending are separate steps.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# Set up a campaign from a contact list
+
+Source: https://smsapp-docs.aoneahsan.com/tutorials/set-up-a-batch-send/
+
+This walks through one real campaign: a shop telling its customers about new opening hours. Use your own list as you go. You need a phone that shows Ready to send on My phones ; Get started covers that.
+
+## Bring in the list #
+
+Export the customers to a CSV file with a name and a number column, then import it under Contacts . A file holds up to 5,000 rows and 5 MB.
+
+Say the shop's file has 240 rows. Last import might read: 221 added, 12 repeated in the file, 7 not sendable. Open the Not sendable filter and look at the reasons. A landline there is expected. A mobile number with a digit missing is worth correcting in your own records, then importing again.
+
+## Write something short #
+
+Open New campaign . The shop writes:
+
+Rehman Stores: from Monday we open at 9 am and close at 10 pm, Sunday too. Reply STOP to this number if you'd rather not hear from us.
+
+That fits in one part. The page counts parts while you type, because every extra part is another SMS for every person. The app doesn't read replies, so look at the phone's own messages for anyone who answers STOP and leave them out next time.
+
+## Choose the audience and phone #
+
+Pick One source , the CSV import, so the rest of your contact book isn't included. Then choose the shop's phone. The estimate says about 2 days: 221 people at 150 a day from one SIM. On the Free plan a campaign holds 100 people, so this one needs Pro.
+
+## Start and follow #
+
+Start campaign shows the number of people, the parts and the phone once more. Confirm, and the campaign page opens. You can close the browser; the phone carries on.
+
+Look in again after an hour. A few failures are normal. If many fail, or the count stops moving, the page says why: see Handle failed and stalled messages .
+
+## When it finishes #
+
+Compare Delivered with Accepted by the network , and read the list of reasons. Numbers that can't be reached are now on your excluded numbers, so the next campaign starts with a cleaner list.
+Edit this page
+Last updated on Dec 19, 2026
+
+---
+
+# White-label & licensing
+
+Source: https://smsapp-docs.aoneahsan.com/white-label/
+
+A business can run SMS Mobile App under its own name instead of building an SMS sender of its own. We host it, put the buyer's name, logo and colours on the Android app and the web dashboard, connect their domain, and keep it updated. The buyer offers it to their own customers.
+
+There are two ways to have it:
+
+- A white-label licence. We run the branded copy. The buyer gets no source code, and we may license the same product to other buyers until someone buys it outright.
+
+- A buyout. The buyer receives the source of every repository that builds SMS Mobile App, with six months of updates, and we stop selling it to anyone else. The buyer pays us a 7% royalty on the gross revenue it earns, for as long as it earns ( how it works ).
+
+Prices are on the white-label price page , which reads them from our licensing service. This documentation does not repeat them.
+
+## What stays the same in a licensed copy
+
+A licensed copy is the same product with a different name on it. Everything in the rest of these docs still holds:
+
+- The Android phone is the only sender, through its own SIM. There is no iOS build: iOS does not let an app send SMS from the SIM.
+
+- Only ordinary Pakistani mobile numbers ( 030 to 036 ) are accepted; everything else is refused with a reason.
+
+- Nothing sends until someone reviews the job and releases it.
+
+- Sent means the phone's modem confirmed the message left. Delivery is never promised.
+
+The buyer and their customers own who they message: recipients' consent, carrier rules and the messaging law where they operate. A licence brings no carrier approval and no right to send in bulk.
+
+## In this section
+
+- What is delivered
+
+- Setting up a licensed copy
+
+- Updates and renewals
+
+- Checking a licence
+
+- Questions buyers ask
+
+Edit this page
+Last updated on Nov 13, 2026
+
+---
+
+# Questions buyers ask
+
+Source: https://smsapp-docs.aoneahsan.com/white-label/faq/
+
+## Can my customers install it from Google Play?
+
+No. A licensed copy is a signed APK under your name, installed from your own site and updated over the air. We do not publish it to Google Play.
+
+## Is there an iPhone version?
+
+No. iOS does not allow an app to send SMS from the SIM, so there is nothing to build there. The dashboard works on an iPhone.
+
+## Who pays for the text messages?
+
+Whoever owns the SIM. Each phone sends at its carrier's normal SMS rate; we never carry the messages.
+
+## Can it send to numbers outside Pakistan?
+
+Not as it stands. The number policy accepts ordinary Pakistani mobile numbers only. Another country's rules are custom work, tested against real numbers before they ship.
+
+## Do I get the code?
+
+Not with a licence. A buyout hands over the source of the Android app, the dashboard and the backend, and carries a 7% royalty on the gross revenue the product earns, paid quarterly for as long as it earns.
+
+## Who is responsible for consent and carrier rules?
+
+You and your customers. A licence brings no carrier approval and no right to send in bulk, and we promise no delivery.
+
+## Can you change it for us?
+
+Yes. Changes made only for you are custom work, quoted and paid for separately: tell us what you need .
+Edit this page
+Last updated on Nov 13, 2026
+
+---
+
+# Setting up a licensed copy
+
+Source: https://smsapp-docs.aoneahsan.com/white-label/setup/
+
+The steps run in this order. Each one waits on the one before it, so the time it takes depends mostly on how quickly the buyer's details arrive.
+
+- The request or the order. The buyer sends the form on the price page . While checkout is closed, we reply by email with how to pay. Once a payment is confirmed, the licence key and certificate arrive by email; the payment page's redirect on its own grants nothing.
+
+- Name, logo and colours. We ask for the app's name, the logo as an SVG or a large PNG, and the brand colours. These go on the Android app and the dashboard.
+
+- The domain. The buyer chooses a host such as sms.theircompany.pk and adds the DNS record we send them. We connect it to the hosted dashboard.
+
+- The backend. We set up the accounts, phones, contact book and send queue for the buyer's copy.
+
+- The Android app. We build the APK under the buyer's name, sign it, and give them a download link with its SHA-256 checksum to publish on their own site.
+
+- The licence file. The deployment serves /.well-known/smsapp-white-label-license.json and the licence certificate beside it, so anyone can check the licence .
+
+From then on, updates reach the phones over the air and the dashboard updates in place, for as long as the buyer's updates run ( updates and renewals ).
+
+## What the buyer's customers do
+
+The same as any user of SMS Mobile App: sign in, register their Android phone, grant SMS permission, enable sending, then build, review and release a job. The tutorials apply word for word; only the name on the screen differs.
+Edit this page
+Last updated on Nov 13, 2026
+
+---
+
+# Updates and renewals
+
+Source: https://smsapp-docs.aoneahsan.com/white-label/updates-and-renewals/
+
+Every licence and every buyout includes six months of updates, counted from the day of payment.
+
+## What an update is
+
+An update is a fix or an improvement we make to SMS Mobile App itself: a new screen, a safer queue, a bug fixed on a particular phone. For a licensed copy we build it into the buyer's branded APK and dashboard, and the phones take it over the air. For a buyout it arrives as code to merge.
+
+Changes made only for one buyer are custom work, not updates.
+
+## Renewing
+
+When the included months end, the buyer can renew for 3, 6 or 12 months. A renewal is counted from the later of the renewal date and the day the current updates end, so renewing early loses nothing. Renewals are bought by licence key on the updates page , with the email the licence was issued to; prices are shown there.
+
+## Without a renewal
+
+The deployment keeps running on the last version it received. Nothing is switched off and no data is removed.
+Edit this page
+Last updated on Nov 13, 2026
+
+---
+
+# Checking a licence
+
+Source: https://smsapp-docs.aoneahsan.com/white-label/verify-a-licence/
+
+Every licensed copy of SMS Mobile App carries a licence key that starts SMSAPP-WL- and serves a licence file at:
+
+```
+https:// /.well-known/smsapp-white-label-license.json
+```
+
+Anyone can check either one on the Check a licence page. Verification is run by our licensing service.
+
+## By key
+
+Answer Meaning This licence is active. The key is valid. Paid for and being set up The licence exists; its deployment is not finished yet. Revoked The licence was ended for use outside its terms or on a domain it does not cover. No licence has this key The key does not exist.
+
+## By website
+
+The service fetches the site's licence file and checks the key it names: whether the site is licensed, whether the licence names a different domain, or whether the site serves no file at all.
+
+## Inside a licensed copy
+
+A licensed build checks its own key once when it starts and again when it is brought back to the foreground, never on a timer. If the licensing service says the licence is not active for that address, the app shows one screen saying so, with a link to the check page. No data is deleted. If the service cannot be reached, the app carries on and asks again on the next start.
+Edit this page
+Last updated on Nov 13, 2026
+
+---
+
+# What a white-label licence delivers
+
+Source: https://smsapp-docs.aoneahsan.com/white-label/what-is-delivered/
+
+SMS Mobile App sells one platform group: the Android app. It comes with the two parts it cannot work without.
+
+Part What the buyer gets Android app Built and signed under the buyer's name, as their own APK. Their customers install it from the buyer's site and receive updates over the air. It is not published on Google Play. Web dashboard Hosted on the buyer's domain. Their customers prepare a job, review it and watch what each phone sent. Backend Accounts, phones, the contact book and the send queue, hosted and maintained by us.
+
+## Not included
+
+- An iOS app. There is none, and an iPhone app could not send SMS from the SIM. The dashboard opens in any browser, an iPhone's included.
+
+- Source code. Only a buyout transfers it.
+
+- Store listings. We do not publish a licensed copy to Google Play or any other store.
+
+- The buyer's own costs : their domain, SIMs, carrier charges and any paid services they choose.
+
+## A buyout instead
+
+A buyout hands over the source code of every repository that builds SMS Mobile App: the Android app, the web dashboard, and the database schema, migrations and server functions behind them. Six months of our updates follow, delivered as code to merge. After a buyout the product is sold to nobody else; licences sold before it keep their terms. The buyer then runs and pays for their own hosting, signing key and accounts.
+
+The buyout agreement also carries a royalty. The buyer pays us 7% of the gross revenue SMS Mobile App earns, leaving out any sales tax or VAT collected, every quarter with a revenue statement. It runs for as long as the product earns revenue, and it is still owed after the product is sold on. The licence terms set it out. See the buyout page .
+
+Changes made only for one buyer, such as another country's numbering rules, are custom work, quoted separately: tell us what you need .
+Edit this page
+Last updated on Nov 13, 2026
