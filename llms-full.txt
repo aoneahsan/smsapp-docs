@@ -32,6 +32,10 @@ SMSApp is send-only. It does not read or upload received SMS, call logs, locatio
 
 A business can license SMS Mobile App to run under its own name, or buy it outright. With a licence we host and deploy it, connect the buyer's domain and apply their name, logo and colours; no source code changes hands, and the product stays available to other buyers until a buyout. The licence covers the Android app (the buyer's own signed APK, installed from their site and updated over the air, never through Google Play) with the web dashboard and backend. There is no iOS build. Six months of updates are included; renewals run 3, 6 or 12 months. A buyout hands over the source of every repository that builds the product, and it is then sold to nobody else; the buyer pays us a royalty of 7% of the gross revenue it earns (excluding sales tax or VAT collected), quarterly with a revenue statement, for as long as it earns revenue, including after a resale. Each deployment serves /.well-known/smsapp-white-label-license.json, checkable at https://smsapp.aoneahsan.com/verify-license. Prices: https://smsapp.aoneahsan.com/white-label/pricing. Guide: https://smsapp-docs.aoneahsan.com/white-label
 
+## Who builds it
+
+SMS App is built by Ahsan Mahmood (aoneahsan), founder and developer of Zaions, and the Zaions team. He built it because SMS providers charge for every text, while an Android phone already has a SIM that can send it from a number people know. It has no HTTP API, so automated sends and one-time codes from other software are not supported. The app's first commit was on 27 November 2025, this documentation started on 10 May 2026, and version 1.16.0 was released on 19 November 2026. Page: https://smsapp-docs.aoneahsan.com/about-developer/ · Portfolio: https://aoneahsan.com
+
 ## Documentation
 
 - https://smsapp-docs.aoneahsan.com/
@@ -40,6 +44,7 @@ A business can license SMS Mobile App to run under its own name, or buy it outri
 - https://smsapp-docs.aoneahsan.com/reference
 - https://smsapp-docs.aoneahsan.com/explanation
 - https://smsapp-docs.aoneahsan.com/white-label
+- https://smsapp-docs.aoneahsan.com/about-developer/
 
 ---
 
@@ -261,7 +266,7 @@ The Free plan costs nothing and gives 10 messages on your first day, 10 more for
 - SMS App is built by Ahsan Mahmood under Zaions. His other products are on More from Zaions .
 
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -276,6 +281,96 @@ It is made for shops, schools, clinics and small offices in Pakistan that know t
 Anyone can sign in with Google and start on the Free plan. Pro and Family raise the limits; the pricing page has the current figures.
 
 SMS App is made by the SMS App team at Zaions, and by Ahsan Mahmood , who started it. The Android app, "SMS Mobile App" ( com.aoneahsan.smsapp ), is a signed APK from the Apps page , not a Google Play app. The app's source is private. This documentation is public under the MIT License.
+
+---
+
+# Built by Ahsan Mahmood
+
+Source: https://smsapp-docs.aoneahsan.com/about-developer/
+
+About the developer
+
+Ahsan Mahmood, known online as aoneahsan, is the founder and developer of Zaions. He built SMS App because SMS providers charge for every text, while the Android phone in your pocket already has a SIM that can send it from a number people know.
+
+Visit Ahsan's portfolio Zaions, the team behind it
+
+## The idea, in his words
+
+On 7 November 2026 Ahsan said what SMS App is for. He said it out loud, so it reads the way people talk:
+
+…the providers, obviously we have providers for that, but they are too expensive. With this, you can like you just pay like $9 or whatever the lowest price possible one month, and then just send as many messages through your SIM as possible. It's as simple as that.
+
+### Where that stands today
+
+- Your own SIM, no gateway: shipped. Marketing and personal texts go out from your registered phone's SIM to ordinary Pakistani mobile numbers. SMS App charges nothing per message; your carrier's normal rate applies.
+
+- About $9 a month: almost. Pro is $9.99 a month, and every account starts on the Free plan. The plan limits list what each one includes.
+
+- As many messages as the SIM allows: capped on purpose. Each SIM keeps its own daily cap, starting at 150 and rising towards 400 as delivery reports come back. The cap is there to protect the SIM.
+
+- Automation and one-time codes: not yet. SMS App has no HTTP API, so other software can't send through it. Every job is prepared on the web dashboard.
+
+## The journey so far
+
+Each date comes from the app's own history: its commits, release notes and decision records.
+
+- 27 November 2025 : the first commit of the app.
+
+- 7 May 2026 : the Android app gets a batch sender of its own, so the phone works down a list of numbers by itself.
+
+- 10 May 2026 : this documentation site starts, with its first five tutorials.
+
+- 30 October 2026 : the backend moves to Supabase, the Free, Pro and Family plans arrive, and the web dashboard moves to smsapp.aoneahsan.com.
+
+- 31 October 2026 : "Write it for me" arrives in the composer. Describe the text, typed or spoken, and it drafts one; you still send it yourself.
+
+- 2 November 2026 : Ahsan decides the Android app is installed from a signed APK on the SMS App site, with updates delivered inside the app, and not through Google Play.
+
+- 3 November 2026 , version 1.12.0: a message counts as delivered only when the carrier's report says so, and a dual-SIM phone switches SIM every 50 messages.
+
+- 18 November 2026 , version 1.15.0: the Free plan's daily allowance grows with a sending streak, from 10 to 70 a day, and the signed APK goes up on the apps page.
+
+- 19 November 2026 , version 1.16.0: updates arrive in the background and stay in place after you close the app.
+
+- 18 December 2026 : More from Zaions joins every page of the app's site and of these docs, with the team's other products.
+
+## How it is built
+
+- The web dashboard is React and TypeScript on Cloudflare Pages. It prepares jobs and shows results; it never sends a message itself.
+
+- The Android app , built with Capacitor, is the only part that sends. It needs Android 8.0 or newer and updates itself after the first install ( installing it ).
+
+- Your data lives in Supabase, a Postgres database with row-level security, so each account reads only its own phones, contacts and jobs.
+
+- Send-only. It never reads, uploads or stores the messages you receive, and never asks for permission to read your inbox.
+
+- One rule for numbers. Every number is checked before it joins a job: ordinary Pakistani mobile numbers, 030 to 036 , stored as +92 . Anything else is refused, with the reason on the review screen.
+
+- Google sign-in , with the same account on the phone and on the web.
+
+- These docs are Docusaurus on GitHub Pages, and their source is public under the MIT License.
+
+## More from Ahsan and Zaions
+
+SMS App is one of several products Ahsan builds under Zaions.
+
+- Every product from Zaions
+
+- Ahsan's projects
+
+- The SMS App project page
+
+- Zaions
+
+- Ahsan on GitHub
+
+- Ahsan on LinkedIn
+
+## Questions about SMS App
+
+Something wrong with a job, or a question about your plan? The contact page reaches the team that builds it. A mistake in these docs can go to the documentation's issue list .
+
+Page last updated 21 December 2026
 
 ---
 
@@ -1298,7 +1393,7 @@ These pages explain why SMS App works the way it does. You don't need them to se
 
 One idea runs through all of them: the messages are yours. They leave from your phone, with your number, on your carrier's bill. Most of the limits follow from that.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1324,7 +1419,7 @@ The recipient policy runs during import, persistence, release and native dispatc
 
 SMS outcomes are limited by what Android reports. A callback can confirm submission success or failure, but it cannot guarantee carrier delivery. A lost callback after modem handoff becomes uncertain and is never retried automatically.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1350,7 +1445,7 @@ Most fixes reach the app over the air, signed, without a reinstall. When Android
 
 Don't install a copy from another website or from a message, even if it has our name and icon. An app that can send SMS from your SIM can spend your money.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1386,7 +1481,7 @@ If the app is stopped in the second between handing a message over and hearing b
 
 A person doesn't send 400 identical messages in ten minutes, and networks block SIMs that do. The gaps and caps keep your number working. They don't guarantee delivery or exempt you from your carrier's terms.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1414,7 +1509,7 @@ An inbox holds bank codes, passwords and private conversations. A tool for telli
 
 If you need replies, automatic opt-outs and conversations in one place, a hosted messaging service does that and SMS App doesn't. The comparisons say which ones.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1438,7 +1533,7 @@ Address-book presence does not prove consent. The owner must have an appropriate
 
 The public app privacy policy governs the deployed service. This explanation must not be used as a substitute for that policy.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1464,7 +1559,7 @@ An Android app can ask for permission to send SMS. With it, the app can hand a m
 
 You need one Android phone with a SIM. It doesn't have to be the phone in your pocket: an older phone left on a charger with your business SIM does the job well. Android still has the last word, though. It can ask before many messages go out, and it can stop an app that runs for a long time. The failure guide covers both.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1499,7 +1594,7 @@ Each guide covers one task. If you haven't sent anything yet, Get started with S
 - Resend undelivered messages : who gets picked, and who might get it twice.
 
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1521,7 +1616,7 @@ Use the one whose number people already know; a message from a stranger's number
 
 The campaign waits. When the phone is back with the app open, it carries on with the people who haven't been sent to yet. If the phone is lost or you remove it, start a new campaign from another phone.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1561,7 +1656,7 @@ Next: watch the results , or pause and cancel from the same page.
 
 A number in your address book isn't permission to message it. Send to people who asked to hear from you, and leave out anyone who tells you to stop.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1595,7 +1690,7 @@ If delivery on a SIM drops below 80%, it rests for 24 hours and its daily cap re
 
 After 48 hours without a delivery report, the page says so. The message may have arrived. Ask one of the recipients before you resend .
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1627,7 +1722,7 @@ The page says why: sending is switched off, SMS isn't allowed, every SIM is rest
 
 The same page splits the results by day and by SIM, and lists why messages failed. Delivery insights compares your last 7 or 14 days by network, message length, hour, and with or without a link. For a message that failed, see what each failure means .
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1651,7 +1746,7 @@ The sync sends only the name and phone fields required for recipient selection. 
 
 A single-SIM phone sends through that SIM. On a dual-SIM phone the app asks for phone-state access, only to list the SIMs, and then rotates between them: 50 sends on one, the next 50 on the other. Each SIM keeps its own daily cap, which starts at 150 and can rise to 400 as delivery reports come back. The figures are in Quotas and limits .
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1697,7 +1792,7 @@ Second example,+923061234567
 
 Save as "CSV UTF-8" so names in Urdu arrive intact.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1731,7 +1826,7 @@ Choose Run a delivery check on the phone's card and enter a number you can see. 
 
 Free covers one sending phone, Pro three and Family four per seat. Each campaign goes out from one phone that you pick. A phone belongs to your account alone and is never shared with other users.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1763,7 +1858,7 @@ The app can send 10 messages from one phone without an account, to numbers you t
 
 Sign out on that device and sign in again with the right one. Contacts and campaigns stay with the account that made them; they don't move across.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1793,7 +1888,7 @@ Yes. No report doesn't prove that a message didn't arrive; some carriers never s
 
 Excluded numbers stay out of every campaign, and so does anything that isn't an ordinary Pakistani mobile number. Nothing on the resend page overrides that.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1827,7 +1922,7 @@ Keep the phone charged and online, and leave the app running. You can close the 
 
 When your list has a deadline, work backwards from the table. If the days don't fit, another phone with part of the list helps more than pushing one SIM harder. Pro covers three phones.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1841,7 +1936,7 @@ Page What you can look up Quotas and limits What each plan includes, the Free da
 
 Three numbers people look for most: a SIM starts at 150 messages a day, one campaign holds up to 5,000 people on Pro and Family, and a CSV file can be up to 5 MB .
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1855,7 +1950,7 @@ The Android app com.aoneahsan.smsapp ("SMS Mobile App") is installed as a signed
 
 The public Supabase URL and publishable key identify the project but do not authorize privileged access by themselves; row-level security is the boundary. Server credentials, signing material, and privileged API keys must never be committed, published in this site, or included in a frontend environment variable. Operators should obtain all configuration through the project's approved secret store and release process.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1871,7 +1966,7 @@ Recipient destinations and message snapshots do not change after release. Claims
 
 This page leaves out field-by-field schemas. The released database migrations are authoritative.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1885,7 +1980,7 @@ SMS App does not request inbox/read-SMS, receive-SMS, call-log, location, legacy
 
 SMS permission and contact permission are independent. Granting contact access does not enable sending or upload contacts; granting SMS access does not start a job. Sender enrollment and cloud contact sync each require a separate owner action.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1921,7 +2016,7 @@ Duplicates are counted after destination normalization and sent at most once wit
 
 These are product limits, not carrier allowances. A carrier may charge, throttle, block or prompt independently. A slow send rate on a large job means many hours of sending, so large jobs must survive several app sessions.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1945,7 +2040,7 @@ All of them need a sign-in except Send, Drafts, Sign in, Pricing, Apps and Accou
 
 Syncing the address book, allowing SMS and phone access, and the batch-sending switch work only in the Android app. A browser can't reach a phone's SIM or contacts, so the same pages on the web show the state and tell you what to do on the phone.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1973,7 +2068,7 @@ Phones on the same account share that account's sign-in. SMS App checks the sele
 
 Client validation improves feedback; the database checks and the native dispatch checks remain necessary because a modified client can bypass browser code.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2019,7 +2114,7 @@ Supabase is coordination storage, not an SMS gateway. The browser never dispatch
 
 Analytics and error-reporting events must exclude message bodies, contact data and full phone numbers. Operational state belongs in the authorized job records, not in public logs.
 Edit this page
-Last updated on Oct 30, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2039,7 +2134,7 @@ You need an Android phone with a SIM for all three, and a computer for the last 
 
 Already set up and looking for one task? The how-to guides are shorter. For exact numbers, go to the reference .
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2100,7 +2195,7 @@ Open Contacts , import the file and check that it says one was added. To use the
 - Quotas and limits has the Free allowance: 10 messages on day 1, and more each day in a row that you send.
 
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2132,7 +2227,7 @@ Android may refuse an update if the installed app was signed with a different ke
 
 Continue with Get started with SMS App . Installing the app sends nothing: allowing SMS and turning on batch sending are separate steps.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2170,7 +2265,7 @@ Look in again after an hour. A few failures are normal. If many fail, or the cou
 
 Compare Delivered with Accepted by the network , and read the list of reasons. Numbers that can't be reached are now on your excluded numbers, so the next campaign starts with a cleaner list.
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
