@@ -10,9 +10,11 @@ import { translate } from '@docusaurus/Translate';
 export function feedWords() {
   return {
     title: translate({ id: 'docs.feed.title', message: 'Feed' }),
+    metaTitle: translate({ id: 'docs.feed.meta.title', message: 'Feed of every changed docs page' }),
     metaDescription: translate({
       id: 'docs.feed.meta.description',
-      message: 'Every SMSApp docs page, newest change first, with the RSS link for your feed-reader app.',
+      message:
+        'Every SMS App docs page, newest change first, with the day its words last changed and the RSS link to paste into your feed-reader app to follow new changes.',
     }),
     intro: translate({
       id: 'docs.feed.intro',

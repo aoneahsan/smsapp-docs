@@ -1,6 +1,6 @@
 ---
 title: Register an Android phone
-description: "Get your phone ready to send: allow SMS and phone access, switch sending on, and prove delivery with three test messages."
+description: "Get your phone ready to send: allow SMS and phone access, switch sending on, read the ready checks and prove delivery with three test messages to yourself."
 sidebar_position: 2
 ---
 

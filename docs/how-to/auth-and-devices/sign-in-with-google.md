@@ -1,6 +1,6 @@
 ---
 title: Sign in with Google
-description: "Use one Google account on the web dashboard and on your Android phone, so both show the same phones, contacts and campaigns."
+description: "Use one Google account on the web dashboard and on your Android phone, so both show the same phones, contacts and campaigns, and fix a wrong-account sign-in."
 sidebar_position: 1
 ---
 

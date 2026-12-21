@@ -1,6 +1,6 @@
 ---
 title: About SMS App
-description: What SMS App is for, who makes it, and where the app, its prices and the source of this documentation live.
+description: "What SMS App is for, who makes it, and where the app, its prices and the source of this documentation live. Built by the SMS App team at Zaions, for Android."
 ---
 
 # About SMS App

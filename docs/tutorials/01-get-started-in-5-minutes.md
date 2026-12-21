@@ -1,6 +1,6 @@
 ---
 title: Get started with SMS App
-description: "From an empty account to one test message in your own hand: install the app, sign in twice, add a number and start a tiny campaign."
+description: "From an empty account to one test message in your own hand: install the app, sign in on both sides, add your own number and start a tiny first campaign."
 sidebar_position: 1
 slug: /tutorials/get-started
 ---

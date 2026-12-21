@@ -1,6 +1,6 @@
 ---
 title: White-label & licensing
-description: How a business runs SMS Mobile App under its own name, or buys it outright, and what stays the same in a licensed copy.
+description: "How a business runs SMS Mobile App under its own name, or buys it outright, what stays the same in a licensed copy, and where the prices and terms are."
 slug: /white-label
 sidebar_position: 1
 last_update:

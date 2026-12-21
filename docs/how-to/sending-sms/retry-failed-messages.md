@@ -1,6 +1,6 @@
 ---
 title: Resend undelivered messages
-description: "Who Resend undelivered picks, why it starts a new campaign, and when somebody could receive the same message twice."
+description: "Who Resend undelivered picks, why it starts a new campaign, what to check before you press it, and when somebody could receive the same message twice."
 sidebar_position: 2
 ---
 

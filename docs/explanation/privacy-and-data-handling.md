@@ -1,6 +1,6 @@
 ---
 title: Privacy and data handling
-description: What SMS App reads, stores, sends, and deliberately excludes in the owner-managed workflow.
+description: "What SMS App reads, stores and sends, what it deliberately leaves alone, such as your inbox and call log, and what stays your responsibility as the sender."
 sidebar_position: 6
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Choose the phone that sends
-description: "How to pick the sending phone for a campaign, why a phone cannot be chosen, and what happens when it goes offline halfway."
+description: "How to pick the sending phone for a campaign, why a phone cannot be chosen, which phone suits the job best, and what happens if it goes offline halfway through."
 sidebar_position: 2
 ---
 

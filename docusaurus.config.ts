@@ -15,7 +15,8 @@ const REPO_URL = 'https://github.com/aoneahsan/smsapp-docs';
 const TEAM_NAME = 'the SMS App team';
 
 const config: Config = {
-  title: 'SMSApp Documentation',
+  // The site name is the product's name from its facts file (seo/project.seo.json) plus "Docs".
+  title: 'SMS Mobile App Docs',
   tagline: 'Reviewed SMS jobs, sent from your own Android phone.',
   favicon: 'img/favicon.ico',
 
@@ -141,7 +142,7 @@ const config: Config = {
       { name: 'keywords', content: `android sms dispatch, web sms admin, pakistan mobile sms, sim sms sender, smsapp documentation, ${OWNER_KEYWORDS}` },
       { name: 'theme-color', content: '#6e56cf' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:site_name', content: 'SMSApp Documentation' },
+      { property: 'og:site_name', content: 'SMS Mobile App Docs' },
       { property: 'og:locale', content: 'en_US' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -162,6 +163,8 @@ const config: Config = {
         alt: 'SMSApp documentation',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
+        width: 32,
+        height: 32,
       },
       items: [
         { type: 'docSidebar', sidebarId: 'tutorialsSidebar', position: 'left', label: 'Tutorials' },
@@ -217,6 +220,7 @@ const config: Config = {
         {
           title: 'Project',
           items: [
+            { label: 'About SMS App', to: '/about/' },
             { label: 'Source on GitHub', href: REPO_URL },
             { label: 'Report an issue', href: `${REPO_URL}/issues` },
             { label: 'Contact', href: `${APP_URL}/contact` },

@@ -1,6 +1,6 @@
 ---
 title: Routes and screens
-description: "Every page of the SMS App dashboard and what you do there, with its address, plus the screens that exist only on the phone."
+description: "Every page of the SMS App dashboard and what you do there, with its address, which pages need a sign-in, and the screens that exist only on the phone."
 sidebar_position: 4
 ---
 

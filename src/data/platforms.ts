@@ -27,7 +27,7 @@ export const PLATFORMS: readonly Platform[] = [
 
 export const APPS_PAGE = {
   title: 'Get SMS App',
-  description: 'Every place SMS App is released: the web dashboard, the Android app as a signed APK, and these docs.',
+  description: 'Every place SMS App is released: the web dashboard in any browser, the Android app as a signed APK with its checksum, and these docs. Not on Google Play.',
   lead: 'Prepare jobs in the dashboard, send them from your own Android phone, and keep these docs a tab away.',
 } as const;
 

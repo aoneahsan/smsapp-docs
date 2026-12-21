@@ -1,6 +1,6 @@
 ---
 title: Moving from SMSGate to SMS Mobile App
-description: "SMSGate turns your phone into an API for your own code. If a person, not a script, starts your sends, here is how to move them and what is left behind. Facts dated."
+description: "SMSGate turns your phone into an API for your own code. If a person, not a script, starts your sends, here is how to move them and what gets left behind."
 sidebar_position: 2
 last_update:
   date: 2026-12-20

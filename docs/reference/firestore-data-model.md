@@ -1,6 +1,6 @@
 ---
 title: Data model
-description: Public overview of the account, phone, contact, job, recipient and attempt records SMS App keeps in Supabase.
+description: "Public overview of the account, phone, contact, job, recipient and attempt records SMS App keeps in Supabase, and which part of the product writes each one."
 sidebar_position: 5
 ---
 

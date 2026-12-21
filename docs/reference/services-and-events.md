@@ -1,6 +1,6 @@
 ---
 title: Services and state flow
-description: Responsibility boundaries from web review through the Supabase database to Android SMS results.
+description: "How a campaign moves from review in the web dashboard, through the Supabase database, to the Android phone's SMS results, and which part owns each step."
 sidebar_position: 7
 ---
 

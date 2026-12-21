@@ -1,6 +1,6 @@
 ---
 title: White-label questions
-description: Answers to what buyers ask about licensing SMS Mobile App under their own name, from Google Play to iPhones to who pays for the messages.
+description: "Answers to what buyers ask about licensing SMS Mobile App under their own name, from Google Play to iPhones to who pays for the messages that are sent."
 sidebar_position: 6
 last_update:
   date: 2026-11-13

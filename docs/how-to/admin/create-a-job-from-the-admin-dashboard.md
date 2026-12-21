@@ -1,6 +1,6 @@
 ---
 title: Create a campaign
-description: "Write the message, choose who gets it and which phone sends it, and read the estimate before you start. Step by step, in the dashboard."
+description: "Write the message, choose who gets it and which phone sends it, and read the estimate in days before you start. Step by step, in the SMS App dashboard."
 sidebar_position: 1
 ---
 

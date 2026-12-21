@@ -1,6 +1,6 @@
 ---
 title: Setting up a licensed copy
-description: The order of work from a white-label request to a branded SMS Mobile App running on the buyer's domain and their customers' phones.
+description: "The order of work from a white-label request to a branded SMS Mobile App running on the buyer's own domain and on their customers' Android phones."
 sidebar_position: 3
 last_update:
   date: 2026-11-13

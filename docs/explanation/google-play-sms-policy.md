@@ -1,6 +1,6 @@
 ---
 title: SMS permission and Google Play
-description: "Google Play allows the SMS permission mostly to default messaging apps. Why SMS App ships as a signed APK, and how you check the file."
+description: "Google Play allows the SMS permission mostly to default messaging apps. Why SMS App ships as a signed APK, how you check the file, and how updates arrive."
 sidebar_position: 7
 ---
 

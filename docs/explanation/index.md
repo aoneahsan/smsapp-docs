@@ -1,6 +1,6 @@
 ---
 title: Explanation
-description: "Why SMS App sends from your own phone, what it can and cannot know about delivery, what it stores, and why it is not on Google Play."
+description: "Why SMS App sends from your own phone, what it can and cannot know about delivery, what it stores, and why it is not on Google Play or available for iPhone."
 sidebar_position: 1
 slug: /explanation
 ---

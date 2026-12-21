@@ -1,6 +1,6 @@
 ---
 title: Moving from Vonage to SMS Mobile App
-description: "Vonage rents virtual numbers and prices each message by country. Moving Pakistani sends to a SIM you own: the number change, replies, and the steps. Facts dated."
+description: "Vonage rents virtual numbers and prices each message by country. Moving Pakistani sends to a SIM you own: the number change, the replies, and the steps."
 sidebar_position: 9
 last_update:
   date: 2026-12-20

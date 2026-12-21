@@ -1,6 +1,7 @@
 ---
-title: Why SMS App is not a default SMS handler
-description: "SMS App can send but never reads your inbox. What that protects, what you give up, and where to find the replies people send you."
+title: "Not a default SMS handler, by design"
+sidebar_label: "Why SMS App is not a default SMS handler"
+description: "SMS App can send but never reads your inbox. What that protects, what you give up in return, and where to find the replies people send back to your phone."
 sidebar_position: 5
 ---
 

@@ -1,0 +1,159 @@
+{
+  "id": "smsapp",
+  "name": "SMS Mobile App",
+  "alternateNames": [
+    "SMS App",
+    "SMSApp"
+  ],
+  "kind": "product",
+  "tagline": "Your texts, sent from your own Android phone, one at a time",
+  "definition": "SMS Mobile App is an Android app with a web dashboard that sends one message to many Pakistani mobile numbers through your own phone's SIM.",
+  "description": "Send one SMS to many Pakistani mobile numbers from your own Android phone's SIM. Plan the job on the web, review the list, then release it. Free plan.",
+  "primaryKeyword": "bulk sms from your own android phone",
+  "secondaryKeywords": [
+    "send sms from your own sim",
+    "sms campaign app for Pakistan",
+    "android sms sender with web dashboard",
+    "sms without a gateway"
+  ],
+  "audience": "People and small organisations in Pakistan who text many of their own contacts from a phone number those people already know.",
+  "category": "CommunicationApplication",
+  "platforms": [
+    "Android 8.0 and later (signed APK)",
+    "Web browser (dashboard)"
+  ],
+  "pages": {
+    "pricing": "/pricing",
+    "download": "/apps",
+    "features": "/how-it-works",
+    "about": "/about",
+    "ecosystem": "/ecosystem",
+    "changelog": "/feed",
+    "compare": "/compare",
+    "faq": "/#home-faq",
+    "privacy": "/privacy",
+    "terms": "/terms"
+  },
+  "pricing": [
+    {
+      "name": "Free",
+      "price": 0,
+      "currency": "USD",
+      "unit": null,
+      "includes": "One sending phone, 100 contacts, 100 recipients a job and a daily allowance of 10 messages that grows by 10 for each day in a row you send, up to 70"
+    },
+    {
+      "name": "Pro",
+      "price": 9.99,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "Three sending phones, 25,000 contacts, 5,000 recipients a job and no daily plan limit"
+    },
+    {
+      "name": "Family",
+      "price": 8,
+      "currency": "USD",
+      "unit": "seat per month, 3-seat minimum",
+      "includes": "Pro for a household or small team: four phones and 28,750 contacts per seat"
+    }
+  ],
+  "releaseDate": "2026-11-03",
+  "version": "1.16.1",
+  "themeColor": "#1a1a2e",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": [
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan"
+    ]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/icons/icon-512.png",
+    "og": "/og-images/og-home.png",
+    "screenshots": [
+      "/walkthrough/step-3-review-1440.webp",
+      "/walkthrough/step-5-sending-1440.webp"
+    ]
+  },
+  "alternatives": [
+    {
+      "name": "httpSMS",
+      "comparePath": "/compare/httpsms",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "textbee",
+      "comparePath": "/compare/textbee",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "Twilio",
+      "comparePath": "/compare/twilio",
+      "factsCheckedOn": "2026-12-20"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Price",
+      "value": "Free; Pro $9.99 a month; Family $8 per seat a month, 3 seats minimum",
+      "source": "/pricing",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "label": "Destinations",
+      "value": "Ordinary Pakistani mobile numbers, 030 to 036",
+      "source": "/how-it-works",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "label": "Android",
+      "value": "Signed APK, not on Google Play",
+      "source": "/apps",
+      "checkedOn": "2026-12-21"
+    }
+  ],
+  "related": [],
+  "retired": [],
+  "privatePaths": [
+    "/dashboard",
+    "/jobs",
+    "/drafts",
+    "/settings",
+    "/send-to-contacts",
+    "/contact-campaigns",
+    "/contact-book",
+    "/phones",
+    "/campaigns",
+    "/delivery-insights",
+    "/achievements",
+    "/admin",
+    "/error",
+    "/login",
+    "/send-message"
+  ],
+  "locales": [
+    "en"
+  ],
+  "socials": [],
+  "sites": {
+    "product": {
+      "origin": "https://smsapp.aoneahsan.com",
+      "indexNowKey": "f2b6e0e8f23a56e0c1f7d64af14542c4",
+      "touchIcon": "/icons/apple-touch-icon.png"
+    },
+    "docs": {
+      "origin": "https://smsapp-docs.aoneahsan.com",
+      "indexNowKey": "8e87c3ef6a229adecc30897529af80dc",
+      "touchIcon": "/img/apple-touch-icon.png",
+      "touchIconSize": "180x180",
+      "ecosystem": "/ecosystem/"
+    }
+  },
+  "lastReviewed": "2026-12-21"
+}

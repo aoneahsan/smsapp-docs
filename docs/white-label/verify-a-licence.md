@@ -1,6 +1,6 @@
 ---
 title: Checking a white-label licence
-description: How anyone can check that a copy of SMS Mobile App is licensed, by its licence key or by the website it runs on.
+description: "How anyone can check that a copy of SMS Mobile App is licensed, by its licence key or by the website it runs on, and what the check result tells you."
 sidebar_position: 5
 last_update:
   date: 2026-11-13

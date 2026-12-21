@@ -1,6 +1,6 @@
 ---
 title: Prepare a CSV recipient file
-description: "Which columns and number formats the contact book accepts, what it does with numbers it cannot use, and how to fix a refused file."
+description: "Which columns and number formats the contact book accepts, what it does with numbers it cannot use, and how to fix a refused or mangled spreadsheet file."
 sidebar_position: 4
 ---
 

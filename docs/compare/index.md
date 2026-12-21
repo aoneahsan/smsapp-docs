@@ -1,6 +1,6 @@
 ---
 title: Moving to SMS App
-description: Guides for moving from a phone gateway app or a hosted SMS provider to SMS Mobile App, with what stays behind and dated facts.
+description: "Guides for moving from a phone gateway app or a hosted SMS provider to SMS Mobile App, with what stays behind, what moves across and facts checked on a date."
 slug: /compare
 sidebar_position: 1
 last_update:

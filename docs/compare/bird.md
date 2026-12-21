@@ -1,6 +1,7 @@
 ---
-title: Moving from Bird (formerly MessageBird) to SMS Mobile App
-description: "Bird runs SMS, email and WhatsApp on a funded balance. Moving only the SMS to Pakistani numbers onto your own SIM: settle the balance first, then the steps. Facts dated."
+title: "Moving from Bird to SMS Mobile App"
+sidebar_label: "Moving from Bird (formerly MessageBird) to SMS Mobile App"
+description: "Bird runs SMS, email and WhatsApp on a funded balance. Moving only the SMS to Pakistani numbers onto your own SIM: settle the balance first, then the steps."
 sidebar_position: 10
 last_update:
   date: 2026-12-20

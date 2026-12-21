@@ -1,6 +1,6 @@
 ---
 title: Tutorials
-description: "Three walkthroughs in order: install the Android app, send yourself one message, then run a real campaign from a contact list."
+description: "Three walkthroughs in order: install the Android app, send yourself one message, then run a real campaign from a contact list to its delivery results."
 sidebar_position: 1
 slug: /tutorials
 ---

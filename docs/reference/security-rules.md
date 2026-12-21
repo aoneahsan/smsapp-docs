@@ -1,6 +1,6 @@
 ---
 title: Access boundaries
-description: Authorization and validation boundaries for SMS App phones, contacts, jobs and recipients, enforced in the database.
+description: "Authorization and validation boundaries for SMS App phones, contacts, jobs and recipients, enforced by row-level security and functions in the database."
 sidebar_position: 6
 ---
 

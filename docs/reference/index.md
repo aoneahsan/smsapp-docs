@@ -1,6 +1,6 @@
 ---
 title: Reference
-description: "Exact values for SMS App: plan and SIM limits, Android permissions, dashboard pages, stored records and who can read what."
+description: "Exact values for SMS App: plan and SIM limits, Android permissions, dashboard pages, stored records and who can read what, kept in one place for lookup."
 sidebar_position: 1
 slug: /reference
 ---

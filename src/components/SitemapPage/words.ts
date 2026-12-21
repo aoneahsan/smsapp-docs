@@ -10,10 +10,11 @@ import { translate } from '@docusaurus/Translate';
 export function sitemapWords() {
   return {
     title: translate({ id: 'docs.sitemap.title', message: 'Sitemap' }),
+    metaTitle: translate({ id: 'docs.sitemap.meta.title', message: 'Sitemap of every docs page' }),
     metaDescription: translate({
       id: 'docs.sitemap.meta.description',
       message:
-        'Every page of the SMSApp docs in one place, grouped and searchable: tutorials, how-to guides, reference and explanation.',
+        'Every page of the SMS App docs in one place, grouped and searchable: tutorials, how-to guides, reference, explanation, comparisons and the white-label pages.',
     }),
     intro: translate({
       id: 'docs.sitemap.intro',

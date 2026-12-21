@@ -1,6 +1,6 @@
 ---
 title: What a white-label licence delivers
-description: The Android app, the dashboard and the backend a licensed copy of SMS Mobile App runs on, and what a buyout hands over instead.
+description: "The Android app, the dashboard and the backend a licensed copy of SMS Mobile App runs on, what the buyer receives, and what a buyout hands over instead."
 sidebar_position: 2
 last_update:
   date: 2026-11-13

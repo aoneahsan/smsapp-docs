@@ -1,6 +1,6 @@
 ---
 title: Plan a large send
-description: "How long a big list takes from your own SIM, how the daily cap grows, and how to keep the phone sending over several days."
+description: "How long a big list takes from your own SIM, how the daily cap grows with good delivery, and how to keep the phone sending over several days without trouble."
 sidebar_position: 1
 ---
 

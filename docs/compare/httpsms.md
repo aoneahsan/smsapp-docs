@@ -1,6 +1,6 @@
 ---
 title: Moving from httpSMS to SMS Mobile App
-description: "httpSMS sells an API through your phone, priced by messages a month. Moving to a dashboard and review screen: your CSV, your send rate and your SIMs, step by step. Facts dated."
+description: "httpSMS sells an API through your phone, priced by messages a month. Moving to a dashboard and a review screen: your CSV, send rate and SIMs, step by step."
 sidebar_position: 3
 last_update:
   date: 2026-12-20

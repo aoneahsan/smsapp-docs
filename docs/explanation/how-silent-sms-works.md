@@ -1,6 +1,6 @@
 ---
 title: How Android SMS dispatch works
-description: "From Start to Delivered: how the phone claims one person at a time, sends through a SIM, waits for reports and spaces messages out."
+description: "From Start to Delivered: how the phone claims one person at a time, sends through a SIM, waits for delivery reports and spaces its messages minutes apart."
 sidebar_position: 4
 ---
 

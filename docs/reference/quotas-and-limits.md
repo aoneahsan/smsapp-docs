@@ -1,6 +1,6 @@
 ---
 title: Quotas and limits
-description: SMS App plan limits plus the fixed recipient, CSV, phone, SIM and destination limits every job follows.
+description: "SMS App plan limits, the Free daily allowance, and the fixed recipient, CSV, phone, SIM and destination limits every campaign follows, whatever the plan."
 sidebar_position: 3
 ---
 

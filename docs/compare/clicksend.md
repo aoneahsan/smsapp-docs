@@ -1,6 +1,7 @@
 ---
-title: Moving from ClickSend to SMS Mobile App
-description: "ClickSend offers mass texting, email to SMS and an API, paid per message from a prepaid balance. Get its rate for Pakistan, then move those sends to your own SIM. Facts dated."
+title: "From ClickSend to SMS Mobile App"
+sidebar_label: "Moving from ClickSend to SMS Mobile App"
+description: "ClickSend sells mass texting, email to SMS and an API, paid per message from a prepaid balance. Get its Pakistan rate, then move those sends to your own SIM."
 sidebar_position: 14
 last_update:
   date: 2026-12-20

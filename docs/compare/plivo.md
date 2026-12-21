@@ -1,6 +1,6 @@
 ---
 title: Moving from Plivo to SMS Mobile App
-description: "Plivo gives your software per-network rates into Pakistan. If a few hundred reviewed messages a day is the real job, here is how to move it to your own SIM. Facts dated."
+description: "Plivo gives your software per-network rates into Pakistan. If a few hundred reviewed messages a day is the real job, here is how to move it to your own SIM."
 sidebar_position: 11
 last_update:
   date: 2026-12-20

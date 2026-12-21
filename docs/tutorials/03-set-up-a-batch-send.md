@@ -1,6 +1,6 @@
 ---
 title: Set up a campaign from a contact list
-description: "One campaign from a spreadsheet to its results: import the list, read what was left out, write the message, start it and follow it."
+description: "One campaign from a spreadsheet to its results: import the list, read what was left out and why, write the message, start the campaign and follow it."
 sidebar_position: 3
 slug: /tutorials/set-up-a-batch-send
 ---

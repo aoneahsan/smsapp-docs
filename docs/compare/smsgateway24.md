@@ -1,6 +1,7 @@
 ---
-title: Moving from SmsGateWay24 to SMS Mobile App
-description: "SmsGateWay24 is a whole workspace: chats, WhatsApp, orders and invoices. If you only need reviewed SMS to Pakistani numbers, save your records first, then move. Facts dated."
+title: "From SmsGateWay24 to SMS Mobile App"
+sidebar_label: "Moving from SmsGateWay24 to SMS Mobile App"
+description: "SmsGateWay24 is a workspace for chats, WhatsApp, orders and invoices. If you only need reviewed SMS to Pakistani numbers, save your records, then move."
 sidebar_position: 7
 last_update:
   date: 2026-12-20

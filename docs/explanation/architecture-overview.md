@@ -1,6 +1,6 @@
 ---
 title: Architecture overview
-description: How the SMS App web dashboard, the Supabase database, and each user's own Android sender work together.
+description: "How the SMS App web dashboard, the Supabase database and each user's own Android sender work together, and the safety checks no part of it can skip."
 sidebar_position: 2
 ---
 

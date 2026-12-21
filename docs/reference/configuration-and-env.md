@@ -1,6 +1,6 @@
 ---
 title: Release configuration
-description: Public release identity and configuration boundaries for SMS App without credential values.
+description: "The public release identity of SMS App: application ID, where the APK and dashboard live, the backend it uses and which settings are never published here."
 sidebar_position: 8
 ---
 

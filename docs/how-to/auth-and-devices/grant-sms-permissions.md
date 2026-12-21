@@ -1,6 +1,6 @@
 ---
 title: Grant Android permissions
-description: What SMS App asks Android for, when it asks, and what still works if you say no to contacts or phone access.
+description: "What SMS App asks Android for, when it asks, why it never asks to read your messages, and what still works if you say no to contacts or to phone access."
 sidebar_position: 3
 ---
 

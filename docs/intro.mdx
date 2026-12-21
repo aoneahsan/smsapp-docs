@@ -24,6 +24,8 @@ import DocsFaq from '@site/src/components/DocsFaq';
 
 **Get SMS App:** [web dashboard](https://smsapp.aoneahsan.com) · [Android app (signed APK)](https://smsapp.aoneahsan.com/apps#download) · [plans and prices](https://smsapp.aoneahsan.com/pricing) · [all apps](/apps)
 
+SMS Mobile App is an Android app with a web dashboard that sends one message to many Pakistani mobile numbers through your own phone's SIM. In these pages it is SMS App for short.
+
 SMS App is for sending one message to many people from a phone you already own. You write the message and choose who gets it in the [web dashboard](https://smsapp.aoneahsan.com), from your phone's synced contacts or a CSV file. The dashboard checks every number before anything moves: only ordinary Pakistani mobile numbers stay in, and every number it drops is shown with its reason. When the list looks right, you release the job, and your Android phone sends it through its own SIM, at least 30 seconds apart, while the dashboard shows each recipient's result.
 
 There is no cloud gateway and no shared pool of phones. Your phone, your SIM and your carrier do the sending, so your carrier's prices and limits apply. A dual-SIM phone shares the work between its SIMs, 50 messages at a time, and each SIM's daily cap grows as delivery reports come back. The app never reads the messages you receive.
@@ -86,6 +88,147 @@ This filter reduces destination risk; it does not prove consent, current ownersh
 | Delivery guarantee | None; the app records the strongest result Android and the carrier report |
 
 Plan limits, such as stored contacts and recipients per job on Free, are in [Quotas and limits](./reference/quotas-and-limits.md). Long jobs can take many hours and may need you again if Android stops the sender, the app closes, the SIM changes or the connection drops.
+
+<a id="what-you-need-before-you-start"></a>
+## What you need before you start&nbsp;[#](#what-you-need-before-you-start)
+
+Gather these first. Most setup problems come from one of them being missing.
+
+- **An Android phone on Android 8.0 or newer.** This is the phone that sends, so pick the one whose number your recipients already know. It stays with you; nothing is sent from our side.
+- **A Pakistani SIM that can send SMS,** with balance or an SMS bundle. Your carrier bills every part of every message at its usual rate. A phone with two SIMs can use both.
+- **A Google account.** You sign in with it on the phone and in the dashboard. Use the same account on both, or the dashboard will not see the phone.
+- **A browser on a computer or another phone,** for the dashboard at [smsapp.aoneahsan.com](https://smsapp.aoneahsan.com). The dashboard prepares and watches; it never sends.
+- **Your recipients' numbers,** either in the phone's address book or in a spreadsheet you can save as CSV.
+
+There is no iPhone app. iOS does not let an app send SMS from the SIM for you, so the sender is always Android. An iPhone can still open the dashboard in Safari. The reasoning is in [Why Android only](./explanation/why-android-only.md).
+
+<a id="setup-in-order"></a>
+## Setup, in order&nbsp;[#](#setup-in-order)
+
+Do these once per phone. Each step links to the page with the detail.
+
+1. **Download the APK** from the [Apps page](https://smsapp.aoneahsan.com/apps#download) and compare the SHA-256 checksum shown there with the file you downloaded. If they differ, delete the file and download it again. [Install the Android app](./tutorials/04-install-the-android-app.md) covers what Android asks along the way.
+2. **Install it and open it.** Android may ask you to allow installs from the app you opened the file with. Allow it for this install, then take the permission back if you like.
+3. **Sign in with Google** on the phone, then in the dashboard, with the same account: [Sign in with Google](./how-to/auth-and-devices/sign-in-with-google.md).
+4. **Allow SMS** when Android asks. Without `SEND_SMS` the phone cannot be chosen for a campaign.
+5. **Allow phone access** if the phone has two SIMs. The app uses it only to list the active SIMs. Skip it and the default SMS SIM does all the sending.
+6. **Switch on Batch sending** in the app under **Settings → Device**. Every new phone starts with it off, so installing the app can never send anything by accident.
+7. **Open My phones** in the dashboard. Within about a minute the phone appears with its ready checks. Fix whatever is still marked, then wait for **Ready to send**.
+8. **Run a delivery check** from the phone's card, to a number you can see. Three messages go out and the card reports how many came back as delivered. If Android asks whether SMS App may send many messages, tap **Always allow**.
+
+Contacts permission is optional and separate. Grant it only if you want to sync this phone's address book; granting it uploads nothing until you tap **Sync this phone's contacts**. Every permission and the reason for it is listed in [Android permissions](./reference/permissions.md).
+
+<a id="your-first-campaign"></a>
+## Your first campaign&nbsp;[#](#your-first-campaign)
+
+Send the first one to yourself. It proves the whole path without bothering anyone else.
+
+1. Save a CSV file with two columns, `name` and `number`, and one row with your own number, for example `Me,03001234567`.
+2. In the dashboard open **Contacts**, import the file and read **Last import**. It should say one was added.
+3. Open **New campaign**. Give it a name only you will see, such as "Test", and write a short message. The counter under the box shows characters and SMS parts.
+4. Under **Who gets it**, pick that CSV import as the only source. The page should say 1 will be sent.
+5. Choose your phone. Only a phone that is online, switched on and not resting can be picked; the others say what is wrong.
+6. Press **Start campaign**, read the confirmation, then **Yes, start sending**. Nothing leaves the phone before that second press.
+7. The campaign page opens. Watch your message move from **Queued** to **Accepted by the network**, then to **Delivered** if your carrier returns delivery reports.
+
+From here, [Set up a campaign from a contact list](./tutorials/03-set-up-a-batch-send.md) walks a real list from spreadsheet to results, and [Plan a large send](./how-to/sending-sms/send-a-silent-batch-sms.md) covers anything over a hundred people.
+
+<a id="how-the-pieces-fit"></a>
+## How the pieces fit&nbsp;[#](#how-the-pieces-fit)
+
+Three parts work together, and knowing which does what explains most of the behaviour you will see.
+
+| Part | What it does | What it never does |
+|---|---|---|
+| Web dashboard | Imports contacts, builds and starts campaigns, shows results | Send a message; read a SIM or an address book |
+| Server (Supabase) | Holds your account, phones, contacts and campaigns; checks plan limits and SIM caps; hands out one recipient at a time | Send a message; let one account see another's data |
+| Android app | Syncs contacts when you ask, sends through its SIM, reports each result | Read, receive or upload the texts that arrive on the phone |
+
+When a campaign is running, the phone asks the server for the next person. The server checks the plan's allowance and the SIM's cap, then lends that one recipient to the phone for a short time, so no other phone can send to them meanwhile. The phone checks the number again, hands the text to Android, reports what Android said, then waits before asking again. The walk-through, step by step, is [How Android SMS dispatch works](./explanation/how-silent-sms-works.md), and the bigger picture is in the [architecture overview](./explanation/architecture-overview.md).
+
+Two results matter and they are kept apart on purpose. **Accepted** means the network took the message from your phone. **Delivered** means the receiving phone's delivery report came back through the carrier. Some carriers never send reports, so a campaign that went well can still show more accepted than delivered. If the app stops in the moment between handing a message to Android and hearing back, the outcome is **uncertain**, and SMS App will not send that message again unless you choose to.
+
+<a id="campaign-states-at-a-glance"></a>
+## Campaign states at a glance&nbsp;[#](#campaign-states-at-a-glance)
+
+| You see | It means | What you can do |
+|---|---|---|
+| Queued | Not sent yet; the phone will get to it | Wait, or pause the campaign |
+| Accepted by the network | Your carrier took it | Wait for a delivery report |
+| Delivered | The delivery report came back | Nothing; it arrived |
+| Delivery failed | The network reported it did not arrive | Read the reason; a number fault excludes the number |
+| Stalled on the phone | Android is waiting for someone to answer it | Pick up the phone and answer the prompt |
+| Not sent | The campaign ended before this one went out | Start a new campaign if it still matters |
+| Waiting for tomorrow | Free's daily allowance is used up | Nothing; sending resumes at 12:00 am Pakistan time |
+
+**Pause** stops after the message in hand. **Resume** carries on with whoever is left. **Cancel campaign** ends it for good, and a message already sent cannot be recalled. All three are on the campaign page: [Monitor campaign progress](./how-to/admin/monitor-job-progress.md).
+
+<a id="plans-in-short"></a>
+## Plans in short&nbsp;[#](#plans-in-short)
+
+Every account starts on Free, which costs nothing and has no end date. Free gives one sending phone, 100 stored contacts, 100 people per campaign and a daily allowance: 10 messages on the first day, 10 more for each day in a row on which you send, up to 70 a day from day 7. A missed day starts the count again. Days are Pakistan calendar days. A campaign larger than today's allowance still starts and finishes over the following days on its own.
+
+Pro ($9.99 a month) and Family ($8 per seat a month, three seats at least) remove the daily plan limit and raise the other limits. They never lift a SIM's own daily cap, which protects your number whatever you pay. Paid plans are requested in the app and paid by manual transfer, which the team confirms. Every figure, per plan, is in [Quotas and limits](./reference/quotas-and-limits.md); prices are on the [pricing page](https://smsapp.aoneahsan.com/pricing).
+
+<a id="troubleshooting-map"></a>
+## Troubleshooting map&nbsp;[#](#troubleshooting-map)
+
+Find the line that matches what you see, then open the page beside it.
+
+| What you see | Where to look |
+|---|---|
+| The phone never appears on **My phones** | [Register an Android phone](./how-to/auth-and-devices/register-your-android-device.md): same Google account on both, app open once after sign-in |
+| The phone appears but cannot be chosen | [Choose the phone that sends](./how-to/admin/assign-a-batch-to-selected-phone.md): offline, switched off or resting |
+| **Last import** says nothing was added | [Prepare a CSV recipient file](./how-to/auth-and-devices/import-contacts-from-csv.md): column names, scientific notation, a lost first zero |
+| A number shows **Not sendable** | [Recipient policy](#recipient-policy): only `030` to `036` mobile numbers are accepted |
+| The campaign started but nothing goes out | [Monitor campaign progress](./how-to/admin/monitor-job-progress.md#nothing-is-going-out): the page names the reason |
+| Messages say **Stalled on the phone** | [Android's bulk SMS prompt](./how-to/admin/handle-failures-and-partial-sends.md#androids-bulk-sms-prompt): answer it with **Always allow** |
+| A SIM is **resting** | [Handle failed and stalled messages](./how-to/admin/handle-failures-and-partial-sends.md): an hour after faults, a day after poor delivery |
+| Many accepted, few delivered | [How Android SMS dispatch works](./explanation/how-silent-sms-works.md#accepted-and-delivered): some carriers send no reports |
+| **Resend undelivered** is locked | [Resend undelivered messages](./how-to/sending-sms/retry-failed-messages.md): run a delivery check first |
+| The app says a newer version is needed | [Install the Android app](./tutorials/04-install-the-android-app.md): download the new signed APK |
+
+<a id="glossary"></a>
+## Glossary&nbsp;[#](#glossary)
+
+These are the words the app and these pages use. Each means one thing everywhere.
+
+| Term | Meaning |
+|---|---|
+| Device, phone | An Android phone signed in to your account and registered as a possible sender |
+| Source device | The phone a synced contact came from |
+| Contact sync | Copying a phone's address book into your contact book, only when you tap it |
+| Contact book | Every contact on your account, from syncs and CSV files, with duplicates merged |
+| Eligible recipient | A number that passes the recipient policy and is not excluded |
+| Excluded recipient | A number kept out of every campaign: it failed as a number, or you added it yourself |
+| SMS job, campaign | One message to a list of eligible recipients, sent from one phone. Older pages say job |
+| Dispatch | The phone sending a released campaign, one recipient at a time |
+| Batch sending | The switch on the phone that lets it dispatch campaigns; off on a new phone |
+| Ready checks | The list on **My phones** that says whether a phone can be chosen |
+| Delivery check | Three messages to a number you can see, to prove the phone, SIM and network work together |
+| SIM block | The 50 messages one SIM sends before a dual-SIM phone switches to the other |
+| Daily cap, hourly cap | How many people one SIM may text a day (150 rising to 400) and an hour (a fifth of that) |
+| Resting | A SIM paused for an hour after three faults in a row, or for a day when delivery drops below 80% |
+| Daily allowance | Free's messages for the current Pakistan day, which grow with each day in a row you send |
+| Pause, resume | Stopping a campaign after the current message, and carrying on from where it stopped |
+| Uncertain outcome | A send whose result the phone could not confirm; never repeated automatically |
+
+<a id="data-and-privacy-briefly"></a>
+## Data and privacy, briefly&nbsp;[#](#data-and-privacy-briefly)
+
+SMS App stores your Google sign-in, your phones and their state, the names and numbers in your contact book, the messages you write and the result of each send. Contact sync sends only the name and number fields needed to pick recipients. The app never reads, receives or uploads the messages that arrive on your phone, and it is not your default SMS app. Send logs keep only the last four digits of a number. The full account is in [Privacy and data handling](./explanation/privacy-and-data-handling.md), and the app's own [privacy policy](https://smsapp.aoneahsan.com/privacy) is the one that governs the service.
+
+<a id="how-these-docs-are-organised"></a>
+## How these docs are organised&nbsp;[#](#how-these-docs-are-organised)
+
+- [Tutorials](./tutorials/index.md) take you through a whole path once, from install to a first campaign.
+- [How-to guides](./how-to/index.md) solve one task each: register a phone, import a CSV, resend, deal with failures.
+- [Reference](./reference/index.md) is for exact values: limits, permissions, routes and settings.
+- [Explanation](./explanation/index.md) covers the why: dispatch, privacy, Android's rules, and why there is no iPhone version.
+- [Moving to SMS App](./compare/index.md) sets SMS App beside phone gateways and hosted SMS providers, with dated prices.
+- [White-label](./white-label/index.md) is for a business that wants to run SMS App under its own name.
+
+These pages describe the Android app from version 1.12.0, which added delivery reports and two-SIM rotation. Release notes for every version since are on the [release feed](https://smsapp.aoneahsan.com/feed).
 
 <a id="questions-people-ask-first"></a>
 ## Questions people ask first&nbsp;[#](#questions-people-ask-first)

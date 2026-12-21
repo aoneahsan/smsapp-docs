@@ -1,6 +1,6 @@
 ---
 title: Install the Android app
-description: Install SMS App from its signed APK, check the SHA-256 checksum, and confirm its application identity before setup.
+description: "Install SMS App from its signed APK, check the SHA-256 checksum against the Apps page, and confirm the app's identity before you start setting it up."
 sidebar_position: 2
 slug: /tutorials/install-the-android-app
 ---

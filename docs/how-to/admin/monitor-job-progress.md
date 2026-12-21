@@ -1,6 +1,6 @@
 ---
 title: Monitor campaign progress
-description: "What queued, accepted, delivered and stalled mean on the campaign page, and how to pause, resume or cancel a campaign."
+description: "What queued, accepted, delivered and stalled mean on the campaign page, how to pause, resume or cancel a campaign, and what to do when nothing goes out."
 sidebar_position: 3
 ---
 

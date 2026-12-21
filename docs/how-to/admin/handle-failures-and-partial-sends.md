@@ -1,6 +1,6 @@
 ---
 title: Handle failed and stalled messages
-description: "Tell a number problem from a phone or SIM problem, answer the Android bulk SMS prompt, and know what SMS App retries by itself."
+description: "Tell a number problem from a phone or SIM problem, answer the Android bulk SMS prompt, know when a SIM rests and what SMS App retries on its own."
 sidebar_position: 4
 ---
 

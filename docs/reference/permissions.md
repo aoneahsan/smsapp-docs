@@ -1,6 +1,6 @@
 ---
 title: Android permissions
-description: Android permissions used by the SMS App owner-managed sender and permissions deliberately absent.
+description: "The Android permissions the SMS App sender uses, why each one is needed, and the permissions it deliberately leaves out, such as reading or receiving SMS."
 sidebar_position: 2
 ---
 

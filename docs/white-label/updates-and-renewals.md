@@ -1,6 +1,7 @@
 ---
-title: Updates and renewals for a licensed copy
-description: What counts as an update to a white-label copy of SMS Mobile App, the six months included, and how a renewal extends them.
+title: "Updates and renewals for a licence"
+sidebar_label: "Updates and renewals for a licensed copy"
+description: "What counts as an update to a white-label copy of SMS Mobile App, the six months of updates included, and how a paid renewal extends them further."
 sidebar_position: 4
 last_update:
   date: 2026-11-13

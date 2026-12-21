@@ -1,6 +1,6 @@
 ---
 title: Why the sender is Android-only
-description: "Only Android lets an app send SMS through the phone's own SIM. Why a browser, a computer or an iPhone cannot do the same job."
+description: "Only Android lets an app send SMS through the phone's own SIM. Why a browser, a computer or an iPhone cannot do the same job, and what the dashboard does."
 sidebar_position: 3
 ---
 

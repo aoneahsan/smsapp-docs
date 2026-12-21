@@ -1,6 +1,6 @@
 ---
 title: How-to guides
-description: "Short guides for one task each in SMS App: get a phone ready, import people, start a campaign, follow it and deal with failures."
+description: "Short guides for one task each in SMS App: get a phone ready, import people, start a campaign, follow it to the end, and deal with the messages that fail."
 sidebar_position: 1
 slug: /how-to
 ---
