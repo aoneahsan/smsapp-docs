@@ -1101,7 +1101,7 @@ SMS Mobile App is for sending to Pakistani numbers from a SIM you already own, o
 
 ## Switching numbers
 
-- Get your own Pakistan rate from Vonage before you compare. The rates in the table below are for the United States, the page's default country.
+- Compare against Vonage's Pakistan rate. The table below gives it beside the United States rates, both from Vonage's own pricing sheet, in euros.
 
 - Decide what happens to replies. Recipients will now see your SIM's number. Their replies reach that phone's own messaging app; SMS Mobile App never reads them.
 
@@ -1125,13 +1125,13 @@ SMS Mobile App is for sending to Pakistani numbers from a SIM you already own, o
 
 The pages we read did not state whether Vonage uses an Android phone, has a web dashboard, several phones, dual-SIM rotation, send-rate control, scheduling, delivery reports, spreadsheet import, templates, open source or a free tier. Those rows are hidden.
 
-Vonage's pricing page would not open for us on 20 December 2026, so the prices below are the ones we read on 7 November 2026. Open its page for today's rates.
+The prices below come from the global pricing sheet that Vonage's pricing page links, downloaded on 22 December 2026. Vonage quotes them in euros; open its page for today's rates.
 
-Last checked 7 November 2026. Check Vonage's own page
+Last checked 22 December 2026. Check Vonage's own page
 
 ### What Vonage charges
 
-Plan or rate Price Country Their note Source Send a message $0.0086 a message United States Page default country; additional carrier fees on some US networks Their page, 7 November 2026 Receive a message $0.00691 a message United States Page default country Their page, 7 November 2026 Virtual phone number $1.28 a month United States Initial set-up fee $1.09 Their page, 7 November 2026
+Plan or rate Price Country Their note Source Send a message 0.0102 EUR a message United States From Vonage's global pricing sheet, in euros; this rate valid since 3 February 2025 Their page, 22 December 2026 Send a message 0.41864 EUR a message Pakistan From Vonage's global pricing sheet, in euros; this rate valid since 15 December 2025 Their page, 22 December 2026 Receive a message 0.0059 EUR a message United States Inbound rate on a rented US number, from the same sheet Their page, 22 December 2026 Virtual phone number 0.93 EUR a month United States SMS number rental, from the same sheet Their page, 22 December 2026
 
 ### Side by side
 
@@ -1139,7 +1139,7 @@ What you might need Vonage SMS Mobile App Sends from your own SIM No ( their pag
 
 The two side by side: SMS Mobile App vs Vonage .
 Edit this page
-Last updated on Dec 20, 2026
+Last updated on Dec 22, 2026
 
 ---
 

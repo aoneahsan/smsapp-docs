@@ -5,8 +5,15 @@
     <link>https://smsapp-docs.aoneahsan.com/</link>
     <description>Reviewed SMS jobs, sent from your own Android phone.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://smsapp-docs.aoneahsan.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Moving from Vonage to SMS Mobile App</title>
+      <link>https://smsapp-docs.aoneahsan.com/compare/vonage/</link>
+      <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/compare/vonage/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Vonage rents virtual numbers and prices each message by country. Moving Pakistani sends to a SIM you own: the number change, the replies, and the steps.</description>
+    </item>
     <item>
       <title>SMS App documentation</title>
       <link>https://smsapp-docs.aoneahsan.com/</link>
@@ -314,13 +321,6 @@
       <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/compare/twilio/</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
       <description>Twilio leases you a number and bills each segment. Moving the hand-prepared sends to Pakistani numbers onto your own SIM, and what stays on Twilio. Facts dated.</description>
-    </item>
-    <item>
-      <title>Moving from Vonage to SMS Mobile App</title>
-      <link>https://smsapp-docs.aoneahsan.com/compare/vonage/</link>
-      <guid isPermaLink="true">https://smsapp-docs.aoneahsan.com/compare/vonage/</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Vonage rents virtual numbers and prices each message by country. Moving Pakistani sends to a SIM you own: the number change, the replies, and the steps.</description>
     </item>
     <item>
       <title>White-label &amp; licensing</title>
