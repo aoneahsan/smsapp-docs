@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-22",
   "groups": [
     {
       "key": "phone-gateway",
@@ -830,44 +830,54 @@
       "group": "hosted-provider",
       "officialUrl": "https://www.vonage.com/communications-apis/sms/pricing/",
       "whatItIs": "A hosted communications API that sends and receives SMS through rented virtual numbers, priced per message by country.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-22",
       "prices": [
         {
           "plan": "Send a message",
           "country": "United States",
-          "amount": 0.0086,
-          "currency": "USD",
+          "amount": 0.0102,
+          "currency": "EUR",
           "period": "message",
-          "note": "Page default country; additional carrier fees on some US networks",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "note": "From Vonage's global pricing sheet, in euros; this rate valid since 3 February 2025",
+          "source": "https://dashboard.vonage.com/download_pricing",
+          "checkedOn": "2026-12-22"
+        },
+        {
+          "plan": "Send a message",
+          "country": "Pakistan",
+          "amount": 0.41864,
+          "currency": "EUR",
+          "period": "message",
+          "note": "From Vonage's global pricing sheet, in euros; this rate valid since 15 December 2025",
+          "source": "https://dashboard.vonage.com/download_pricing",
+          "checkedOn": "2026-12-22"
         },
         {
           "plan": "Receive a message",
           "country": "United States",
-          "amount": 0.00691,
-          "currency": "USD",
+          "amount": 0.0059,
+          "currency": "EUR",
           "period": "message",
-          "note": "Page default country",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "note": "Inbound rate on a rented US number, from the same sheet",
+          "source": "https://dashboard.vonage.com/download_pricing",
+          "checkedOn": "2026-12-22"
         },
         {
           "plan": "Virtual phone number",
           "country": "United States",
-          "amount": 1.28,
-          "currency": "USD",
+          "amount": 0.93,
+          "currency": "EUR",
           "period": "month",
-          "note": "Initial set-up fee $1.09",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "note": "SMS number rental, from the same sheet",
+          "source": "https://dashboard.vonage.com/download_pricing",
+          "checkedOn": "2026-12-22"
         }
       ],
       "features": {
         "own-sim": {
           "status": "no",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://developer.vonage.com/en/messaging/sms/overview",
+          "checkedOn": "2026-12-20"
         },
         "android-app": {
           "status": "not-stated"
@@ -914,8 +924,8 @@
         },
         "no-per-message-fee": {
           "status": "no",
-          "source": "https://www.vonage.com/communications-apis/sms/pricing/",
-          "checkedOn": "2026-11-07"
+          "source": "https://dashboard.vonage.com/download_pricing",
+          "checkedOn": "2026-12-22"
         }
       },
       "strongerThere": "Choose Vonage if you need a hosted API with rented numbers, two-way SMS and per-country rates for software that sends worldwide.",
@@ -928,6 +938,10 @@
         {
           "on": "2026-12-20",
           "what": "Not checked again in full: on 2026-12-20 its pricing page answered with a browser check and would not open for us, so the three prices and the own-SIM and per-message rows keep their 2026-11-07 date. The API and replies rows were read again on its developer page."
+        },
+        {
+          "on": "2026-12-22",
+          "what": "Prices read again from Vonage's global pricing sheet (the download its pricing page links), in euros, with the Pakistan send rate added. Its vonage.com pricing page still answers us with a browser check. The own-SIM row now cites its developer page."
         }
       ]
     },
