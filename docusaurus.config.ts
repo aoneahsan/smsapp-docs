@@ -4,6 +4,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
 import { OWNER_KEYWORDS, publisherGraph } from './src/data/publisher';
 import externalLinks from './plugins/external-links';
+import noGlobalHighlighter from './src/plugins/no-global-highlighter';
+import reactApart from './src/plugins/react-apart';
+import {lightCode} from './src/plugins/light-code';
 
 // SMSApp — public documentation site, by the SMS App team
 // Source: https://github.com/aoneahsan/smsapp-docs
@@ -97,7 +100,10 @@ const config: Config = {
     ],
   ],
 
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     // Readable /sitemap and /feed pages, the RSS /feed.xml, and sitemap lastmod dates.
     (require('./src/plugins/site-pages') as typeof import('./src/plugins/site-pages')).default,
   ],
@@ -240,7 +246,7 @@ const config: Config = {
       copyright: `SMS App — developed with love by the Zaions team · <a href="/about-developer/">About the developer</a><br>© ${new Date().getFullYear()} SMS App. Documentation under the MIT License.`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: lightCode,
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'json', 'java', 'kotlin', 'diff', 'yaml', 'markup-templating'],
     },
