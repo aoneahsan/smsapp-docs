@@ -17,6 +17,14 @@ const APP_URL = platformHref('web');
 const REPO_URL = 'https://github.com/aoneahsan/smsapp-docs';
 const TEAM_NAME = 'the SMS App team';
 
+// Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env: the site builds without page counting
+}
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
+
 const config: Config = {
   // The site name is the product's name from its facts file (seo/project.seo.json) plus "Docs".
   title: 'SMS Mobile App Docs',
@@ -46,6 +54,8 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
+
+  customFields: { pageCount: { id: gaMeasurementId } },
 
   presets: [
     [
@@ -100,7 +110,7 @@ const config: Config = {
     ],
   ],
 
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
     reactApart,
     noGlobalHighlighter,
