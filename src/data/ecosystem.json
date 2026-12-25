@@ -56,8 +56,8 @@
       "id": "native-update",
       "name": "Native Update",
       "category": "saas-package",
-      "url": "https://nativeupdate.aoneahsan.com",
-      "docsUrl": "https://nativeupdate-docs.aoneahsan.com",
+      "url": "https://nativeupdate.com",
+      "docsUrl": "https://docs.nativeupdate.com",
       "line": "Start by publishing a web bundle for a Capacitor app; it reaches installed phones without a store review.",
       "facts": [
         "Ship Capacitor app updates without the store wait.",
@@ -190,8 +190,8 @@
       "id": "empora",
       "name": "Empora",
       "category": "wordpress-plugin-saas",
-      "url": "https://empora.aoneahsan.com",
-      "docsUrl": "https://empora-docs.aoneahsan.com",
+      "url": "https://emporacommerce.com",
+      "docsUrl": "https://docs.emporacommerce.com",
       "line": "Start by installing one WordPress plugin, then switch on only the WooCommerce modules your store needs.",
       "facts": [
         "Empora puts WooCommerce store modules in one WordPress plugin.",
